@@ -378,5 +378,91 @@ if df is not None:
         t = m.pivot_table(index="graph", columns=["impl", "k"], values="time_s")
         md.append("## E6 sampling rounds k: time [ms]\n\n" + (t * 1e3).round(1).loc[order_graphs(t.index)].to_markdown() + "\n")
 
+# ---------------------------------------------------------------- E7 huge pages + hardware counters
+E7_ALGS = [("ecl-base", "ECL-CC (original)", SLOTS[0]), ("ecl-opt", "ours", SLOTS[1]), ("afforest", "Afforest", SLOTS[6])]
+df = load("hp")
+if df is not None:
+    df["hp"] = df.variant.str.endswith("+hp")
+    m = df.groupby(["graph", "impl", "hp"]).agg(time_s=("time_s", "median"), edges=("edges", "first")).reset_index()
+    t = m.pivot_table(index=["graph"], columns=["impl", "hp"], values="time_s")
+    t = t.loc[order_graphs(t.index)]
+    sp = pd.DataFrame({a: t[(a, False)] / t[(a, True)] for a, _, _ in E7_ALGS if (a, True) in t})
+    edges = m.groupby("graph").edges.first()
+    perf = None
+    pp = os.path.join(RES, "cpu_perf.csv")
+    if os.path.exists(pp):
+        perf = pd.read_csv(pp)
+        perf["count"] = pd.to_numeric(perf["count"], errors="coerce")
+        perf["little"] = perf.cpu % 2 == 1
+    def counters(sel):  # per run, summed over the 8 CPUs; index graph, columns (impl, event)
+        q = perf[sel].groupby(["graph", "impl", "event"]).agg(count=("count", "sum"), runs=("runs", "first")).reset_index()
+        q["per_run"] = q["count"] / q.runs
+        return q.pivot_table(index="graph", columns=["impl", "event"], values="per_run")
+    fig, axes = plt.subplots(1, 2, figsize=(16, 4.6), gridspec_kw={"width_ratios": [1.25, 1]})
+    bars(axes[0], sp, [a for a, _, _ in E7_ALGS], [c for _, _, c in E7_ALGS], "time 4 KB pages / time 2 MB pages",
+         labels={a: l for a, l, _ in E7_ALGS})
+    axes[0].axhline(1, color=TEXT2, linewidth=1)
+    axes[0].set_ylim(0.9, max(1.1, sp.values.max() * 1.05))
+    axes[0].set_title("Speedup from transparent huge pages (8 threads, median of 10 runs)", loc="left", pad=30)
+    axes[0].legend(ncol=3, loc="lower left", bbox_to_anchor=(0, 1.0), fontsize=10)
+    if perf is not None:
+        c4 = counters((perf.reorder == "none") & (perf.hp == 0)).loc[order_graphs(sp.index)]
+        ch = counters((perf.reorder == "none") & (perf.hp == 1)).loc[order_graphs(sp.index)]
+        ev = "ls_l1_d_tlb_miss.all_l2_miss"
+        tl = pd.DataFrame({"4 KB": c4[("ecl-opt", ev)] / edges, "2 MB": ch[("ecl-opt", ev)] / edges}).loc[sp.index]
+        bars(axes[1], tl, ["4 KB", "2 MB"], [SLOTS[1], SLOTS[2]], "L2 DTLB misses per edge (ours)",
+             labels={"4 KB": "4 KB pages", "2 MB": "2 MB huge pages"})
+        axes[1].set_title("Why: page walks per edge drop (ours)", loc="left", pad=30)
+        axes[1].legend(ncol=2, loc="lower left", bbox_to_anchor=(0, 1.0), fontsize=10)
+    save(fig, "e7_hugepages.png")
+    md.append("## E7 huge pages: time [ms] (median of 10 runs) and speedup 4 KB / 2 MB\n\n"
+              + pd.concat([(t * 1e3).round(1), sp.round(3).add_prefix("speedup ")], axis=1).to_markdown() + "\n")
+    md.append("Geomean speedup from huge pages: " + ", ".join(
+        f"{a} {np.exp(np.log(sp[a]).mean()):.3f}" for a, _, _ in E7_ALGS if a in sp) + "\n")
+    if perf is not None:
+        names = {"instructions": "instr/edge", "ls_dmnd_fills_from_sys.all": "L1D demand fills/edge",
+                 "ls_dmnd_fills_from_sys.dram_io_all": "DRAM demand fills/edge",
+                 "ls_l1_d_tlb_miss.all_l2_miss": "L2 DTLB misses/edge"}
+        fig, axes = plt.subplots(2, 2, figsize=(16, 8.4))
+        panels = [("instructions", axes[0, 0]), ("IPC", axes[0, 1]),
+                  ("ls_dmnd_fills_from_sys.dram_io_all", axes[1, 0]), ("ls_l1_d_tlb_miss.all_l2_miss", axes[1, 1])]
+        for evn, ax in panels:
+            if evn == "IPC":
+                tab = pd.DataFrame({a: c4[(a, "instructions")] / c4[(a, "cycles")] for a, _, _ in E7_ALGS})
+                yl = "instructions per cycle"
+            else:
+                tab = pd.DataFrame({a: c4[(a, evn)] / edges.loc[c4.index] for a, _, _ in E7_ALGS})
+                yl = names[evn]
+            bars(ax, tab, [a for a, _, _ in E7_ALGS], [c for _, _, c in E7_ALGS], yl, log=evn != "IPC",
+                 labels={a: l for a, l, _ in E7_ALGS})
+            ax.set_title(yl + " (4 KB pages, 8 threads)", loc="left")
+        axes[0, 0].legend(ncol=3, loc="lower left", bbox_to_anchor=(0, 1.08), fontsize=10)
+        fig.tight_layout()
+        save(fig, "e7_counters.png")
+        rows = []
+        for g in c4.index:
+            for a, l, _ in E7_ALGS:
+                r = {"graph": g, "alg": a, "time_ms": t.loc[g, (a, False)] * 1e3}
+                for e, n in names.items():
+                    r[n] = c4.loc[g, (a, e)] / edges[g]
+                r["IPC"] = c4.loc[g, (a, "instructions")] / c4.loc[g, (a, "cycles")]
+                r["L2 DTLB misses/edge (2 MB)"] = ch.loc[g, (a, "ls_l1_d_tlb_miss.all_l2_miss")] / edges[g]
+                rows.append(r)
+        md.append("## E7 hardware counters per edge (4 KB pages unless noted; summed over 8 CPUs, per run)\n\n"
+                  + pd.DataFrame(rows).round(4).to_markdown(index=False) + "\n")
+        # big vs little IPC (same thread placement as all experiments: CPUs 0,2,4,6 big; 1,3,5,7 little)
+        q = perf[(perf.reorder == "none") & (perf.hp == 0) & perf.event.isin(["cycles", "instructions"])]
+        q = q.groupby(["graph", "impl", "little", "event"])["count"].sum().unstack("event")
+        q["IPC"] = q.instructions / q.cycles
+        ipc = q.IPC.unstack("little").rename(columns={False: "IPC big", True: "IPC little"})
+        ipc["little/big"] = ipc["IPC little"] / ipc["IPC big"]
+        md.append("## E7 IPC on big (Zen5) vs little (Zen5c) cores\n\n" + ipc.round(3).to_markdown() + "\n")
+        # vertex order: counters with the original vs. reordered IDs (4 KB pages)
+        ro = perf[(perf.hp == 0) & perf.graph.isin(perf[perf.reorder != "none"].graph.unique())]
+        q = ro.groupby(["graph", "reorder", "impl", "event"]).agg(c=("count", "sum"), r=("runs", "first")).reset_index()
+        q["per_edge"] = q.c / q.r / q.graph.map(edges)
+        q = q.pivot_table(index=["graph", "impl"], columns=["event", "reorder"], values="per_edge")
+        md.append("## E7 vertex order vs. counters per edge (4 KB pages)\n\n" + q.round(4).to_markdown() + "\n")
+
 open(os.path.join(RES, "summary.md"), "w").write("\n".join(md))
 print("wrote", os.path.join(RES, "summary.md"))

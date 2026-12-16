@@ -287,13 +287,25 @@ void cc_ecl_opt(const Graph& g, int* nstat, const Params& p_in, Stats& st) {
   std::vector<double> busy(T, 0.0);
   std::vector<double>* bp = p.trace ? &busy : nullptr;
 
-  // ---- init: first smaller neighbor (unchanged from ECL-CC) ----
-  for_vertices(n, p, [=](int v) {
-    const int beg = nidx[v], end = nidx[v + 1];
-    int m = v;
-    for (int i = beg; (m == v) && (i < end); i++) m = std::min(m, nlist[i]);
-    nstat[v] = m;
-  }, nullptr);
+  // ---- init ----
+  if (p.init_first) {
+    // only the first neighbor: with sorted adjacency lists it is the smallest one, so the result is
+    // identical to ECL-CC's init; ECL-CC's loop instead scans a whole list in vain whenever v has no
+    // smaller neighbor. Correct for any order: if nlist[beg] > v, v stays a root and the main loop
+    // processes all of v's smaller neighbors anyway (and position 0 is still the init edge for skip0).
+    #pragma omp parallel for schedule(static)
+    for (int v = 0; v < n; v++) {
+      const int beg = nidx[v];
+      nstat[v] = (beg < nidx[v + 1] && nlist[beg] < v) ? nlist[beg] : v;
+    }
+  } else {  // first smaller neighbor (unchanged from ECL-CC)
+    for_vertices(n, p, [=](int v) {
+      const int beg = nidx[v], end = nidx[v + 1];
+      int m = v;
+      for (int i = beg; (m == v) && (i < end); i++) m = std::min(m, nlist[i]);
+      nstat[v] = m;
+    }, nullptr);
+  }
   t[1] = omp_get_wtime();
 
   // ---- optional sampling phase ----

@@ -21,6 +21,7 @@ struct Params {
   int sample = 0;                // ecl-opt: sampling rounds (Afforest-style), 0 = off
   bool skip_init_edge = true;     // ecl-opt: do not re-process ECL-CC's init edge
   bool auto_mode = false;         // ecl-opt: pick sampling/edge-balancing from the average degree
+  bool init_first = false;       // ecl-opt: init looks only at the first neighbor (O(1) per vertex)
   bool compress_init = false;     // ecl-opt: compress the init forest before sampling
   bool sample_undirected = false; // ecl-opt: sample first k edges in both directions (Afforest-like)
   double auto_skew = 16.0;        // ecl-opt --auto: max/avg degree >= this -> undirected sampling (<= 0: off, v1 rule)

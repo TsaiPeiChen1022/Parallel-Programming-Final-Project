@@ -187,6 +187,14 @@ case "$EXP" in
     done
     rm -rf "$FIFO_DIR" ;;
 
+  # E8: init looks only at the first neighbor (found with the E7 phase/counter analysis), same batch
+  init1)
+    for g in ${GRAPHS:-$ALL}; do
+      run mixed8 "$PL_MIXED" 8 "$g" --time-limit 60 \
+        --cfg "-a ecl-base" --cfg "-a afforest" --cfg "-a sv" \
+        --cfg "-a ecl-opt --auto --sched dynamic" --cfg "-a ecl-opt --auto --sched dynamic --init-first"
+    done ;;
+
   stats)
     for g in ${GRAPHS:-$ALL}; do
       OMP_NUM_THREADS=8 "$BIN" -a stats "$G/$g.egr" 2>>"$LOG" | tail -n +$([[ -s "$RES/graph_stats.csv" ]] && echo 2 || echo 1) >> "$RES/graph_stats.csv"
