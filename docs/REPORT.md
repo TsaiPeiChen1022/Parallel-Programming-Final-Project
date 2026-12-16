@@ -163,7 +163,7 @@ OpenMP 版用 `schedule(guided)`；GPU 版依度數分三層（thread / warp / b
 | as-skitter | 3.0 | 7.40 | 0.386 | 0.086 | 3.4 | 0.79× |
 | kron_g500-21 | 12.6 | 14.45 | 2.210 | 0.586 | 25.9 | 0.47× |
 
-- **kernel**：GPU 優化版比 CPU ours 快 21–72 倍（2d 小圖 5 倍）。
+- **kernel**：GPU 優化版比 CPU ours 快 21–72 倍（2d 小圖 5 倍）；若改和 CPU 三者中最快者比，為 5–64 倍（`docs/GPU_NOTES.md` 採此基準，例如 r4-2e23 對 ours 53 倍、對 Afforest 40 倍）。
 - **抽樣在 GPU 上同樣有效**（同一套 k=2、1024 樣本、gflag 快照）：power-law／web 圖 3.1–5.6×、delaunay／r4 約 2×、道路圖 1.0×；雙向抽樣在 uk-2002、cit-Patents 較好，與 CPU 觀察一致。
 - **門檻（thread／warp／block 分級）**：無抽樣時 T_LOW=32–64 讓 power-law 圖快 12–22%，拿掉 block 層讓 kron 慢 2.4×；但與抽樣不疊加（±5%），因為 hub 都在最大元件內已被跳過。
 - **傳輸是瓶頸**：H2D＋D2H 佔 GPU 總時間 86–97%。pinned H2D ≈ 28 GB/s ≈ 7 G 條邊/s（int32 CSR）→ **CPU 吞吐量低於約 7 G 邊/s 時搬到 GPU 才划算**；2d 太小（固定開銷）為例外，in-2004（6.97）在分界線上。
