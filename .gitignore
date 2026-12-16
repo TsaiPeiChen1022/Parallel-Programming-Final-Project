@@ -1,4 +1,5 @@
 bin/
+gpu/bin/
 graphs/
 *.egr
 *.egr.part

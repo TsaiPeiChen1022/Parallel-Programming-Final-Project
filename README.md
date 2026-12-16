@@ -28,14 +28,15 @@ Connected Components
 
 ---
 
-# 專題內容（CPU 端）：圖結構與大小核 CPU 上的平行 Connected Components
+# 專題內容：圖結構與大小核 CPU 上的平行 Connected Components，以及 GPU 對照
 
-> 這是 **`cpu-experiments`** 分支，只包含 CPU 端的程式與實驗。GPU 端在 `gpu-experiments`，兩邊合併後的完整專題在 `main`。
+> 這是 **`main`** 分支：`cpu-experiments`（CPU 端）與 `gpu-experiments`（GPU 端）合併的結果，包含兩邊所有的程式、數據、圖表，以及完整的報告與投影片。
 
 **題目**：以 ECL-CC（Jaiganesh & Burtscher, HPDC'18）為 baseline，研究
 (1) RQ1：不同圖結構（道路、格網、三角網格、隨機、power-law、web、社群、極端的 path）下各平行 CC 演算法的效能差異；
 (2) RQ2：在大小核（AMD Zen5 + Zen5c）CPU 上的負載平衡與排程；
-(3) RQ3：針對 baseline 表現較差的圖設計優化，並用 ablation 量化每一項的貢獻。
+(3) RQ3：針對 baseline 表現較差的圖設計優化，並用 ablation 量化每一項的貢獻；
+(4) GPU 對照：同樣的抽樣搬到 RTX 5090 上的效果、ECL-CC GPU 版工作分配門檻、加上資料傳輸後什麼圖值得搬到 GPU。
 
 ## 分支
 
@@ -45,7 +46,9 @@ Connected Components
 | `cpu-experiments` | 只有 CPU 端（nova 叢集，AMD Zen5 + Zen5c 大小核）：OpenMP 程式、CPU 實驗 CSV／log／圖表、CPU 報告與投影片 |
 | `gpu-experiments` | 只有 GPU 端（RTX 5090）：CUDA 程式、GPU 實驗 CSV／log／圖表、GPU 報告與投影片 |
 
-## 主要結果（8 threads = 4 大核 + 4 小核，詳見 [docs/REPORT.md](docs/REPORT.md)）
+## 主要結果（詳見 [docs/REPORT.md](docs/REPORT.md)；GPU 細節見 [docs/GPU_NOTES.md](docs/GPU_NOTES.md)）
+
+CPU：Ryzen AI 7 350，8 threads = 4 大核 + 4 小核。GPU：RTX 5090。
 
 | 項目 | 結果 |
 |---|---|
@@ -56,6 +59,12 @@ Connected Components
 | 加入 4 顆小核 | 4 大核 → 4 大 + 4 小，原版再快 1.46–1.76 倍（依單核速度估算 ≈ 1.71） |
 | 抽樣方向（auto v2） | 度數分布偏斜（max/avg ≥ 16）時雙向抽樣：cit-Patents 0.88× → 1.25× |
 | 頂點編號 | hub 排前面讓原版 kron 慢 2.5–2.8 倍，卻讓 ours 快 1.7–2.7 倍 |
+| GPU：原版 kernel 吞吐量 | 每秒 27 G 條邊（road）到 82 G 條邊（kron） |
+| GPU：抽樣（k = 2） | power-law／社群／web 圖 3.1–5.6×、delaunay／r4 約 2×、道路圖 1.0×（`figures/gpu_kernel.png`） |
+| GPU：抽樣方向 | 雙向在 uk-2002、cit-Patents 較好（cit-Patents 2.4×）；LiveJournal、rmat22、kron、2d 有向較好。CPU 端的方向規則（max/avg degree ≥ 16 → 雙向）套到 GPU 上會讓 LiveJournal／rmat22／kron 慢 24%／10%／6%：最佳門檻因硬體而異 |
+| GPU：工作分配門檻 | T_LOW 32–64 讓 power-law 圖快 12–22%；T_LOW 4 讓 delaunay／r4 慢 3.9–4.2×；拿掉 block 層讓 kron 慢 2.4×（`figures/gpu_thresholds.png`）；但和抽樣不疊加（±5%） |
+| GPU：傳輸成本 | pageable 傳輸佔 GPU 總時間 86–97%；pinned H2D 約 28 GB/s，比 pageable 快 3 倍；pinned H2D + 最佳 kernel + D2H 中傳輸仍佔 83–98%（`figures/gpu_time_breakdown.png`） |
+| GPU vs CPU（CPU 端原版／ours／Afforest 中最快者） | 只看 kernel：GPU 快 6–62 倍；端到端：GPU 勝 7 張（road-USA 4.44×、europe 3.31×、cit-Patents 3.23×…）、CPU 勝 5 張（kron 0.42×）。分界線：CPU 每秒處理不到約 7 G 條邊的圖才值得搬到 GPU |
 
 ## 目錄
 
@@ -66,7 +75,6 @@ Connected Components
 | `src/others.cpp` | 對照組：Afforest、label propagation、Shiloach-Vishkin、serial union-find / BFS |
 | `src/main.cpp`, `src/cc.h`, `src/graph_io.cpp` | `ccbench` benchmark driver（輸出 CSV，每次執行都和 serial union-find 逐點比對；`--reorder bfs\|degree\|random` 做頂點重排） |
 | `src/graphtool.cpp` | MatrixMarket / edge list → `.egr` 轉檔、合成圖產生器（grid / ER / R-MAT / path） |
-| `third_party/ecl-cc/` | 原始 ECL-CC OpenMP 程式 `ECL-CC_11.cpp`、`ECLgraph.h`、ECL 轉檔工具與授權 `license.html`（未修改） |
 | `Makefile` | 產生 `bin/ccbench`、`bin/graphtool`、`bin/ecl-cc-orig` |
 | `scripts/get_graphs.sh` | 下載並轉換測試圖（`WITH_ECL=1` 另外下載 ECL 網站版 rmat22／r4-2e23） |
 | `scripts/make_manifest.sh` | 產生圖檔清單 `results/graphs_manifest.csv`（名稱、大小、md5、點數、邊數、來源） |
@@ -77,14 +85,32 @@ Connected Components
 | `results/summary.md` | 所有實驗的彙整表 |
 | `results/graph_stats.csv`, `results/graphs_manifest.csv` | 圖的結構統計（度數、直徑、元件數…）、圖檔清單 |
 | `results/v1/` | auto v1 規則時期的原始數據（E1、E2、E4、E5 已用 v2 重跑，舊數據保留） |
-| `results/logs/` | 每個 Slurm job 的 log、異常紀錄、demo 輸出 |
-| `figures/` | 圖表（`e1_*` 演算法比較、`e2_*` scaling、`e3_*` 排程、`e4_*` 消融、`e5_*` 頂點編號、`e6_*` 參數） |
-| `docs/REPORT.md` | CPU 端報告（題目、方法、6 組實驗的結果與討論、結論） |
-| `docs/slides/` | 投影片原始檔（CPU 部分，1920×1080 HTML，每頁 `<aside>` 是講稿） |
+| `gpu/ecl_cc_bench.cu` | GPU benchmark driver：ECL-CC kernel（未修改，只把門檻與 block 大小改成編譯期巨集）、抽樣版本（`sample2-dir`／`sample2-both`）、計時、與 serial union-find 逐點比對 |
+| `gpu/ECLgraph.h` | ECL 的 `.egr` 讀檔 |
+| `gpu/Makefile` | `bin/ecl_cc_bench` 與各門檻版本 `bin/ecl_cc_t<T_LOW>_<T_HIGH>_b<block>`（`ARCH ?= -arch=sm_120`） |
+| `gpu/mtx2egr.cpp` | SuiteSparse MatrixMarket → `.egr`（對稱化、去自迴圈、排序去重） |
+| `gpu/run_gpu.sh` | 對一個版本跑整份圖清單，寫入 `results/<csv>.csv` |
+| `gpu/run_all.sh` | 同一個 Slurm job 內跑 baseline／sample／transfer／thresh（同一張 GPU，數字可直接比） |
+| `gpu/run_thresh.sh`, `gpu/run_opt.sh` | 門檻／block 掃描；門檻 + 抽樣組合 |
+| `gpu/make_manifest.sh` | 產生圖檔清單 `results/gpu_graphs_manifest.csv`（來源 URL、大小、md5） |
+| `gpu/summarize_gpu.py` | `results/gpu_*.csv` → `results/gpu_summary.md`（中位數表、傳輸、與 CPU 對照） |
+| `gpu/plot_gpu.py` | `results/gpu_*.csv` → `figures/gpu_*.png` |
+| `results/gpu_*.csv` | 原始實驗數據（每次量測一列，格式見 `docs/COLLAB_GPU.md`） |
+| `results/gpu_summary.md` | 彙整表 |
+| `results/gpu_graphs_manifest.csv` | 圖檔清單 |
+| `third_party/ecl-cc/` | 原始 ECL-CC 程式（OpenMP `ECL-CC_11.cpp`、CUDA `ECL-CC_11.cu`、`ECLgraph.h`）、ECL 轉檔工具與授權 `license.html`（未修改） |
+| `results/logs/` | 每個實驗的 log（CPU：`<實驗>_<節點>_<時間>.log`；GPU：`gpu_*.log`、圖檔下載／轉檔紀錄 `graph_prep.log`）、異常紀錄、demo 輸出 |
+| `figures/` | CPU：`e1_*` 演算法比較、`e2_*` scaling、`e3_*` 排程、`e4_*` 消融、`e5_*` 頂點編號、`e6_*` 參數；GPU：`gpu_kernel.png`、`gpu_thresholds.png`、`gpu_time_breakdown.png` |
+| `docs/REPORT.md` | 完整報告（CPU 六組實驗 + GPU 對照、結論） |
+| `docs/GPU_NOTES.md` | GPU 端詳細報告：環境、方法、結果、重現步驟 |
+| `docs/COLLAB_GPU.md` | CPU／GPU 兩端共用的計時規則與 CSV 格式 |
+| `docs/slides/` | 完整投影片原始檔（17 頁，1920×1080 HTML，每頁 `<aside>` 是講稿） |
 
-測試圖（.egr）太大不放 git（uk-2002 有 2.1 GB），以 `results/graphs_manifest.csv` 的 URL、大小與 md5 重建。
+測試圖（.egr）太大不放 git（uk-2002 有 2.1 GB），以 `results/graphs_manifest.csv`（CPU）與 `results/gpu_graphs_manifest.csv`（GPU）的 URL、大小與 md5 重建。rmat22、r4-2e23 兩端用的都是 ECL 網站的版本做對照（CPU 端的名稱是 `rmat22-ecl`、`r4-2e23-ecl`）。
 
 ## 實驗
+
+CPU（`results/cpu_*.csv`，圖表 `figures/e*.png`）：
 
 | 實驗 | 研究問題 | 內容 | 數據 | 圖 |
 |---|---|---|---|---|
@@ -95,6 +121,19 @@ Connected Components
 | E4 ablation | RQ3 | 每項優化逐一加上去、auto v1 vs v2 | `cpu_ablation.csv` | `e4_ablation.png` |
 | E5 reorder | RQ1 | 原始／BFS／度數／隨機頂點編號 | `cpu_reorder.csv` | `e5_reorder.png` |
 | E6 params | RQ3 | heavy 門檻、抽樣輪數 k | `cpu_params.csv` | `e6_heavy_threshold.png` |
+
+GPU（`results/gpu_*.csv`，圖表 `figures/gpu_*.png`）：
+
+| 實驗 | 內容 | 數據 |
+|---|---|---|
+| 正確性 | 6 張小圖 × baseline／sample2-dir／sample2-both | `gpu_smallgraphs.csv` |
+| baseline | 原版 ECL-CC kernel，12 張圖 | `gpu_baseline.csv` |
+| sampling | k = 2，有向／雙向 | `gpu_sample.csv` |
+| transfer | pinned host memory 的 H2D／D2H | `gpu_transfer.csv` |
+| thresholds | T_LOW 4–64、T_HIGH 64–∞、block 128–1024，共 13 組 | `gpu_thresh.csv` |
+| opt | 門檻／block 調整 + 抽樣的組合 | `gpu_opt.csv` |
+
+所有時間：1 次 warm-up + 5 次量測取 median；kernel 時間只算 init → compute → flatten（`cudaEvent`），H2D／D2H 另外記在 `transfer_s` 與 `note`。
 
 ## 優化版 ECL-CC（`-a ecl-opt`）的選項
 
@@ -114,7 +153,9 @@ Connected Components
 
 最終版本 = `-a ecl-opt --auto --sched dynamic`（CSV 中的 variant 名稱 `dynamic+auto2`）。
 
-## 在課程叢集上重現
+## 重現
+
+### CPU（課程叢集 nova）
 
 ```bash
 make                                   # bin/ccbench, bin/graphtool, bin/ecl-cc-orig
@@ -138,9 +179,33 @@ TA demo：
 srun -p mixed -w nova-c05 -N1 -n1 -c8 --exclusive -t 10 scripts/demo.sh
 ```
 
+### GPU（RTX 5090 server）
+
+```bash
+cd gpu && make && g++ -O3 -fopenmp -o bin/mtx2egr mtx2egr.cpp
+for c in 4_352_b256 8_352_b256 16_352_b256 32_352_b256 64_352_b256 16_64_b256 16_128_b256 16_1024_b256 16_4096_b256 16_1000000000_b256 16_352_b128 16_352_b512 16_352_b1024 32_352_b512; do make bin/ecl_cc_t$c; done
+cd ..
+srun -p nvidia --gres=gpu:nvidia:1 gpu/run_all.sh     # baseline / sample / transfer / thresh（同一個 job）
+srun -p nvidia --gres=gpu:nvidia:1 gpu/run_opt.sh     # 門檻 + 抽樣
+python3 gpu/summarize_gpu.py results > results/gpu_summary.md
+python3 gpu/plot_gpu.py results figures               # 需要 matplotlib、pandas、numpy
+```
+
+測試圖放在 `graphs/<name>.egr`（例：`curl -fsSL https://suitesparse-collection-website.herokuapp.com/MM/DIMACS10/road_usa.tar.gz | tar xzO road_usa/road_usa.mtx | gpu/bin/mtx2egr - graphs/USA-road-d.USA.egr`）。
+
 ## 實驗環境
+
+CPU：
 
 - nova 叢集運算節點：AMD Ryzen AI 7 350，4 × Zen5（CPU 0,2,4,6，最高 5.09 GHz）+ 4 × Zen5c（CPU 1,3,5,7，最高 3.51 GHz），16 MB L3，30 GB RAM
 - g++ 13.3，`-O3 -march=native -fopenmp`
 - 計時只含演算法本身（不含讀檔、驗證），1 次 warm-up + 5 次量測取 median
 - 每個實驗固定在同一台節點、`--exclusive`
+
+GPU：
+
+| 項目 | 值 |
+|---|---|
+| GPU | NVIDIA GeForce RTX 5090（GB202, sm_120），170 SMs，32 GB GDDR7 |
+| 主機 | gpu4（2× AMD EPYC 9654），Slurm `srun -p nvidia --gres=gpu:nvidia:1` |
+| 工具 | CUDA 13.4（`nvcc -O3 -arch=sm_120`），driver 595.112 |
