@@ -29,6 +29,8 @@ Note: the original `__launch_bounds__(256, 2048/256)` asks for 2048 threads/SM; 
 
 ## 結果（全部 12 張圖、所有版本、所有 5 次量測皆 verified=1；完整表格見 `results/gpu_summary.md`）
 
+圖表（`gpu/plot_gpu.py`）：§1 → `figures/gpu_kernel.png`、§2 → `figures/gpu_thresholds.png`、§3 → `figures/gpu_time_breakdown.png`（pinned H2D + 最佳 kernel + D2H 的比例，與 `gpu_summary.md` 的端到端定義相同；這個定義下傳輸佔 83–98%，下表的 86–97% 是 pageable 傳輸相對原版 kernel）。
+
 CSV：`results/gpu_smallgraphs.csv`（6 張小圖的正確性檢查，baseline／sample2-dir／sample2-both 共 18 組全部通過）、`results/gpu_baseline.csv`、`gpu_sample.csv`（sample2-dir / sample2-both）、`gpu_transfer.csv`（pinned host memory）、`gpu_thresh.csv`（13 組門檻／block size）、`gpu_opt.csv`（門檻＋sampling 組合）。
 同一個表內的數字都來自同一個 Slurm job（同一張 GPU）；不同 job 之間觀察到約 ±10% 的系統性差異，所以 speedup 只在同一 job 內比較。
 
@@ -98,6 +100,7 @@ g++ -O3 -fopenmp -o bin/mtx2egr mtx2egr.cpp && cd ..
 srun -p nvidia --gres=gpu:nvidia:1 gpu/run_all.sh     # baseline / sample / transfer / thresh (same job)
 srun -p nvidia --gres=gpu:nvidia:1 gpu/run_opt.sh     # thresholds + sampling combined
 python3 gpu/summarize_gpu.py results > results/gpu_summary.md
+python3 gpu/plot_gpu.py results figures              # figures/gpu_kernel.png, gpu_thresholds.png, gpu_time_breakdown.png
 ```
 Graphs go in `graphs/<name>.egr` (not in git: uk-2002 is 2.1 GB, over GitHub's 100 MB per-file limit). `results/gpu_graphs_manifest.csv` lists each graph's source URL, size and md5 (`gpu/make_manifest.sh`); download/conversion logs are in `results/logs/graph_prep.log`. The original ECL-CC sources are kept untouched in `third_party/ecl-cc/` (with `license.html`). SuiteSparse conversion example:
 `curl -fsSL https://suitesparse-collection-website.herokuapp.com/MM/DIMACS10/road_usa.tar.gz | tar xzO road_usa/road_usa.mtx | gpu/bin/mtx2egr - graphs/USA-road-d.USA.egr`

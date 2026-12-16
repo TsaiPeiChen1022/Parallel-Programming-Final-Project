@@ -1,27 +1,120 @@
 # Parallel-Programming-Final-Project
 Connected Components
- 
+
 ## 作業要求:
 1. 自行定義一個利用平行計算方法的研究題目
 2. 目的是展示如何利用平行計算方法實現一個計算的應用，或改善原有程式的效能
 3. 必須要有程式實作，期末會安排每組10分鐘的助教demo(與作業5一起)
    demo時簡述時做了甚麼code即可，助教會評估實作的難易度
 4. 一份簡報投影片，在期末做15分鐘的口頭報告(上傳預錄影片)
- 
+
 ## 繳交內容:
 1. 在deadline(12/20 23:59)前，上傳(1)報告投影片和(2)錄製影片的google drive link
 2. 程式碼不需要繳交，但要在課程的程式環境(或自行準備的環境)，完成demo
- 
+
 ## 評分標準: (評分表會在分組完成後公告)
 1. 題目的定義
 2. 作法的合理性
 3. 實作的技術難度
 4. 結果的評量方式與討論
 5. 內容的表達清晰度
- 
+
 ## 配分:
 1. Demo: 30%
 2. 口頭報告: 70%
- 
-## 報告形式: 
+
+## 報告形式:
 * 預錄影片
+
+---
+
+# 專題內容（GPU 端）：ECL-CC 在 RTX 5090 上的抽樣、工作分配門檻與傳輸成本
+
+> 這是 **`gpu-experiments`** 分支，只包含 GPU 端的程式與實驗。CPU 端（OpenMP、大小核）在 `cpu-experiments`，兩邊合併後的完整專題（含 CPU 與 GPU 對照）在 `main`。
+
+**題目**：以 ECL-CC CUDA 版（Jaiganesh & Burtscher, HPDC'18，`ECL-CC_11.cu`）為 baseline，在 RTX 5090 上研究
+(1) CPU 端的 Afforest 式抽樣（k = 2，有向／雙向）搬到 GPU 上效果如何；
+(2) ECL-CC 依度數把點分給 thread／warp／block 的門檻（T_LOW = 16、T_HIGH = 352）與 block 大小在新 GPU 上是否仍合適；
+(3) 加上主機與 GPU 之間的資料傳輸後，什麼樣的圖搬到 GPU 才划算。
+
+## 分支
+
+| 分支 | 內容 |
+|---|---|
+| `main` | `cpu-experiments` 與 `gpu-experiments` 合併的結果：完整程式、全部實驗數據、CPU＋GPU 完整報告與投影片 |
+| `cpu-experiments` | 只有 CPU 端（nova 叢集，AMD Zen5 + Zen5c 大小核）：OpenMP 程式、CPU 實驗 CSV／log／圖表、CPU 報告與投影片 |
+| `gpu-experiments` | 只有 GPU 端（RTX 5090）：CUDA 程式、GPU 實驗 CSV／log／圖表、GPU 報告與投影片 |
+
+## 主要結果（12 張圖，所有版本、所有量測皆 verified=1；詳見 [docs/GPU_NOTES.md](docs/GPU_NOTES.md)、[results/gpu_summary.md](results/gpu_summary.md)）
+
+| 項目 | 結果 |
+|---|---|
+| 原版 kernel 吞吐量 | 每秒 27 G 條邊（road）到 82 G 條邊（kron） |
+| 抽樣（k = 2） | power-law／社群／web 圖 3.1–5.6×、delaunay／r4 約 2×、道路圖 1.0×（`figures/gpu_kernel.png`） |
+| 抽樣方向 | 雙向在 uk-2002、cit-Patents 較好（cit-Patents 2.4×）；LiveJournal、rmat22、kron、2d 有向較好。CPU 端的方向規則（max/avg degree ≥ 16 → 雙向）套到 GPU 上會讓 LiveJournal／rmat22／kron 慢 24%／10%／6%：最佳門檻因硬體而異 |
+| 工作分配門檻 | T_LOW 32–64 讓 power-law 圖快 12–22%；T_LOW 4 讓 delaunay／r4 慢 3.9–4.2×；拿掉 block 層讓 kron 慢 2.4×（`figures/gpu_thresholds.png`）；但和抽樣不疊加（±5%） |
+| 傳輸成本 | pageable 傳輸佔 GPU 總時間 86–97%；pinned H2D 約 28 GB/s，比 pageable 快 3 倍；pinned H2D + 最佳 kernel + D2H 中傳輸仍佔 83–98%（`figures/gpu_time_breakdown.png`） |
+| GPU vs CPU（Ryzen AI 7 350，8 threads，CPU 端最快的版本） | 只看 kernel：GPU 快 6–62 倍；端到端：GPU 勝 7 張（road-USA 4.44×、europe 3.31×、cit-Patents 3.23×…）、CPU 勝 5 張（kron 0.42×）。分界線：CPU 每秒處理不到約 7 G 條邊的圖才值得搬到 GPU |
+
+CPU 的數字取自 `cpu-experiments` 的最終版本（auto v2），寫在 `gpu/summarize_gpu.py` 的 `CPU_MS`；CPU 的原始數據在 `cpu-experiments` 分支。
+
+## 目錄
+
+| 路徑 | 內容 |
+|---|---|
+| `gpu/ecl_cc_bench.cu` | GPU benchmark driver：ECL-CC kernel（未修改，只把門檻與 block 大小改成編譯期巨集）、抽樣版本（`sample2-dir`／`sample2-both`）、計時、與 serial union-find 逐點比對 |
+| `gpu/ECLgraph.h` | ECL 的 `.egr` 讀檔 |
+| `gpu/Makefile` | `bin/ecl_cc_bench` 與各門檻版本 `bin/ecl_cc_t<T_LOW>_<T_HIGH>_b<block>`（`ARCH ?= -arch=sm_120`） |
+| `gpu/mtx2egr.cpp` | SuiteSparse MatrixMarket → `.egr`（對稱化、去自迴圈、排序去重） |
+| `gpu/run_gpu.sh` | 對一個版本跑整份圖清單，寫入 `results/<csv>.csv` |
+| `gpu/run_all.sh` | 同一個 Slurm job 內跑 baseline／sample／transfer／thresh（同一張 GPU，數字可直接比） |
+| `gpu/run_thresh.sh`, `gpu/run_opt.sh` | 門檻／block 掃描；門檻 + 抽樣組合 |
+| `gpu/make_manifest.sh` | 產生圖檔清單 `results/gpu_graphs_manifest.csv`（來源 URL、大小、md5） |
+| `gpu/summarize_gpu.py` | `results/gpu_*.csv` → `results/gpu_summary.md`（中位數表、傳輸、與 CPU 對照） |
+| `gpu/plot_gpu.py` | `results/gpu_*.csv` → `figures/gpu_*.png` |
+| `third_party/ecl-cc/` | 原始 ECL-CC CUDA 程式 `ECL-CC_11.cu`、`ECLgraph.h` 與授權 `license.html`（未修改；OpenMP 版在 `cpu-experiments`） |
+| `results/gpu_*.csv` | 原始實驗數據（每次量測一列，格式見 `docs/COLLAB_GPU.md`） |
+| `results/gpu_summary.md` | 彙整表 |
+| `results/gpu_graphs_manifest.csv` | 圖檔清單 |
+| `results/logs/` | 每個實驗的 log、圖檔下載／轉檔紀錄 `graph_prep.log` |
+| `figures/` | `gpu_kernel.png`（原版 vs 抽樣）、`gpu_thresholds.png`（門檻掃描）、`gpu_time_breakdown.png`（傳輸 vs kernel） |
+| `docs/GPU_NOTES.md` | GPU 端報告：環境、方法、結果與討論、重現步驟 |
+| `docs/COLLAB_GPU.md` | CPU／GPU 兩端共用的計時規則與 CSV 格式 |
+| `docs/slides/` | 投影片原始檔（GPU 對照那一頁，1920×1080 HTML，`<aside>` 是講稿） |
+
+測試圖（.egr）太大不放 git（uk-2002 有 2.1 GB，超過 GitHub 單檔 100 MB 上限），以 `results/gpu_graphs_manifest.csv` 的 URL 與 md5 重建。
+
+## 實驗
+
+| 實驗 | 內容 | 數據 |
+|---|---|---|
+| 正確性 | 6 張小圖 × baseline／sample2-dir／sample2-both | `gpu_smallgraphs.csv` |
+| baseline | 原版 ECL-CC kernel，12 張圖 | `gpu_baseline.csv` |
+| sampling | k = 2，有向／雙向 | `gpu_sample.csv` |
+| transfer | pinned host memory 的 H2D／D2H | `gpu_transfer.csv` |
+| thresholds | T_LOW 4–64、T_HIGH 64–∞、block 128–1024，共 13 組 | `gpu_thresh.csv` |
+| opt | 門檻／block 調整 + 抽樣的組合 | `gpu_opt.csv` |
+
+所有時間：1 次 warm-up + 5 次量測取 median；kernel 時間只算 init → compute → flatten（`cudaEvent`），H2D／D2H 另外記在 `transfer_s` 與 `note`。
+
+## 重現
+
+```bash
+cd gpu && make && g++ -O3 -fopenmp -o bin/mtx2egr mtx2egr.cpp
+for c in 4_352_b256 8_352_b256 16_352_b256 32_352_b256 64_352_b256 16_64_b256 16_128_b256 16_1024_b256 16_4096_b256 16_1000000000_b256 16_352_b128 16_352_b512 16_352_b1024 32_352_b512; do make bin/ecl_cc_t$c; done
+cd ..
+srun -p nvidia --gres=gpu:nvidia:1 gpu/run_all.sh     # baseline / sample / transfer / thresh（同一個 job）
+srun -p nvidia --gres=gpu:nvidia:1 gpu/run_opt.sh     # 門檻 + 抽樣
+python3 gpu/summarize_gpu.py results > results/gpu_summary.md
+python3 gpu/plot_gpu.py results figures               # 需要 matplotlib、pandas、numpy
+```
+
+測試圖放在 `graphs/<name>.egr`（例：`curl -fsSL https://suitesparse-collection-website.herokuapp.com/MM/DIMACS10/road_usa.tar.gz | tar xzO road_usa/road_usa.mtx | gpu/bin/mtx2egr - graphs/USA-road-d.USA.egr`）。
+
+## 實驗環境
+
+| 項目 | 值 |
+|---|---|
+| GPU | NVIDIA GeForce RTX 5090（GB202, sm_120），170 SMs，32 GB GDDR7 |
+| 主機 | gpu4（2× AMD EPYC 9654），Slurm `srun -p nvidia --gres=gpu:nvidia:1` |
+| 工具 | CUDA 13.4（`nvcc -O3 -arch=sm_120`），driver 595.112 |
