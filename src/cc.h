@@ -23,6 +23,7 @@ struct Params {
   bool auto_mode = false;         // ecl-opt: pick sampling/edge-balancing from the average degree
   bool compress_init = false;     // ecl-opt: compress the init forest before sampling
   bool sample_undirected = false; // ecl-opt: sample first k edges in both directions (Afforest-like)
+  double auto_skew = 16.0;        // ecl-opt --auto: max/avg degree >= this -> undirected sampling (<= 0: off, v1 rule)
   int afforest_rounds = 2;       // afforest: neighbor rounds
   double big_ratio = 0.0;        // hetero: speed ratio big/little core (0 = from cpufreq)
   bool trace = false;            // record per-thread busy time of the main phase

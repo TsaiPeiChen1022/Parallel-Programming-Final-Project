@@ -105,7 +105,7 @@ if os.path.exists(st_path):
 ALG = [("uf:default", "Union-find (serial)"), ("bfs:default", "BFS (serial)"),
        ("lp:default", "Label propagation"), ("sv:default", "Shiloach-Vishkin"),
        ("afforest:r2", "Afforest"), ("ecl-cc:baseline", "ECL-CC (original)"),
-       ("ecl-opt:dynamic+auto", "ECL-CC (ours)")]
+       ("ecl-opt:dynamic+auto2", "ECL-CC (ours)")]
 ALG_COLOR = {k: SLOTS[i] for i, (k, _) in enumerate(ALG)}
 df = load("algos")
 if df is not None:
@@ -147,7 +147,7 @@ if df is not None:
               ("random", ["r4-2e23", "er-2e23-d2", "rmat22", "kron_g500-logn21"]),
               ("social / web / citation", ["soc-LiveJournal1", "in-2004", "uk-2002", "cit-Patents", "as-skitter",
                                            "citationCiteseer", "amazon0601", "coPapersDBLP"])]
-    cols = ["lp:default", "sv:default", "afforest:r2", "ecl-opt:dynamic+auto"]
+    cols = ["lp:default", "sv:default", "afforest:r2", "ecl-opt:dynamic+auto2"]
     cnames = ["Label\npropagation", "Shiloach-\nVishkin", "Afforest", "ECL-CC\n(ours)"]
     rows = [g for _, gs in GROUPS for g in gs if g in sp.index]
     val = np.log2(pd.DataFrame({c: base / t[c] for c in cols}).loc[rows].astype(float))
@@ -225,7 +225,7 @@ if df is not None:
            ("ecl-opt:guided", "guided"), ("ecl-opt:hetero", "hetero-static"),
            ("ecl-opt:static+eb", "static + edge-bal."), ("ecl-opt:dynamic+eb", "dynamic + edge-bal."),
            ("ecl-opt:hetero+eb", "hetero + edge-bal."), ("ecl-opt:guided+auto", "auto, guided"),
-           ("ecl-opt:dynamic+auto", "auto, dynamic (ours)"), ("ecl-opt:hetero+auto", "auto, hetero")]
+           ("ecl-opt:dynamic+auto", "auto v1, dynamic"), ("ecl-opt:hetero+auto", "auto, hetero")]
     names = dict(SCH)
     for dev in ["mixed8", "big4", "little4"]:
         d = m[m.device == dev]
@@ -303,8 +303,9 @@ if df is not None:
            ("ecl-opt:dynamic+eb+s2", "+ edge-bal. + sampling"),
            ("ecl-opt:dynamic+eb+s2u", "+ edge-bal. + undirected sampling"),
            ("ecl-opt:dynamic+eb+s2c", "+ edge-bal. + sampling + compress"),
-           ("ecl-opt:dynamic+auto", "auto (ours)"), ("afforest:r2", "Afforest")]
-    CHART = ["ecl-opt:guided", "ecl-opt:dynamic", "ecl-opt:dynamic+eb+s2", "ecl-opt:dynamic+auto", "afforest:r2"]
+           ("ecl-opt:dynamic+auto", "auto v1: avg degree"),
+           ("ecl-opt:dynamic+auto2", "auto v2: + skew (ours)"), ("afforest:r2", "Afforest")]
+    CHART = ["ecl-opt:guided", "ecl-opt:dynamic", "ecl-opt:dynamic+auto", "ecl-opt:dynamic+auto2", "afforest:r2"]
     keys = [k for k, _ in ABL if k in t]
     names = dict(ABL)
     sp = pd.DataFrame({k: t["ecl-base:default"] / t[k] for k in keys})
@@ -319,10 +320,14 @@ if df is not None:
     md.append("## E4 ablation: speedup over original ECL-CC (8 threads)\n\n"
               + sp.rename(columns=names).round(2).to_markdown() + "\n\nGeometric mean:\n\n"
               + gm.rename(index=names).round(3).to_frame("geomean").to_markdown() + "\n")
-    ms = df[df.label == "ecl-opt:dynamic+eb+s2"].copy()
-    ms["skip"] = ms.note.str.extract(r"skip=([0-9.]+)")[0].astype(float)
-    md.append("Fraction of vertices skipped by sampling (in the largest component after 2 rounds):\n\n"
-              + ms.groupby("graph").skip.median().loc[order_graphs(ms.graph)].round(3).to_frame().to_markdown() + "\n")
+    sk = {}
+    for k, col in [("ecl-opt:dynamic+eb+s2", "directed"), ("ecl-opt:dynamic+eb+s2u", "both directions"),
+                   ("ecl-opt:dynamic+auto2", "auto v2")]:
+        ms = df[df.label == k].copy()
+        sk[col] = ms.note.str.extract(r"skip=([0-9.]+)")[0].astype(float).groupby(ms.graph).median()
+    sk = pd.DataFrame(sk)
+    md.append("Fraction of vertices skipped by sampling (in the largest component after 2 rounds; empty = no sampling):\n\n"
+              + sk.loc[order_graphs(sk.index)].round(3).to_markdown() + "\n")
 
 # ---------------------------------------------------------------- E5 reorder
 df = load("reorder")
@@ -330,7 +335,7 @@ if df is not None:
     df["ro"] = df.variant.str.extract(r"\+ro-(\w+)")[0].fillna("none")
     df["alg"] = df.impl + ":" + df.variant.str.replace(r"\+ro-\w+", "", regex=True)
     m = med(df, ["graph", "alg", "ro"])
-    algs = [("ecl-base:default", "ECL-CC (original)"), ("ecl-opt:dynamic+auto", "ECL-CC (ours)"),
+    algs = [("ecl-base:default", "ECL-CC (original)"), ("ecl-opt:dynamic+auto2", "ECL-CC (ours)"),
             ("afforest:r2", "Afforest"), ("uf:default", "Union-find (serial)")]
     ros = ["none", "bfs", "degree", "random"]
     graphs = order_graphs(m.graph)

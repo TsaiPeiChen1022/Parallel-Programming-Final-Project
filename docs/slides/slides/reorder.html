@@ -1,11 +1,11 @@
 <section id="reorder" class="alt" lang="zh-TW" style="padding:72px 128px">
 <p class="eyebrow">RQ3 · 頂點編號的影響（同一張圖，換編號）</p>
-<h2 class="t" style="margin-bottom:20px;font-size:52px">同一個重排，讓原版慢 3 倍，卻讓我們快 1.8–2.9 倍</h2>
-<img src="/_blob/1d19f3b8d1b2d877281cc61c8fab9ab3" alt="三個面板分別是原版 ECL-CC、我們的 ECL-CC、Afforest，在 8 張圖上用 BFS 順序、依度數排序、隨機順序時相對原順序的時間。隨機順序在格網與道路圖慢 2–5 倍；BFS 與度數排序讓原版在 kron21 慢 3.2 與 2.8 倍，但讓我們與 Afforest 在 rmat22、kron21 快 2–3.7 倍" style="width:1664px;height:560px;object-fit:contain;background:#FFFFFF;border-radius:12px">
+<h2 class="t" style="margin-bottom:20px;font-size:52px">同一個重排，讓原版慢 2.8 倍，卻讓我們快 1.7–2.7 倍</h2>
+<img src="/_blob/ce00f879e6707a33cb901974d8b902d9" alt="三個面板分別是原版 ECL-CC、我們的 ECL-CC、Afforest，在 8 張圖上用 BFS 順序、依度數排序、隨機順序時相對原順序的時間。隨機順序在格網與道路圖慢 2–5 倍；BFS 與度數排序讓原版在 kron21 慢 2.5 與 2.8 倍，但讓我們在 rmat22、kron21 快 1.7–2.7 倍、Afforest 快 2.9–3.7 倍" style="width:1664px;height:560px;object-fit:contain;background:#FFFFFF;border-radius:12px">
 <div class="row" style="margin-top:24px">
-<div class="card stage" style="--i:0;padding:20px 26px;gap:6px"><p class="ko">隨機編號</p><p class="small">格網、道路慢 2–5×（Afforest europe 4.9×）：局部性是道路圖快的原因。</p></div>
-<div class="card stage" style="--i:1;padding:20px 26px;gap:6px"><p class="k">BFS 編號</p><p class="small">road-USA：原版 85 → 42 ms、Afforest 79 → 35 ms。</p></div>
-<div class="card stage" style="--i:2;padding:20px 26px;gap:6px"><p class="ko">hub 排在前面</p><p class="small">原版 kron 34 → 94–107 ms；ours 13 → 6–7 ms、rmat 21 → 7–8 ms。</p></div>
+<div class="card stage" style="--i:0;padding:20px 26px;gap:6px"><p class="ko">隨機編號</p><p class="small">格網、道路慢 2–5×（Afforest europe 4.8×）：局部性是道路圖快的原因。</p></div>
+<div class="card stage" style="--i:1;padding:20px 26px;gap:6px"><p class="k">BFS 編號</p><p class="small">road-USA：原版 86 → 43 ms、Afforest 78 → 35 ms。</p></div>
+<div class="card stage" style="--i:2;padding:20px 26px;gap:6px"><p class="ko">hub 排在前面</p><p class="small">原版 kron 34 → 85–94 ms；ours 11 → 6–7 ms、rmat 18 → 7–8 ms。</p></div>
 </div>
-<aside>最後一個實驗：同一張圖只換頂點編號，看各演算法的反應。隨機打亂編號時，格網和道路圖會慢 2 到 5 倍，表示這些圖快的原因是原本編號的局部性；反過來用 BFS 順序重新編號，原版在美國道路圖上從 85 毫秒變成 42 毫秒。最有意思的是把高度數的 hub 排到前面，也就是度數排序和從最大度數點開始的 BFS：原版 ECL-CC 在 kron 上反而慢了將近 3 倍，我們卻快了 1.8 到 2.9 倍，Afforest 更快到 3.7 倍。我們的推測是：hub 的鄰接表很長，排在最前面時 guided 排程把它們整批分給第一個 thread，造成不平衡；而抽樣的前兩條邊剛好都連到 hub，一下子就把大部分點連進最大元件。這說明優化的效果和圖的編號是互相影響的。</aside>
+<aside>最後一個實驗：同一張圖只換頂點編號，看各演算法的反應。隨機打亂編號時，格網和道路圖會慢 2 到 5 倍，表示這些圖快的原因是原本編號的局部性；反過來用 BFS 順序重新編號，原版在美國道路圖上從 86 毫秒變成 43 毫秒。最有意思的是把高度數的 hub 排到前面，也就是度數排序和從最大度數點開始的 BFS：原版 ECL-CC 在 kron 上反而慢了將近 3 倍，我們卻快了 1.7 到 2.7 倍，Afforest 更快到 3.7 倍。我們的推測是：hub 的鄰接表很長，排在最前面時 guided 排程把它們整批分給第一個 thread，造成不平衡；而抽樣的前兩條邊剛好都連到 hub，一下子就把大部分點連進最大元件。這說明優化的效果和圖的編號是互相影響的。</aside>
 </section>

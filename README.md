@@ -65,7 +65,8 @@ GPU 端（ECL-CC CUDA）在另一台 server 進行，數據格式見 [docs/COLLA
 | `--sample K` | Afforest 式取樣：先只處理每個點的前 K 條邊、找出最大元件，主迴圈略過最大元件內的點。只取 ECL-CC 本來就會處理的邊（`v > 鄰居`），所以不增加工作量 |
 | `--sample-undirected` | 取樣時兩個方向都取（Afforest 原始做法） |
 | `--no-skip0` | 關閉「略過 init 已連結的第 0 條邊」 |
-| `--auto` | 依平均度數自動決定：平均度數 ≥ 4 才開取樣與 edge-balancing |
+| `--auto` | 依圖結構自動決定：平均度數 ≥ 4 才開取樣（k=2）與 edge-balancing；其中最大度數 ÷ 平均度數 ≥ 16（度數分布偏斜）時改為雙向抽樣 |
+| `--auto-skew X` | 上述偏斜度門檻（預設 16；0 = 舊規則 v1，只看平均度數、一律有向抽樣） |
 | `--trace` | 紀錄每個 thread 的完成時間（看負載不平衡） |
 
 最終版本 = `-a ecl-opt --auto --sched dynamic`。

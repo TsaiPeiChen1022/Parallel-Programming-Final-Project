@@ -1,11 +1,11 @@
 <section id="ablation" lang="zh-TW" style="padding:72px 128px">
 <p class="eyebrow">RQ3 · 消融實驗：每一步貢獻多少（8 threads，18 張圖）</p>
-<h2 class="t" style="margin-bottom:20px;font-size:52px">排程給 1.30×，抽樣再推到 1.49×，按度數開關後 1.61×</h2>
-<img src="/_blob/d1c81ab09e079919c13a2ea101035939" alt="18 張圖上各優化步驟相對原版 ECL-CC 的加速比長條圖：skip init edge、dynamic,1024、edge-balanced + sampling、auto（ours）與 Afforest" style="width:1664px;height:520px;object-fit:contain;background:#FFFFFF;border-radius:12px">
+<h2 class="t" style="margin-bottom:20px;font-size:50px">排程 1.20×，抽樣 1.44×，依度數開關 1.56×，再依偏斜選方向 1.66×</h2>
+<img src="/_blob/a58c13a93a1275c107bab99619ac4c79" alt="18 張圖上各優化步驟相對原版 ECL-CC 的加速比長條圖：skip init edge、dynamic,1024、auto v1（只看平均度數）、auto v2（再依偏斜度選抽樣方向，ours）與 Afforest" style="width:1664px;height:520px;object-fit:contain;background:#FFFFFF;border-radius:12px">
 <table class="data" style="margin-top:20px;font-size:22px">
-<tr><th>幾何平均（vs 原版）</th><th class="r">重寫</th><th class="r">+ skip init</th><th class="r">+ dynamic</th><th class="r">+ 抽樣</th><th class="r">+ edge-bal. + 抽樣</th><th class="r">+ 無向抽樣</th><th class="r">+ compress</th><th class="r">auto（ours）</th><th class="r">Afforest</th></tr>
-<tr class="hl"><td>18 張圖</td><td class="r">1.02</td><td class="r">1.08</td><td class="r">1.30</td><td class="r">1.49</td><td class="r">1.44</td><td class="r">1.49</td><td class="r">1.38</td><td class="r"><b>1.61</b></td><td class="r">1.40</td></tr>
+<tr><th>幾何平均（vs 原版）</th><th class="r">重寫</th><th class="r">+ skip init</th><th class="r">+ dynamic</th><th class="r">+ 抽樣</th><th class="r">+ edge-bal.</th><th class="r">+ compress</th><th class="r">auto v1</th><th class="r">auto v2（ours）</th><th class="r">Afforest</th></tr>
+<tr class="hl"><td>18 張圖</td><td class="r">0.96</td><td class="r">1.00</td><td class="r">1.20</td><td class="r">1.44</td><td class="r">1.40</td><td class="r">1.35</td><td class="r">1.56</td><td class="r"><b>1.66</b></td><td class="r">1.37</td></tr>
 </table>
-<p class="cap">抽樣：kron 2.96×、coPapersDBLP 3.28×，但 europe 只剩 0.60×、road 0.80× → auto 規則：平均度 &lt; 4 不抽樣。edge-balanced（1.24）與 compress-init（1.38）都比不用差：負面結果。此批與 RQ1 獨立執行：原版時間兩批差 −2% 至 +19%，ours 在 ±6% 內（RQ1 為 1.54×）。</p>
-<aside>這頁是消融實驗，看每一步各貢獻多少，所有數字都是 18 張圖的幾何平均。我們先確認重寫版和原版一樣快，1.02。跳過初始化已經處理過的那條邊，到 1.08；換成 dynamic chunk 1024，到 1.30，這是最大的一步之一。加上抽樣到 1.49，但抽樣不是每張圖都好：kron 和 coPapers 快了將近 3 倍，europe 和 road 卻反而變慢到 0.6、0.8。所以 auto 規則依平均度數決定要不要抽樣，最後是 1.61 倍，比 Afforest 的 1.40 還高。也有兩個負面結果：edge-balanced 切工作和初始化時壓縮路徑，平均都比不做差，我們保留在程式裡當選項，但不在預設路徑上。另外，兩個方向都抽樣在 power-law 圖上更好，但在格網上較差，這是 auto 規則還能改進的地方。</aside>
+<p class="cap">抽樣兩極：kron 2.88×，但 europe 0.64×、road 0.81× → v1：平均度 &lt; 4 不抽樣。v2：最大 ÷ 平均度數 ≥ 16 時雙向抽樣，cit-Patents 0.88 → 1.22×、in-2004 1.12 → 1.32×、uk-2002 1.09 → 1.28×。edge-balanced、compress-init 都比不做差（負面結果）。</p>
+<aside>這頁是消融實驗，看每一步各貢獻多少，數字都是 18 張圖的幾何平均。重寫版和原版差不多，0.96，在量測誤差之內。跳過初始化已經處理過的那條邊，到 1.00；換成 dynamic chunk 1024，到 1.20。加上抽樣到 1.44，但抽樣是兩極的：kron 快了將近 3 倍，europe 和 road 卻變慢到 0.64、0.81。所以 auto 第一版依平均度數決定要不要抽樣，到 1.56。第二版再看度數分布偏不偏：最大度數超過平均的 16 倍，就兩個方向都抽，cit-Patents 從輸原版變成快 1.22 倍，網頁圖也都快了將近兩成，最後是 1.66 倍，比 Afforest 的 1.37 高。門檻 16 是從這批圖挑的：格網、三角網格、均勻隨機圖的偏斜度都在 4.3 以下，其他圖都在 58 以上，中間任何值選擇都一樣。也有兩個負面結果：edge-balanced 和初始化時壓縮路徑，平均都比不做差。</aside>
 </section>

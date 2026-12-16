@@ -112,6 +112,7 @@ case "$EXP" in
         --cfg "-a ecl-opt --sched dynamic --eb --sample 2" \
         --cfg "-a ecl-opt --sched dynamic --eb --sample 2 --sample-undirected" \
         --cfg "-a ecl-opt --sched dynamic --eb --sample 2 --compress-init" \
+        --cfg "-a ecl-opt --auto --auto-skew 0 --sched dynamic" \
         --cfg "-a ecl-opt --auto --sched dynamic" \
         --cfg "-a afforest"
     done ;;

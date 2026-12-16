@@ -1,0 +1,30 @@
+# Wed Dec 16 07:07:09 PM UTC 2026  nova-c05  exp=reorder  commit=2adc313
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 19:07:09 mixed8 T=8 in-2004 --reorder none --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest --cfg -a uf
+# in-2004: 1382908 nodes, 27182946 edges, read 0.02s
+== 19:07:09 mixed8 T=8 in-2004 --reorder random --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest --cfg -a uf
+# in-2004: 1382908 nodes, 27182946 edges, read 0.02s
+# reorder random: 0.10s
+== 19:07:10 mixed8 T=8 in-2004 --reorder degree --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest --cfg -a uf
+# in-2004: 1382908 nodes, 27182946 edges, read 0.02s
+# reorder degree: 0.11s
+== 19:07:10 mixed8 T=8 in-2004 --reorder bfs --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest --cfg -a uf
+# in-2004: 1382908 nodes, 27182946 edges, read 0.02s
+# reorder bfs: 0.06s
+# done Wed Dec 16 07:07:11 PM UTC 2026
+# Wed Dec 16 07:07:11 PM UTC 2026  nova-c05  exp=reorder  commit=2adc313
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 19:07:11 mixed8 T=8 rmat22 --reorder none --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest --cfg -a uf
+# rmat22: 4194304 nodes, 65243340 edges, read 0.05s
+== 19:07:13 mixed8 T=8 rmat22 --reorder random --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest --cfg -a uf
+# rmat22: 4194304 nodes, 65243340 edges, read 0.05s
+# reorder random: 0.31s
+== 19:07:15 mixed8 T=8 rmat22 --reorder degree --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest --cfg -a uf
+# rmat22: 4194304 nodes, 65243340 edges, read 0.05s
+# reorder degree: 0.43s
+== 19:07:17 mixed8 T=8 rmat22 --reorder bfs --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest --cfg -a uf
+# rmat22: 4194304 nodes, 65243340 edges, read 0.05s
+# reorder bfs: 0.50s
+# done Wed Dec 16 07:07:18 PM UTC 2026
