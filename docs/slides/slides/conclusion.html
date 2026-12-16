@@ -1,12 +1,13 @@
 <section id="conclusion" class="dark" lang="zh-TW">
 <p class="eyebrow">結論</p>
-<h2 class="t" style="margin-bottom:40px">圖的結構與 CPU 的結構，都要算進平行化裡</h2>
+<h2 class="t" style="margin-bottom:24px">圖的結構與 CPU 的結構，都要算進平行化裡</h2>
 <div class="col" style="gap:0">
-<div class="rq" style="border-color:#2C3B5A"><p class="tag" style="color:#8FBEF2">RQ1</p><div><p class="q" style="color:var(--paper)">直徑決定能不能用迭代式；度數與巨大元件決定抽樣值不值得</p><p class="small">LP 在 road-USA 慢 336 倍；抽樣在 kron 快 3 倍、在 europe 慢到 0.6 倍。</p></div></div>
-<div class="rq" style="border-color:#2C3B5A"><p class="tag" style="color:#8FBEF2">RQ2</p><div><p class="q" style="color:var(--paper)">大小核上最大的不平衡不是時脈，而是 ECL-CC 自己的工作分布</p><p class="small">static 最慢 / 最快 thread 差 5.8–99 倍；依時脈加權只消掉鋸齒；dynamic,1024 最穩，加入小核可再快 1.4–1.7 倍。</p></div></div>
-<div class="rq" style="border-color:#2C3B5A"><p class="tag" style="color:#8FBEF2">RQ3</p><div><p class="q" style="color:var(--paper)">排程 + 有向抽樣 + 依度數開關：18 張圖幾何平均 1.54–1.61×（Afforest 1.34–1.40×）</p><p class="small">限制：cit-Patents 仍慢 11%；web 圖 Afforest 較快；頂點編號可讓結果差 3 倍。下一步：依度數分布選有向 / 無向抽樣。</p></div></div>
+<div class="rq" style="border-color:#2C3B5A;padding:20px 0"><p class="tag" style="color:#8FBEF2">RQ1</p><div><p class="q" style="color:var(--paper)">直徑決定能不能用迭代式；度數與巨大元件決定抽樣值不值得</p><p class="small">LP 在 road-USA 慢 336 倍；抽樣在 kron 快 3 倍、在 europe 慢到 0.6 倍。</p></div></div>
+<div class="rq" style="border-color:#2C3B5A;padding:20px 0"><p class="tag" style="color:#8FBEF2">RQ2</p><div><p class="q" style="color:var(--paper)">大小核上最大的不平衡不是時脈，而是 ECL-CC 自己的工作分布</p><p class="small">static 最慢 / 最快 thread 差 5.8–99 倍；依時脈加權只消掉鋸齒；dynamic,1024 最穩，加入小核可再快 1.4–1.7 倍。</p></div></div>
+<div class="rq" style="border-color:#2C3B5A;padding:20px 0"><p class="tag" style="color:#8FBEF2">RQ3</p><div><p class="q" style="color:var(--paper)">排程 + 有向抽樣 + 依度數開關：18 張圖幾何平均 1.54–1.61×（Afforest 1.34–1.40×）</p><p class="small">限制：cit-Patents 仍慢 11%；web 圖 Afforest 較快；頂點編號可讓結果差 3 倍。下一步：依度數分布選有向 / 無向抽樣。</p></div></div>
+<div class="rq" style="border-color:#2C3B5A;padding:20px 0"><p class="tag" style="color:#8FBEF2">GPU</p><div><p class="q" style="color:var(--paper)">GPU kernel 快 20–70 倍，但搬資料佔 86–97%：CPU 每秒不到約 7 G 條邊才值得搬</p><p class="small">道路、引用圖端到端 GPU 快 3.3–4.5 倍；kron、web 圖 CPU 較快。</p></div></div>
 </div>
 <div class="spacer"></div>
 <p class="small mono" style="color:#8FBEF2">程式、腳本、全部 CSV 與 log：github.com/yiting-224/Parallel-Programming-Final-Project</p>
-<aside>總結三個研究問題。第一，圖的直徑決定能不能用迭代式演算法，度數和是否有巨大元件決定抽樣值不值得做。第二，在大小核 CPU 上，最大的負載不平衡其實不是來自時脈差，而是 ECL-CC 只處理 v 大於 u 的邊所造成的工作分布；按時脈加權只能消掉鋸齒，dynamic chunk 1024 最穩，而且加入小核可以再快 1.4 到 1.7 倍。第三，我們的版本結合排程、有向抽樣和依度數開關的規則，在 18 張圖上幾何平均比原版快 1.54 到 1.61 倍，兩個數字來自兩批獨立的實驗，Afforest 則是 1.34 到 1.40 倍。限制是 cit-Patents 還慢 11%，網頁圖上 Afforest 比較快，而且頂點編號本身就能讓結果差到 3 倍。下一步是依度數分布自動選擇有向或無向抽樣。所有程式、腳本和實驗紀錄都放在 GitHub 上。謝謝大家。</aside>
+<aside>總結三個研究問題。第一，圖的直徑決定能不能用迭代式演算法，度數和是否有巨大元件決定抽樣值不值得做。第二，在大小核 CPU 上，最大的負載不平衡其實不是來自時脈差，而是 ECL-CC 只處理 v 大於 u 的邊所造成的工作分布；按時脈加權只能消掉鋸齒，dynamic chunk 1024 最穩，而且加入小核可以再快 1.4 到 1.7 倍。第三，我們的版本結合排程、有向抽樣和依度數開關的規則，在 18 張圖上幾何平均比原版快 1.54 到 1.61 倍，兩個數字來自兩批獨立的實驗，Afforest 則是 1.34 到 1.40 倍。限制是 cit-Patents 還慢 11%，網頁圖上 Afforest 比較快，而且頂點編號本身就能讓結果差到 3 倍。GPU 方面，kernel 本身快 20 到 70 倍，但搬資料佔了大部分時間，所以只有 CPU 處理得慢的圖，例如道路圖和引用圖，搬過去才划算。下一步是依度數分布自動選擇有向或無向抽樣。所有程式、腳本和實驗紀錄都放在 GitHub 上。謝謝大家。</aside>
 </section>

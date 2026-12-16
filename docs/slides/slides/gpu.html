@@ -1,25 +1,28 @@
-<section id="gpu" lang="zh-TW">
-<p class="eyebrow">GPU 對照 · 同一組圖、同一套計時規則</p>
-<h2 class="t" style="margin-bottom:28px">CPU 8 threads vs GPU ECL-CC <span style="color:var(--orange);font-size:36px">［待 GPU 組員填入］</span></h2>
-<div class="row" style="gap:48px;align-items:flex-start">
+<section id="gpu" lang="zh-TW" style="padding:88px 128px">
+<p class="eyebrow">GPU 對照 · RTX 5090 vs CPU 8 threads（同一組圖、同一套計時規則）</p>
+<h2 class="t" style="margin-bottom:24px;font-size:50px">GPU kernel 快 20–70 倍，但 86–97% 的時間在搬資料</h2>
+<div class="row" style="gap:40px;align-items:flex-start">
 <div style="flex:1">
-<table class="data">
-<tr><th>圖</th><th class="r">CPU 原版 (ms)</th><th class="r">CPU ours (ms)</th><th class="r">GPU ECL-CC (ms)</th><th class="r">GPU 優化 (ms)</th><th class="r">H2D 傳輸 (ms)</th></tr>
-<tr><td>USA-road</td><td class="r">80.5</td><td class="r">82.4</td><td class="r">—</td><td class="r">—</td><td class="r">—</td></tr>
-<tr><td>europe_osm</td><td class="r">123.6</td><td class="r">110.0</td><td class="r">—</td><td class="r">—</td><td class="r">—</td></tr>
-<tr><td>delaunay_n24</td><td class="r">63.1</td><td class="r">51.3</td><td class="r">—</td><td class="r">—</td><td class="r">—</td></tr>
-<tr><td>r4-2e23</td><td class="r">72.5</td><td class="r">41.0</td><td class="r">—</td><td class="r">—</td><td class="r">—</td></tr>
-<tr><td>rmat22</td><td class="r">25.4</td><td class="r">20.3</td><td class="r">—</td><td class="r">—</td><td class="r">—</td></tr>
-<tr><td>kron_g500-21</td><td class="r">34.5</td><td class="r">12.6</td><td class="r">—</td><td class="r">—</td><td class="r">—</td></tr>
-<tr><td>LiveJournal</td><td class="r">34.2</td><td class="r">17.8</td><td class="r">—</td><td class="r">—</td><td class="r">—</td></tr>
-<tr><td>uk-2002</td><td class="r">101.7</td><td class="r">90.6</td><td class="r">—</td><td class="r">—</td><td class="r">—</td></tr>
-<tr><td>cit-Patents</td><td class="r">24.7</td><td class="r">27.6</td><td class="r">—</td><td class="r">—</td><td class="r">—</td></tr>
+<table class="data" style="font-size:22px">
+<tr><th>圖（依 CPU 吞吐量排序）</th><th class="r">CPU 最快 ms</th><th class="r">CPU G邊/s</th><th class="r">GPU 原版 ms</th><th class="r">GPU 優化 ms</th><th class="r">H2D ms</th><th class="r">端到端 GPU 加速</th></tr>
+<tr><td>USA-road</td><td class="r">76.5</td><td class="r">0.75</td><td class="r">2.14</td><td class="r">2.14</td><td class="r">11.5</td><td class="r"><b>4.5×</b></td></tr>
+<tr><td>europe_osm</td><td class="r">110.0</td><td class="r">0.98</td><td class="r">4.88</td><td class="r">3.70</td><td class="r">22.4</td><td class="r"><b>3.3×</b></td></tr>
+<tr><td>cit-Patents</td><td class="r">24.7</td><td class="r">1.34</td><td class="r">1.19</td><td class="r">0.39</td><td class="r">5.2</td><td class="r"><b>4.0×</b></td></tr>
+<tr><td>delaunay_n24</td><td class="r">49.8</td><td class="r">2.02</td><td class="r">2.47</td><td class="r">1.19</td><td class="r">16.6</td><td class="r"><b>2.5×</b></td></tr>
+<tr><td>2d-2e20</td><td class="r">1.1</td><td class="r">3.81</td><td class="r">0.29</td><td class="r">0.21</td><td class="r">0.75</td><td class="r" style="color:var(--orange)">0.93×</td></tr>
+<tr><td>LiveJournal</td><td class="r">17.0</td><td class="r">5.04</td><td class="r">1.63</td><td class="r">0.29</td><td class="r">12.8</td><td class="r"><b>1.2×</b></td></tr>
+<tr><td>in-2004</td><td class="r">3.9</td><td class="r">6.97</td><td class="r">0.40</td><td class="r">0.24</td><td class="r">4.0</td><td class="r" style="color:var(--orange)">0.86×</td></tr>
+<tr><td>uk-2002</td><td class="r">72.3</td><td class="r">7.24</td><td class="r">8.53</td><td class="r">2.22</td><td class="r">76.3</td><td class="r" style="color:var(--orange)">0.89×</td></tr>
+<tr><td>as-skitter</td><td class="r">3.0</td><td class="r">7.40</td><td class="r">0.39</td><td class="r">0.09</td><td class="r">3.4</td><td class="r" style="color:var(--orange)">0.79×</td></tr>
+<tr><td>kron_g500-21</td><td class="r">12.6</td><td class="r">14.45</td><td class="r">2.21</td><td class="r">0.59</td><td class="r">25.9</td><td class="r" style="color:var(--orange)">0.47×</td></tr>
 </table>
+<p class="cap">kernel 比較：GPU 優化 vs CPU ours，21–72 倍（2d 小圖 5 倍）。CPU 最快 = 原版 / ours / Afforest 三者最快者。GPU 優化 = 同一套 k=2 抽樣（有向或雙向取較快者）。H2D 用 pinned memory（約 28 GB/s）；端到端 = H2D + kernel + D2H。rmat22、r4-2e23 兩端用的圖不同，補測中。</p>
 </div>
-<div class="col" style="width:520px;flex:none;gap:20px">
-<div class="card" style="flex:none"><p class="k">要回答的問題</p><p class="small">GPU 在哪些圖上值得把資料搬過去？若把 H2D 傳輸算進去，CPU 8 threads 在哪些圖上仍然贏？</p></div>
-<div class="card" style="flex:none"><p class="ko">預期（待驗證）</p><p class="small">power-law 圖 GPU 的 warp/block 分級最有利；道路圖邊少、傳輸佔比高。</p></div>
+<div class="col" style="width:440px;flex:none;gap:20px">
+<div class="card stage" style="--i:0;flex:none;padding:22px 26px;gap:6px"><p class="k">分界線</p><p class="small">pinned H2D ≈ <b>7 G 條邊/s</b>（int32 CSR）。CPU 處理速度低於這個值，搬到 GPU 才划算；2d 太小，固定開銷吃掉優勢。</p></div>
+<div class="card stage" style="--i:1;flex:none;padding:22px 26px;gap:6px"><p class="k">抽樣在 GPU 上一樣有效</p><p class="small">power-law / web 圖 3.1–5.6×，道路圖 1.0×；雙向抽樣在 uk-2002、cit-Patents 較好，和 CPU 的觀察一致。</p></div>
+<div class="card stage" style="--i:2;flex:none;padding:22px 26px;gap:6px"><p class="ko">門檻調整不疊加</p><p class="small">T_LOW 調到 32–64 讓 power-law 圖快 12–22%，但有抽樣時差距在 ±5% 內：hub 都在最大元件裡，已經被跳過了。</p></div>
 </div>
 </div>
-<aside>（這頁等 GPU 組員的數字進來後再錄。）GPU 的部分由另一位組員在有 NVIDIA GPU 的伺服器上，用同一組圖、同一套計時規則跑原版 ECL-CC 的 CUDA 版本和他的優化版本。計時一樣不含讀檔，主機到 GPU 的傳輸另外記錄。我們想回答的是：GPU 在哪些圖上值得把資料搬過去，以及把傳輸時間算進去之後，CPU 八個 thread 在哪些圖上仍然比較快。</aside>
+<aside>GPU 部分是組員在 RTX 5090 上跑的，用同一組圖、同一套計時規則。只看 kernel，GPU 比我們 CPU 八個 thread 快 20 到 70 倍；GPU 上也用同一套 k 等於 2 的抽樣，在 power-law 和網頁圖上再快 3 到 5.6 倍，道路圖沒有幫助，這和 CPU 上的觀察一致。但是把圖從主機搬到 GPU 佔了總時間的 86% 到 97%。pinned memory 的傳輸大約每秒 28 GB，換算成 int32 的 CSR 大約每秒 70 億條邊，這就是分界線：CPU 每秒處理不到 70 億條邊的圖，例如道路圖、引用圖、三角網格，搬到 GPU 端到端還是快 2.5 到 4.5 倍；CPU 已經很快的 power-law 圖，例如 kron，CPU 反而贏，GPU 只有 0.47 倍。2D 格網是例外，圖太小，固定開銷吃掉了優勢。另外，GPU 的 thread、warp、block 分級門檻調整，在有抽樣之後就沒有效果了，因為 hub 都在最大元件裡，已經被跳過。</aside>
 </section>
