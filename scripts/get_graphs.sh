@@ -24,6 +24,13 @@ ss() {  # ss <Group> <Name> <output name>
   curl -sfL --retry 3 "$SS/$grp/$name.tar.gz" | tar -xzO "$name/$name.mtx" | "$GT" mm - "$OUT/$out.egr.part"
   mv "$OUT/$out.egr.part" "$OUT/$out.egr"
 }
+ecl() {  # ecl <ECL file name> <output name> <md5>: original .egr from the ECL site (slow, ~0.2 MB/s)
+  local name=$1 out=$2 sum=$3
+  [[ -s "$OUT/$out.egr" ]] && { echo "have $out"; return; }
+  echo "downloading ECL $name -> $out (slow)"
+  curl -sfL --retry 3 -C - -o "$OUT/$out.egr.part" "https://userweb.cs.txstate.edu/~burtscher/research/ECLgraph/$name"
+  echo "$sum  $OUT/$out.egr.part" | md5sum -c - && mv "$OUT/$out.egr.part" "$OUT/$out.egr"
+}
 gen() {  # gen <output name> <graphtool args...>
   local out=$1; shift
   [[ -s "$OUT/$out.egr" ]] && { echo "have $out"; return; }
@@ -54,5 +61,12 @@ gen rmat22 rmat 22 8               # R-MAT scale 22 (like Galois rmat22.sym)
 gen grid-4k grid 4096 4096         # 16.8M vertices, diameter ~8k
 gen path-16m path 16777216         # worst case diameter (label propagation pathological)
 gen er-2e23-d2 er 8388608 2        # sparse random: many components, no giant component
+
+# --- ECL's own versions of the two synthetic graphs, used only for the CPU/GPU comparison
+#     (the GPU side uses these files). Opt-in because the ECL server is slow.
+if [[ "${WITH_ECL:-0}" == 1 ]]; then
+  ecl rmat22.sym.egr rmat22-ecl 8b94126b621121d1e2da3ffed626581d
+  ecl r4-2e23.sym.egr r4-2e23-ecl bec65c06473c0dbd259753cf8fb364f7
+fi
 
 ls -la "$OUT"

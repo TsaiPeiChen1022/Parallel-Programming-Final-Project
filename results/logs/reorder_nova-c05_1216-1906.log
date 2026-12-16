@@ -1,0 +1,60 @@
+# Wed Dec 16 07:06:27 PM UTC 2026  nova-c05  exp=reorder  commit=2adc313
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 19:06:27 mixed8 T=8 delaunay_n24 --reorder none --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest --cfg -a uf
+# delaunay_n24: 16777216 nodes, 100663202 edges, read 0.08s
+== 19:06:30 mixed8 T=8 delaunay_n24 --reorder random --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest --cfg -a uf
+# delaunay_n24: 16777216 nodes, 100663202 edges, read 0.08s
+# reorder random: 0.85s
+== 19:06:41 mixed8 T=8 delaunay_n24 --reorder degree --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest --cfg -a uf
+# delaunay_n24: 16777216 nodes, 100663202 edges, read 0.07s
+# reorder degree: 0.79s
+== 19:06:45 mixed8 T=8 delaunay_n24 --reorder bfs --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest --cfg -a uf
+# delaunay_n24: 16777216 nodes, 100663202 edges, read 0.08s
+# reorder bfs: 0.69s
+# done Wed Dec 16 07:06:48 PM UTC 2026
+# Wed Dec 16 07:06:48 PM UTC 2026  nova-c05  exp=reorder  commit=2adc313
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 19:06:48 mixed8 T=8 2d-2e20 --reorder none --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest --cfg -a uf
+# 2d-2e20: 1048576 nodes, 4190208 edges, read 0.00s
+== 19:06:48 mixed8 T=8 2d-2e20 --reorder random --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest --cfg -a uf
+# 2d-2e20: 1048576 nodes, 4190208 edges, read 0.00s
+# reorder random: 0.02s
+== 19:06:48 mixed8 T=8 2d-2e20 --reorder degree --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest --cfg -a uf
+# 2d-2e20: 1048576 nodes, 4190208 edges, read 0.00s
+# reorder degree: 0.02s
+== 19:06:48 mixed8 T=8 2d-2e20 --reorder bfs --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest --cfg -a uf
+# 2d-2e20: 1048576 nodes, 4190208 edges, read 0.01s
+# reorder bfs: 0.02s
+# done Wed Dec 16 07:06:49 PM UTC 2026
+# Wed Dec 16 07:06:49 PM UTC 2026  nova-c05  exp=reorder  commit=2adc313
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 19:06:49 mixed8 T=8 soc-LiveJournal1 --reorder none --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest --cfg -a uf
+# soc-LiveJournal1: 4847571 nodes, 85702474 edges, read 0.06s
+== 19:06:50 mixed8 T=8 soc-LiveJournal1 --reorder random --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest --cfg -a uf
+# soc-LiveJournal1: 4847571 nodes, 85702474 edges, read 0.06s
+# reorder random: 0.39s
+== 19:06:53 mixed8 T=8 soc-LiveJournal1 --reorder degree --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest --cfg -a uf
+# soc-LiveJournal1: 4847571 nodes, 85702474 edges, read 0.06s
+# reorder degree: 0.47s
+== 19:06:55 mixed8 T=8 soc-LiveJournal1 --reorder bfs --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest --cfg -a uf
+# soc-LiveJournal1: 4847571 nodes, 85702474 edges, read 0.06s
+# reorder bfs: 0.67s
+# done Wed Dec 16 07:06:57 PM UTC 2026
+# Wed Dec 16 07:06:58 PM UTC 2026  nova-c05  exp=reorder  commit=2adc313
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 19:06:58 mixed8 T=8 kron_g500-logn21 --reorder none --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest --cfg -a uf
+# kron_g500-logn21: 2097152 nodes, 182081864 edges, read 0.12s
+== 19:07:00 mixed8 T=8 kron_g500-logn21 --reorder random --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest --cfg -a uf
+# kron_g500-logn21: 2097152 nodes, 182081864 edges, read 0.12s
+# reorder random: 0.79s
+== 19:07:03 mixed8 T=8 kron_g500-logn21 --reorder degree --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest --cfg -a uf
+# kron_g500-logn21: 2097152 nodes, 182081864 edges, read 0.13s
+# reorder degree: 0.97s
+== 19:07:06 mixed8 T=8 kron_g500-logn21 --reorder bfs --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest --cfg -a uf
+# kron_g500-logn21: 2097152 nodes, 182081864 edges, read 0.12s
+# reorder bfs: 0.77s
+# done Wed Dec 16 07:07:09 PM UTC 2026

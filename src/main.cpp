@@ -27,6 +27,9 @@ static void usage() {
           "  --chunk N      OpenMP chunk size           --eb   edge-balanced tasks (ecl-opt)\n"
           "  --heavy N      heavy-vertex degree threshold for --eb (default auto)\n"
           "  --sample K     sampling rounds (ecl-opt)   --rounds K  afforest rounds (default 2)\n"
+          "  --auto         ecl-opt: choose sampling from the graph (avg degree >= 4: sample 2 + eb;\n"
+          "                 max/avg degree >= --auto-skew X (default 16): sample both directions;\n"
+          "                 --auto-skew 0 = previous rule without the direction choice)\n"
           "  --ratio X      hetero: big/little speed ratio (default: cpufreq ratio)\n"
           "  --reorder R    none|random|degree|bfs (applied before timing)\n"
           "  --trace        per-thread busy time of the main phase (in note column)\n"
@@ -100,6 +103,7 @@ static bool parse_cfg_opt(const std::vector<std::string>& args, size_t& i, Confi
   else if (a == "--sample") c.p.sample = atoi(next().c_str());
   else if (a == "--no-skip0") c.p.skip_init_edge = false;
   else if (a == "--auto") c.p.auto_mode = true;
+  else if (a == "--auto-skew") c.p.auto_skew = atof(next().c_str());
   else if (a == "--compress-init") c.p.compress_init = true;
   else if (a == "--sample-undirected") c.p.sample_undirected = true;
   else if (a == "--rounds") c.p.afforest_rounds = atoi(next().c_str());
@@ -116,7 +120,13 @@ static std::string auto_variant(const Config& c, const std::string& reorder) {
   std::string v;
   if (c.algo == "ecl-opt") {
     v = p.sched;
-    if (p.auto_mode) v += "+auto";
+    if (p.auto_mode) {
+      if (p.auto_skew <= 0) v += "+auto";  // v1 rule: average degree only
+      else {
+        v += "+auto2";
+        if (p.auto_skew != 16.0) { char b[32]; snprintf(b, sizeof b, "-sk%g", p.auto_skew); v += b; }
+      }
+    }
     if (!p.skip_init_edge) v += "-noskip0";
     if (p.chunk) v += "-c" + std::to_string(p.chunk);
     if (p.edge_balance) v += "+eb";

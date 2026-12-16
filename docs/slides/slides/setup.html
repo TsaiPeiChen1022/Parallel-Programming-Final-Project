@@ -1,0 +1,29 @@
+<section id="setup" class="alt" lang="zh-TW">
+<p class="eyebrow">實驗環境</p>
+<h2 class="t" style="margin-bottom:32px">課程叢集一台節點，12 張主要測試圖</h2>
+<div class="row" style="gap:48px;align-items:flex-start">
+<div class="col" style="width:460px;flex:none;gap:20px">
+<div class="card" style="flex:none"><p class="k">AMD Ryzen AI 7 350</p><h3>4 大核 + 4 小核</h3><p class="small">Zen5 × 4（CPU 0,2,4,6）5.09 GHz<br>Zen5c × 4（CPU 1,3,5,7）3.51 GHz<br>16 MB L3 · 30 GB RAM</p></div>
+<div class="card" style="flex:none"><p class="k">量測方式</p><p class="small">只計演算法本身；1 次 warm-up + 5 次取中位數；每次結果都和 serial union-find 逐點比對；固定節點、獨佔。</p></div>
+</div>
+<div style="flex:1">
+<table class="data">
+<tr><th style="width:27%">圖</th><th style="width:17%">類型</th><th class="r">頂點</th><th class="r">邊</th><th class="r">平均度</th><th class="r">最大度</th><th class="r">直徑≥</th></tr>
+<tr><td>2d-2e20</td><td>格網</td><td class="r">1.0M</td><td class="r">4.2M</td><td class="r">4.0</td><td class="r">4</td><td class="r">2,046</td></tr>
+<tr><td>USA-road</td><td>道路</td><td class="r">23.9M</td><td class="r">57.7M</td><td class="r">2.4</td><td class="r">9</td><td class="r">8,263</td></tr>
+<tr><td>europe_osm</td><td>道路</td><td class="r">50.9M</td><td class="r">108.1M</td><td class="r">2.1</td><td class="r">13</td><td class="r">30,102</td></tr>
+<tr><td>delaunay_n24</td><td>三角網格</td><td class="r">16.8M</td><td class="r">100.7M</td><td class="r">6.0</td><td class="r">26</td><td class="r">1,714</td></tr>
+<tr><td>r4-2e23</td><td>均勻隨機</td><td class="r">8.4M</td><td class="r">67.1M</td><td class="r">8.0</td><td class="r">26</td><td class="r">12</td></tr>
+<tr><td>rmat22</td><td>R-MAT</td><td class="r">4.2M</td><td class="r">65.2M</td><td class="r">15.6</td><td class="r">97,496</td><td class="r">10</td></tr>
+<tr><td>kron_g500-21</td><td>Kronecker</td><td class="r">2.1M</td><td class="r">182.1M</td><td class="r">86.8</td><td class="r">213,904</td><td class="r">7</td></tr>
+<tr><td>LiveJournal</td><td>社群</td><td class="r">4.8M</td><td class="r">85.7M</td><td class="r">17.7</td><td class="r">20,333</td><td class="r">19</td></tr>
+<tr><td>in-2004</td><td>網頁</td><td class="r">1.4M</td><td class="r">27.2M</td><td class="r">19.7</td><td class="r">21,869</td><td class="r">43</td></tr>
+<tr><td>uk-2002</td><td>網頁</td><td class="r">18.5M</td><td class="r">523.6M</td><td class="r">28.3</td><td class="r">194,955</td><td class="r">45</td></tr>
+<tr><td>cit-Patents</td><td>引用</td><td class="r">3.8M</td><td class="r">33.0M</td><td class="r">8.8</td><td class="r">793</td><td class="r">26</td></tr>
+<tr><td>as-skitter</td><td>網路拓樸</td><td class="r">1.7M</td><td class="r">22.2M</td><td class="r">13.1</td><td class="r">35,455</td><td class="r">30</td></tr>
+</table>
+<p class="cap">另有 6 張：grid-4k、16M 點的 path（最差直徑）、稀疏隨機圖、3 張小圖。邊數為有向邊（無向邊存兩次），與 ECL 網站數值完全一致。</p>
+</div>
+</div>
+<aside>實驗都在課程叢集的一台節點上跑，CPU 是 AMD Ryzen AI 7 350，有 4 顆 Zen5 大核、最高 5.09 GHz，和 4 顆 Zen5c 小核、最高 3.51 GHz，偶數編號是大核、奇數是小核。計時只算演算法本身，每個設定跑一次暖身加五次取中位數，而且每一次的結果都跟 serial union-find 逐點比對。測試圖是 ECL-CC 論文用的同一組，涵蓋格網、道路、三角網格、隨機、power-law、網頁、社群；直徑從 7 到三萬，最大度數從 4 到二十一萬。補充一點：ECL 網站下載速度只有 0.2 MB/s，我們改從 SuiteSparse 下載再自己寫轉檔程式，邊數和網站上的完全一致。</aside>
+</section>

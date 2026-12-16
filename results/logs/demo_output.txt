@@ -1,0 +1,20 @@
+== node: nova-c05,  AMD Ryzen AI 7 350 w/ Radeon 860M
+== 1) original vs. ours vs. Afforest on three graph structures (8 threads, last of 3 runs)
+  ecl-base  default                    USA-road-d.USA        81.40 ms  ncc=1        verified=1
+  ecl-opt   dynamic+auto               USA-road-d.USA        76.04 ms  ncc=1        verified=1
+  afforest  r2                         USA-road-d.USA        76.42 ms  ncc=1        verified=1
+  ecl-base  default                    soc-LiveJournal1      38.29 ms  ncc=1876     verified=1
+  ecl-opt   dynamic+auto               soc-LiveJournal1      17.69 ms  ncc=1876     verified=1
+  afforest  r2                         soc-LiveJournal1      16.94 ms  ncc=1876     verified=1
+  ecl-base  default                    kron_g500-logn21      33.99 ms  ncc=553159   verified=1
+  ecl-opt   dynamic+auto               kron_g500-logn21      12.71 ms  ncc=553159   verified=1
+  afforest  r2                         kron_g500-logn21      14.79 ms  ncc=553159   verified=1
+== 2) loop schedule on 4 big + 4 little cores (road-USA): per-thread finish time [ms]
+  static   total   93.6 ms | threads (B L B L ...):  39.5  55.8  45.9  61.2  47.1  59.5  41.1  66.5
+  hetero   total   82.4 ms | threads (B L B L ...):  46.1  49.8  54.9  51.7  53.5  51.0  49.3  57.4
+  dynamic  total   76.9 ms | threads (B L B L ...):  54.6  54.6  54.7  54.7  54.6  54.7  54.6  54.6
+== 3) why structure matters: label propagation rounds grow with the diameter
+  lp        kron_g500-logn21      55.05 ms  rounds=4
+  ecl-opt   kron_g500-logn21      12.73 ms  
+  lp        2d-2e20               50.28 ms  rounds=677
+  ecl-opt   2d-2e20                1.04 ms  

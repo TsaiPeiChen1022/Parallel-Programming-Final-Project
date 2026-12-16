@@ -1,0 +1,11 @@
+<section id="skew" lang="zh-TW">
+<p class="eyebrow">RQ2 · 負載不平衡從哪來</p>
+<h2 class="t" style="margin-bottom:24px">工作量隨頂點 ID 遞增：後面的 thread 永遠最慢</h2>
+<img src="/_blob/357153ad9f49e3e03201015f48ea8459" alt="kron_g500-logn21 上 8 個 thread 的完成時間：static 由 10 ms 遞增到 56 ms 並呈大小核鋸齒；hetero-static 只消除鋸齒、遞增仍在；dynamic,1024 全部約 30 ms；hetero + edge-balanced 仍遞增" style="width:1664px;height:434px;object-fit:contain;background:#FFFFFF;border-radius:12px">
+<div class="row" style="margin-top:32px">
+<div class="card stage" style="--i:0;flex:none;width:520px"><p class="k">原因</p><p class="small">ECL-CC 只處理 v &gt; u 的邊：ID 越大，比它小的鄰居越多，要做的邊越多。</p></div>
+<div class="card stage" style="--i:1;flex:none;width:520px"><p class="k">最慢 / 最快 thread（static）</p><p class="small">kron 5.8×、rmat 6.4×、2D 格網 8.0×、<b>cit-Patents 99×</b>。</p></div>
+<div class="card stage" style="--i:2;flex:1"><p class="k">不是大小核造成的</p><p class="small">只用 4 顆大核時 static 仍比原版慢 1.5–1.7×（rmat、kron、patents）。</p></div>
+</div>
+<aside>這張圖是 Kronecker 圖上 8 個 thread 各自完成的時間，藍色是大核、橘色是小核。用 static 排程時有兩個現象：第一是鋸齒，小核比大核慢；第二，更嚴重的是由左到右一路遞增，最後一個 thread 要 56 毫秒，第一個只要 10 毫秒。原因是 ECL-CC 只處理 v 大於 u 的邊，頂點 ID 越大，比它小的鄰居越多，工作就越多。所以就算只用 4 顆一樣的大核，static 還是比原版慢 1.5 到 1.7 倍；最極端的 cit-Patents，最慢和最快的 thread 差了 99 倍。按核心速度加權的 hetero 只能消掉鋸齒，消不掉遞增；dynamic 才能讓所有 thread 同時結束。</aside>
+</section>

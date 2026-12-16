@@ -1,5 +1,5 @@
 // Optimized ECL-CC for CPUs. Builds on the ECL-CC algorithm (Jaiganesh & Burtscher,
-// HPDC'18; see third_party/ECL-CC_11.cpp for the original and its license) and adds,
+// HPDC'18; see third_party/ecl-cc/ECL-CC_11.cpp for the original and its license) and adds,
 // each switchable from the command line so they can be measured one by one:
 //
 //  1. schedule:  static | dynamic | guided | hetero
@@ -259,10 +259,23 @@ void cc_ecl_opt(const Graph& g, int* nstat, const Params& p_in, Stats& st) {
   // edges beyond the sampled ones (measured: avg degree >= 4); edge balancing is then used
   // so that skipped giant-component vertices do not unbalance the vertex chunks.
   Params p = p_in;
+  double t[6];
+  t[0] = omp_get_wtime();  // the auto decision (max-degree pass) is part of the timed work
   if (p.auto_mode) {
-    const bool dense = (double)g.edges / g.nodes >= 4.0;
+    const double avg = (double)g.edges / g.nodes;
+    const bool dense = avg >= 4.0;
     p.sample = dense ? 2 : 0;
     p.edge_balance = dense;
+    // Degree skew decides the sampling direction (measured on the ablation set: meshes and
+    // uniform random graphs have max/avg <= 4.3 and prefer directed sampling; every power-law,
+    // web, citation and co-author graph has max/avg >= 58 and prefers sampling both directions).
+    if (dense && p.auto_skew > 0) {
+      int maxd = 0;
+      const int* const ni = g.nindex;
+      #pragma omp parallel for schedule(static) reduction(max : maxd)
+      for (int v = 0; v < g.nodes; v++) maxd = std::max(maxd, ni[v + 1] - ni[v]);
+      p.sample_undirected = maxd >= p.auto_skew * avg;
+    }
   }
   const int n = g.nodes;
   const int* const __restrict__ nidx = g.nindex;
@@ -270,8 +283,6 @@ void cc_ecl_opt(const Graph& g, int* nstat, const Params& p_in, Stats& st) {
   const int T = omp_get_max_threads();
   std::vector<double> busy(T, 0.0);
   std::vector<double>* bp = p.trace ? &busy : nullptr;
-  double t[6];
-  t[0] = omp_get_wtime();
 
   // ---- init: first smaller neighbor (unchanged from ECL-CC) ----
   for_vertices(n, p, [=](int v) {

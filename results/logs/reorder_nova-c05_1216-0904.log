@@ -1,0 +1,30 @@
+# Wed Dec 16 09:04:06 AM UTC 2026  nova-c05  exp=reorder  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 09:04:06 mixed8 T=8 USA-road-d.USA --reorder none --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest --cfg -a uf
+# USA-road-d.USA: 23947347 nodes, 57708624 edges, read 0.06s
+== 09:04:10 mixed8 T=8 USA-road-d.USA --reorder random --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest --cfg -a uf
+# USA-road-d.USA: 23947347 nodes, 57708624 edges, read 0.05s
+# reorder random: 0.94s
+== 09:04:22 mixed8 T=8 USA-road-d.USA --reorder degree --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest --cfg -a uf
+# USA-road-d.USA: 23947347 nodes, 57708624 edges, read 0.06s
+# reorder degree: 0.79s
+== 09:04:27 mixed8 T=8 USA-road-d.USA --reorder bfs --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest --cfg -a uf
+# USA-road-d.USA: 23947347 nodes, 57708624 edges, read 0.05s
+# reorder bfs: 0.73s
+# done Wed Dec 16 09:04:30 AM UTC 2026
+# Wed Dec 16 09:04:30 AM UTC 2026  nova-c05  exp=reorder  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 09:04:30 mixed8 T=8 europe_osm --reorder none --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest --cfg -a uf
+# europe_osm: 50912018 nodes, 108109320 edges, read 0.11s
+== 09:04:37 mixed8 T=8 europe_osm --reorder random --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest --cfg -a uf
+# europe_osm: 50912018 nodes, 108109320 edges, read 0.11s
+# reorder random: 2.06s
+== 09:05:03 mixed8 T=8 europe_osm --reorder degree --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest --cfg -a uf
+# europe_osm: 50912018 nodes, 108109320 edges, read 0.10s
+# reorder degree: 1.43s
+== 09:05:10 mixed8 T=8 europe_osm --reorder bfs --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest --cfg -a uf
+# europe_osm: 50912018 nodes, 108109320 edges, read 0.10s
+# reorder bfs: 1.62s
+# done Wed Dec 16 09:05:16 AM UTC 2026

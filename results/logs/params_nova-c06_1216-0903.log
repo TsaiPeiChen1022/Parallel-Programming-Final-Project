@@ -1,0 +1,72 @@
+# Wed Dec 16 09:03:01 AM UTC 2026  nova-c06  exp=params  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 09:03:01 mixed8 T=8 delaunay_n24 --cfg -a ecl-opt --sched dynamic --eb --heavy 64 --cfg -a ecl-opt --sched dynamic --eb --heavy 256 --cfg -a ecl-opt --sched dynamic --eb --heavy 1024 --cfg -a ecl-opt --sched dynamic --eb --heavy 4096 --cfg -a ecl-opt --sched dynamic --eb --heavy 16384 --cfg -a ecl-opt --sched dynamic --eb --heavy 65536 --cfg -a ecl-opt --sched dynamic --eb --heavy 262144 --cfg -a ecl-opt --sched dynamic --eb --heavy 1048576
+# delaunay_n24: 16777216 nodes, 100663202 edges, read 0.08s
+== 09:03:05 mixed8 T=8 delaunay_n24 --cfg -a ecl-opt --sched dynamic --eb --cfg -a ecl-opt --sched dynamic --eb --sample 1 --cfg -a ecl-opt --sched dynamic --eb --sample 2 --cfg -a ecl-opt --sched dynamic --eb --sample 3 --cfg -a ecl-opt --sched dynamic --eb --sample 4 --cfg -a ecl-opt --sched dynamic --eb --sample 8 --cfg -a afforest --rounds 1 --cfg -a afforest --rounds 2 --cfg -a afforest --rounds 4
+# delaunay_n24: 16777216 nodes, 100663202 edges, read 0.08s
+# done Wed Dec 16 09:03:10 AM UTC 2026
+# Wed Dec 16 09:03:10 AM UTC 2026  nova-c06  exp=params  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 09:03:10 mixed8 T=8 r4-2e23 --cfg -a ecl-opt --sched dynamic --eb --heavy 64 --cfg -a ecl-opt --sched dynamic --eb --heavy 256 --cfg -a ecl-opt --sched dynamic --eb --heavy 1024 --cfg -a ecl-opt --sched dynamic --eb --heavy 4096 --cfg -a ecl-opt --sched dynamic --eb --heavy 16384 --cfg -a ecl-opt --sched dynamic --eb --heavy 65536 --cfg -a ecl-opt --sched dynamic --eb --heavy 262144 --cfg -a ecl-opt --sched dynamic --eb --heavy 1048576
+# r4-2e23: 8388608 nodes, 67108830 edges, read 0.05s
+== 09:03:14 mixed8 T=8 r4-2e23 --cfg -a ecl-opt --sched dynamic --eb --cfg -a ecl-opt --sched dynamic --eb --sample 1 --cfg -a ecl-opt --sched dynamic --eb --sample 2 --cfg -a ecl-opt --sched dynamic --eb --sample 3 --cfg -a ecl-opt --sched dynamic --eb --sample 4 --cfg -a ecl-opt --sched dynamic --eb --sample 8 --cfg -a afforest --rounds 1 --cfg -a afforest --rounds 2 --cfg -a afforest --rounds 4
+# r4-2e23: 8388608 nodes, 67108830 edges, read 0.05s
+# done Wed Dec 16 09:03:22 AM UTC 2026
+# Wed Dec 16 09:03:22 AM UTC 2026  nova-c06  exp=params  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 09:03:22 mixed8 T=8 rmat22 --cfg -a ecl-opt --sched dynamic --eb --heavy 64 --cfg -a ecl-opt --sched dynamic --eb --heavy 256 --cfg -a ecl-opt --sched dynamic --eb --heavy 1024 --cfg -a ecl-opt --sched dynamic --eb --heavy 4096 --cfg -a ecl-opt --sched dynamic --eb --heavy 16384 --cfg -a ecl-opt --sched dynamic --eb --heavy 65536 --cfg -a ecl-opt --sched dynamic --eb --heavy 262144 --cfg -a ecl-opt --sched dynamic --eb --heavy 1048576
+# rmat22: 4194304 nodes, 65243340 edges, read 0.05s
+== 09:03:24 mixed8 T=8 rmat22 --cfg -a ecl-opt --sched dynamic --eb --cfg -a ecl-opt --sched dynamic --eb --sample 1 --cfg -a ecl-opt --sched dynamic --eb --sample 2 --cfg -a ecl-opt --sched dynamic --eb --sample 3 --cfg -a ecl-opt --sched dynamic --eb --sample 4 --cfg -a ecl-opt --sched dynamic --eb --sample 8 --cfg -a afforest --rounds 1 --cfg -a afforest --rounds 2 --cfg -a afforest --rounds 4
+# rmat22: 4194304 nodes, 65243340 edges, read 0.05s
+# done Wed Dec 16 09:03:27 AM UTC 2026
+# Wed Dec 16 09:03:27 AM UTC 2026  nova-c06  exp=params  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 09:03:27 mixed8 T=8 kron_g500-logn21 --cfg -a ecl-opt --sched dynamic --eb --heavy 64 --cfg -a ecl-opt --sched dynamic --eb --heavy 256 --cfg -a ecl-opt --sched dynamic --eb --heavy 1024 --cfg -a ecl-opt --sched dynamic --eb --heavy 4096 --cfg -a ecl-opt --sched dynamic --eb --heavy 16384 --cfg -a ecl-opt --sched dynamic --eb --heavy 65536 --cfg -a ecl-opt --sched dynamic --eb --heavy 262144 --cfg -a ecl-opt --sched dynamic --eb --heavy 1048576
+# kron_g500-logn21: 2097152 nodes, 182081864 edges, read 0.12s
+== 09:03:30 mixed8 T=8 kron_g500-logn21 --cfg -a ecl-opt --sched dynamic --eb --cfg -a ecl-opt --sched dynamic --eb --sample 1 --cfg -a ecl-opt --sched dynamic --eb --sample 2 --cfg -a ecl-opt --sched dynamic --eb --sample 3 --cfg -a ecl-opt --sched dynamic --eb --sample 4 --cfg -a ecl-opt --sched dynamic --eb --sample 8 --cfg -a afforest --rounds 1 --cfg -a afforest --rounds 2 --cfg -a afforest --rounds 4
+# kron_g500-logn21: 2097152 nodes, 182081864 edges, read 0.12s
+# done Wed Dec 16 09:03:33 AM UTC 2026
+# Wed Dec 16 09:03:33 AM UTC 2026  nova-c06  exp=params  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 09:03:33 mixed8 T=8 soc-LiveJournal1 --cfg -a ecl-opt --sched dynamic --eb --heavy 64 --cfg -a ecl-opt --sched dynamic --eb --heavy 256 --cfg -a ecl-opt --sched dynamic --eb --heavy 1024 --cfg -a ecl-opt --sched dynamic --eb --heavy 4096 --cfg -a ecl-opt --sched dynamic --eb --heavy 16384 --cfg -a ecl-opt --sched dynamic --eb --heavy 65536 --cfg -a ecl-opt --sched dynamic --eb --heavy 262144 --cfg -a ecl-opt --sched dynamic --eb --heavy 1048576
+# soc-LiveJournal1: 4847571 nodes, 85702474 edges, read 0.06s
+== 09:03:35 mixed8 T=8 soc-LiveJournal1 --cfg -a ecl-opt --sched dynamic --eb --cfg -a ecl-opt --sched dynamic --eb --sample 1 --cfg -a ecl-opt --sched dynamic --eb --sample 2 --cfg -a ecl-opt --sched dynamic --eb --sample 3 --cfg -a ecl-opt --sched dynamic --eb --sample 4 --cfg -a ecl-opt --sched dynamic --eb --sample 8 --cfg -a afforest --rounds 1 --cfg -a afforest --rounds 2 --cfg -a afforest --rounds 4
+# soc-LiveJournal1: 4847571 nodes, 85702474 edges, read 0.06s
+# done Wed Dec 16 09:03:37 AM UTC 2026
+# Wed Dec 16 09:03:37 AM UTC 2026  nova-c06  exp=params  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 09:03:37 mixed8 T=8 in-2004 --cfg -a ecl-opt --sched dynamic --eb --heavy 64 --cfg -a ecl-opt --sched dynamic --eb --heavy 256 --cfg -a ecl-opt --sched dynamic --eb --heavy 1024 --cfg -a ecl-opt --sched dynamic --eb --heavy 4096 --cfg -a ecl-opt --sched dynamic --eb --heavy 16384 --cfg -a ecl-opt --sched dynamic --eb --heavy 65536 --cfg -a ecl-opt --sched dynamic --eb --heavy 262144 --cfg -a ecl-opt --sched dynamic --eb --heavy 1048576
+# in-2004: 1382908 nodes, 27182946 edges, read 0.02s
+== 09:03:37 mixed8 T=8 in-2004 --cfg -a ecl-opt --sched dynamic --eb --cfg -a ecl-opt --sched dynamic --eb --sample 1 --cfg -a ecl-opt --sched dynamic --eb --sample 2 --cfg -a ecl-opt --sched dynamic --eb --sample 3 --cfg -a ecl-opt --sched dynamic --eb --sample 4 --cfg -a ecl-opt --sched dynamic --eb --sample 8 --cfg -a afforest --rounds 1 --cfg -a afforest --rounds 2 --cfg -a afforest --rounds 4
+# in-2004: 1382908 nodes, 27182946 edges, read 0.02s
+# done Wed Dec 16 09:03:38 AM UTC 2026
+# Wed Dec 16 09:03:38 AM UTC 2026  nova-c06  exp=params  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 09:03:38 mixed8 T=8 uk-2002 --cfg -a ecl-opt --sched dynamic --eb --heavy 64 --cfg -a ecl-opt --sched dynamic --eb --heavy 256 --cfg -a ecl-opt --sched dynamic --eb --heavy 1024 --cfg -a ecl-opt --sched dynamic --eb --heavy 4096 --cfg -a ecl-opt --sched dynamic --eb --heavy 16384 --cfg -a ecl-opt --sched dynamic --eb --heavy 65536 --cfg -a ecl-opt --sched dynamic --eb --heavy 262144 --cfg -a ecl-opt --sched dynamic --eb --heavy 1048576
+# uk-2002: 18520486 nodes, 523574516 edges, read 0.35s
+== 09:03:46 mixed8 T=8 uk-2002 --cfg -a ecl-opt --sched dynamic --eb --cfg -a ecl-opt --sched dynamic --eb --sample 1 --cfg -a ecl-opt --sched dynamic --eb --sample 2 --cfg -a ecl-opt --sched dynamic --eb --sample 3 --cfg -a ecl-opt --sched dynamic --eb --sample 4 --cfg -a ecl-opt --sched dynamic --eb --sample 8 --cfg -a afforest --rounds 1 --cfg -a afforest --rounds 2 --cfg -a afforest --rounds 4
+# uk-2002: 18520486 nodes, 523574516 edges, read 0.34s
+# done Wed Dec 16 09:03:54 AM UTC 2026
+# Wed Dec 16 09:03:54 AM UTC 2026  nova-c06  exp=params  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 09:03:54 mixed8 T=8 cit-Patents --cfg -a ecl-opt --sched dynamic --eb --heavy 64 --cfg -a ecl-opt --sched dynamic --eb --heavy 256 --cfg -a ecl-opt --sched dynamic --eb --heavy 1024 --cfg -a ecl-opt --sched dynamic --eb --heavy 4096 --cfg -a ecl-opt --sched dynamic --eb --heavy 16384 --cfg -a ecl-opt --sched dynamic --eb --heavy 65536 --cfg -a ecl-opt --sched dynamic --eb --heavy 262144 --cfg -a ecl-opt --sched dynamic --eb --heavy 1048576
+# cit-Patents: 3774768 nodes, 33037894 edges, read 0.03s
+== 09:03:55 mixed8 T=8 cit-Patents --cfg -a ecl-opt --sched dynamic --eb --cfg -a ecl-opt --sched dynamic --eb --sample 1 --cfg -a ecl-opt --sched dynamic --eb --sample 2 --cfg -a ecl-opt --sched dynamic --eb --sample 3 --cfg -a ecl-opt --sched dynamic --eb --sample 4 --cfg -a ecl-opt --sched dynamic --eb --sample 8 --cfg -a afforest --rounds 1 --cfg -a afforest --rounds 2 --cfg -a afforest --rounds 4
+# cit-Patents: 3774768 nodes, 33037894 edges, read 0.02s
+# done Wed Dec 16 09:03:58 AM UTC 2026
+# Wed Dec 16 09:03:58 AM UTC 2026  nova-c06  exp=params  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 09:03:58 mixed8 T=8 as-skitter --cfg -a ecl-opt --sched dynamic --eb --heavy 64 --cfg -a ecl-opt --sched dynamic --eb --heavy 256 --cfg -a ecl-opt --sched dynamic --eb --heavy 1024 --cfg -a ecl-opt --sched dynamic --eb --heavy 4096 --cfg -a ecl-opt --sched dynamic --eb --heavy 16384 --cfg -a ecl-opt --sched dynamic --eb --heavy 65536 --cfg -a ecl-opt --sched dynamic --eb --heavy 262144 --cfg -a ecl-opt --sched dynamic --eb --heavy 1048576
+# as-skitter: 1696415 nodes, 22190596 edges, read 0.02s
+== 09:03:59 mixed8 T=8 as-skitter --cfg -a ecl-opt --sched dynamic --eb --cfg -a ecl-opt --sched dynamic --eb --sample 1 --cfg -a ecl-opt --sched dynamic --eb --sample 2 --cfg -a ecl-opt --sched dynamic --eb --sample 3 --cfg -a ecl-opt --sched dynamic --eb --sample 4 --cfg -a ecl-opt --sched dynamic --eb --sample 8 --cfg -a afforest --rounds 1 --cfg -a afforest --rounds 2 --cfg -a afforest --rounds 4
+# as-skitter: 1696415 nodes, 22190596 edges, read 0.01s
+# done Wed Dec 16 09:03:59 AM UTC 2026

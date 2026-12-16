@@ -1,0 +1,120 @@
+# Wed Dec 16 09:01:07 AM UTC 2026  nova-c06  exp=ratio  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 09:01:07 mixed8 T=8 2d-2e20 --cfg -a ecl-opt --sched hetero --ratio 1.0 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 1.0 --trace --cfg -a ecl-opt --sched hetero --ratio 1.2 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 1.2 --trace --cfg -a ecl-opt --sched hetero --ratio 1.4 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 1.4 --trace --cfg -a ecl-opt --sched hetero --ratio 1.6 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 1.6 --trace --cfg -a ecl-opt --sched hetero --ratio 1.8 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 1.8 --trace --cfg -a ecl-opt --sched hetero --ratio 2.0 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 2.0 --trace --cfg -a ecl-opt --sched hetero --ratio 2.5 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 2.5 --trace
+# 2d-2e20: 1048576 nodes, 4190208 edges, read 0.00s
+# hetero weights: 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+# hetero weights: 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+# hetero weights: 1.20 1.00 1.20 1.00 1.20 1.00 1.20 1.00
+# hetero weights: 1.20 1.00 1.20 1.00 1.20 1.00 1.20 1.00
+# hetero weights: 1.40 1.00 1.40 1.00 1.40 1.00 1.40 1.00
+# hetero weights: 1.40 1.00 1.40 1.00 1.40 1.00 1.40 1.00
+# hetero weights: 1.60 1.00 1.60 1.00 1.60 1.00 1.60 1.00
+# hetero weights: 1.60 1.00 1.60 1.00 1.60 1.00 1.60 1.00
+# hetero weights: 1.80 1.00 1.80 1.00 1.80 1.00 1.80 1.00
+# hetero weights: 1.80 1.00 1.80 1.00 1.80 1.00 1.80 1.00
+# hetero weights: 2.00 1.00 2.00 1.00 2.00 1.00 2.00 1.00
+# hetero weights: 2.00 1.00 2.00 1.00 2.00 1.00 2.00 1.00
+# hetero weights: 2.50 1.00 2.50 1.00 2.50 1.00 2.50 1.00
+# hetero weights: 2.50 1.00 2.50 1.00 2.50 1.00 2.50 1.00
+# done Wed Dec 16 09:01:07 AM UTC 2026
+# Wed Dec 16 09:01:07 AM UTC 2026  nova-c06  exp=ratio  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 09:01:07 mixed8 T=8 USA-road-d.USA --cfg -a ecl-opt --sched hetero --ratio 1.0 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 1.0 --trace --cfg -a ecl-opt --sched hetero --ratio 1.2 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 1.2 --trace --cfg -a ecl-opt --sched hetero --ratio 1.4 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 1.4 --trace --cfg -a ecl-opt --sched hetero --ratio 1.6 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 1.6 --trace --cfg -a ecl-opt --sched hetero --ratio 1.8 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 1.8 --trace --cfg -a ecl-opt --sched hetero --ratio 2.0 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 2.0 --trace --cfg -a ecl-opt --sched hetero --ratio 2.5 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 2.5 --trace
+# USA-road-d.USA: 23947347 nodes, 57708624 edges, read 0.05s
+# hetero weights: 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+# hetero weights: 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+# hetero weights: 1.20 1.00 1.20 1.00 1.20 1.00 1.20 1.00
+# hetero weights: 1.20 1.00 1.20 1.00 1.20 1.00 1.20 1.00
+# hetero weights: 1.40 1.00 1.40 1.00 1.40 1.00 1.40 1.00
+# hetero weights: 1.40 1.00 1.40 1.00 1.40 1.00 1.40 1.00
+# hetero weights: 1.60 1.00 1.60 1.00 1.60 1.00 1.60 1.00
+# hetero weights: 1.60 1.00 1.60 1.00 1.60 1.00 1.60 1.00
+# hetero weights: 1.80 1.00 1.80 1.00 1.80 1.00 1.80 1.00
+# hetero weights: 1.80 1.00 1.80 1.00 1.80 1.00 1.80 1.00
+# hetero weights: 2.00 1.00 2.00 1.00 2.00 1.00 2.00 1.00
+# hetero weights: 2.00 1.00 2.00 1.00 2.00 1.00 2.00 1.00
+# hetero weights: 2.50 1.00 2.50 1.00 2.50 1.00 2.50 1.00
+# hetero weights: 2.50 1.00 2.50 1.00 2.50 1.00 2.50 1.00
+# done Wed Dec 16 09:01:17 AM UTC 2026
+# Wed Dec 16 09:01:17 AM UTC 2026  nova-c06  exp=ratio  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 09:01:17 mixed8 T=8 europe_osm --cfg -a ecl-opt --sched hetero --ratio 1.0 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 1.0 --trace --cfg -a ecl-opt --sched hetero --ratio 1.2 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 1.2 --trace --cfg -a ecl-opt --sched hetero --ratio 1.4 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 1.4 --trace --cfg -a ecl-opt --sched hetero --ratio 1.6 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 1.6 --trace --cfg -a ecl-opt --sched hetero --ratio 1.8 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 1.8 --trace --cfg -a ecl-opt --sched hetero --ratio 2.0 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 2.0 --trace --cfg -a ecl-opt --sched hetero --ratio 2.5 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 2.5 --trace
+# europe_osm: 50912018 nodes, 108109320 edges, read 0.11s
+# hetero weights: 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+# hetero weights: 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+# hetero weights: 1.20 1.00 1.20 1.00 1.20 1.00 1.20 1.00
+# hetero weights: 1.20 1.00 1.20 1.00 1.20 1.00 1.20 1.00
+# hetero weights: 1.40 1.00 1.40 1.00 1.40 1.00 1.40 1.00
+# hetero weights: 1.40 1.00 1.40 1.00 1.40 1.00 1.40 1.00
+# hetero weights: 1.60 1.00 1.60 1.00 1.60 1.00 1.60 1.00
+# hetero weights: 1.60 1.00 1.60 1.00 1.60 1.00 1.60 1.00
+# hetero weights: 1.80 1.00 1.80 1.00 1.80 1.00 1.80 1.00
+# hetero weights: 1.80 1.00 1.80 1.00 1.80 1.00 1.80 1.00
+# hetero weights: 2.00 1.00 2.00 1.00 2.00 1.00 2.00 1.00
+# hetero weights: 2.00 1.00 2.00 1.00 2.00 1.00 2.00 1.00
+# hetero weights: 2.50 1.00 2.50 1.00 2.50 1.00 2.50 1.00
+# hetero weights: 2.50 1.00 2.50 1.00 2.50 1.00 2.50 1.00
+# done Wed Dec 16 09:01:34 AM UTC 2026
+# Wed Dec 16 09:01:34 AM UTC 2026  nova-c06  exp=ratio  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 09:01:34 mixed8 T=8 delaunay_n24 --cfg -a ecl-opt --sched hetero --ratio 1.0 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 1.0 --trace --cfg -a ecl-opt --sched hetero --ratio 1.2 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 1.2 --trace --cfg -a ecl-opt --sched hetero --ratio 1.4 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 1.4 --trace --cfg -a ecl-opt --sched hetero --ratio 1.6 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 1.6 --trace --cfg -a ecl-opt --sched hetero --ratio 1.8 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 1.8 --trace --cfg -a ecl-opt --sched hetero --ratio 2.0 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 2.0 --trace --cfg -a ecl-opt --sched hetero --ratio 2.5 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 2.5 --trace
+# delaunay_n24: 16777216 nodes, 100663202 edges, read 0.08s
+# hetero weights: 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+# hetero weights: 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+# hetero weights: 1.20 1.00 1.20 1.00 1.20 1.00 1.20 1.00
+# hetero weights: 1.20 1.00 1.20 1.00 1.20 1.00 1.20 1.00
+# hetero weights: 1.40 1.00 1.40 1.00 1.40 1.00 1.40 1.00
+# hetero weights: 1.40 1.00 1.40 1.00 1.40 1.00 1.40 1.00
+# hetero weights: 1.60 1.00 1.60 1.00 1.60 1.00 1.60 1.00
+# hetero weights: 1.60 1.00 1.60 1.00 1.60 1.00 1.60 1.00
+# hetero weights: 1.80 1.00 1.80 1.00 1.80 1.00 1.80 1.00
+# hetero weights: 1.80 1.00 1.80 1.00 1.80 1.00 1.80 1.00
+# hetero weights: 2.00 1.00 2.00 1.00 2.00 1.00 2.00 1.00
+# hetero weights: 2.00 1.00 2.00 1.00 2.00 1.00 2.00 1.00
+# hetero weights: 2.50 1.00 2.50 1.00 2.50 1.00 2.50 1.00
+# hetero weights: 2.50 1.00 2.50 1.00 2.50 1.00 2.50 1.00
+# done Wed Dec 16 09:01:42 AM UTC 2026
+# Wed Dec 16 09:01:43 AM UTC 2026  nova-c06  exp=ratio  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 09:01:43 mixed8 T=8 r4-2e23 --cfg -a ecl-opt --sched hetero --ratio 1.0 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 1.0 --trace --cfg -a ecl-opt --sched hetero --ratio 1.2 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 1.2 --trace --cfg -a ecl-opt --sched hetero --ratio 1.4 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 1.4 --trace --cfg -a ecl-opt --sched hetero --ratio 1.6 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 1.6 --trace --cfg -a ecl-opt --sched hetero --ratio 1.8 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 1.8 --trace --cfg -a ecl-opt --sched hetero --ratio 2.0 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 2.0 --trace --cfg -a ecl-opt --sched hetero --ratio 2.5 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 2.5 --trace
+# r4-2e23: 8388608 nodes, 67108830 edges, read 0.05s
+# hetero weights: 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+# hetero weights: 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+# hetero weights: 1.20 1.00 1.20 1.00 1.20 1.00 1.20 1.00
+# hetero weights: 1.20 1.00 1.20 1.00 1.20 1.00 1.20 1.00
+# hetero weights: 1.40 1.00 1.40 1.00 1.40 1.00 1.40 1.00
+# hetero weights: 1.40 1.00 1.40 1.00 1.40 1.00 1.40 1.00
+# hetero weights: 1.60 1.00 1.60 1.00 1.60 1.00 1.60 1.00
+# hetero weights: 1.60 1.00 1.60 1.00 1.60 1.00 1.60 1.00
+# hetero weights: 1.80 1.00 1.80 1.00 1.80 1.00 1.80 1.00
+# hetero weights: 1.80 1.00 1.80 1.00 1.80 1.00 1.80 1.00
+# hetero weights: 2.00 1.00 2.00 1.00 2.00 1.00 2.00 1.00
+# hetero weights: 2.00 1.00 2.00 1.00 2.00 1.00 2.00 1.00
+# hetero weights: 2.50 1.00 2.50 1.00 2.50 1.00 2.50 1.00
+# hetero weights: 2.50 1.00 2.50 1.00 2.50 1.00 2.50 1.00
+# done Wed Dec 16 09:01:54 AM UTC 2026
+# Wed Dec 16 09:01:54 AM UTC 2026  nova-c06  exp=ratio  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 09:01:54 mixed8 T=8 rmat22 --cfg -a ecl-opt --sched hetero --ratio 1.0 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 1.0 --trace --cfg -a ecl-opt --sched hetero --ratio 1.2 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 1.2 --trace --cfg -a ecl-opt --sched hetero --ratio 1.4 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 1.4 --trace --cfg -a ecl-opt --sched hetero --ratio 1.6 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 1.6 --trace --cfg -a ecl-opt --sched hetero --ratio 1.8 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 1.8 --trace --cfg -a ecl-opt --sched hetero --ratio 2.0 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 2.0 --trace --cfg -a ecl-opt --sched hetero --ratio 2.5 --trace --cfg -a ecl-opt --sched hetero --eb --ratio 2.5 --trace
+# rmat22: 4194304 nodes, 65243340 edges, read 0.05s
+# hetero weights: 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+# hetero weights: 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+# hetero weights: 1.20 1.00 1.20 1.00 1.20 1.00 1.20 1.00
+# hetero weights: 1.20 1.00 1.20 1.00 1.20 1.00 1.20 1.00
+# hetero weights: 1.40 1.00 1.40 1.00 1.40 1.00 1.40 1.00
+# hetero weights: 1.40 1.00 1.40 1.00 1.40 1.00 1.40 1.00
+# hetero weights: 1.60 1.00 1.60 1.00 1.60 1.00 1.60 1.00
+# hetero weights: 1.60 1.00 1.60 1.00 1.60 1.00 1.60 1.00
+# hetero weights: 1.80 1.00 1.80 1.00 1.80 1.00 1.80 1.00
+# hetero weights: 1.80 1.00 1.80 1.00 1.80 1.00 1.80 1.00
+# hetero weights: 2.00 1.00 2.00 1.00 2.00 1.00 2.00 1.00
+# hetero weights: 2.00 1.00 2.00 1.00 2.00 1.00 2.00 1.00
+# hetero weights: 2.50 1.00 2.50 1.00 2.50 1.00 2.50 1.00
+# hetero weights: 2.50 1.00 2.50 1.00 2.50 1.00 2.50 1.00
+# done Wed Dec 16 09:01:59 AM UTC 2026

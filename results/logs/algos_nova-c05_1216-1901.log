@@ -1,0 +1,24 @@
+# Wed Dec 16 07:01:03 PM UTC 2026  nova-c05  exp=algos  commit=2adc313
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 19:01:03 mixed8 T=8 cit-Patents --time-limit 60 --cfg -a uf --cfg -a bfs --cfg -a ecl-base --cfg -a afforest --cfg -a sv --cfg -a lp --cfg -a ecl-opt --auto --sched dynamic
+# cit-Patents: 3774768 nodes, 33037894 edges, read 0.03s
+# done Wed Dec 16 07:01:08 PM UTC 2026
+# Wed Dec 16 07:01:08 PM UTC 2026  nova-c05  exp=algos  commit=2adc313
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 19:01:08 mixed8 T=8 as-skitter --time-limit 60 --cfg -a uf --cfg -a bfs --cfg -a ecl-base --cfg -a afforest --cfg -a sv --cfg -a lp --cfg -a ecl-opt --auto --sched dynamic
+# as-skitter: 1696415 nodes, 22190596 edges, read 0.02s
+# done Wed Dec 16 07:01:08 PM UTC 2026
+# Wed Dec 16 07:01:09 PM UTC 2026  nova-c05  exp=algos  commit=2adc313
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 19:01:09 mixed8 T=8 grid-4k --time-limit 60 --cfg -a uf --cfg -a bfs --cfg -a ecl-base --cfg -a afforest --cfg -a sv --cfg -a lp --cfg -a ecl-opt --auto --sched dynamic
+# grid-4k: 16777216 nodes, 67092480 edges, read 0.06s
+# done Wed Dec 16 07:01:14 PM UTC 2026
+# Wed Dec 16 07:01:14 PM UTC 2026  nova-c05  exp=algos  commit=2adc313
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 19:01:14 mixed8 T=8 path-16m --time-limit 60 --cfg -a uf --cfg -a bfs --cfg -a ecl-base --cfg -a afforest --cfg -a sv --cfg -a lp --cfg -a ecl-opt --auto --sched dynamic
+# path-16m: 16777216 nodes, 33554430 edges, read 0.03s
+# done Wed Dec 16 07:03:37 PM UTC 2026

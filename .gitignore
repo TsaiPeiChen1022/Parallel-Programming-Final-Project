@@ -1,4 +1,6 @@
 bin/
+graphs/
 *.egr
 *.egr.part
+*.part
 __pycache__/

@@ -1,0 +1,6 @@
+# Wed Dec 16 07:08:25 PM UTC 2026  nova-c05  exp=ablation  commit=2adc313
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 19:08:25 mixed8 T=8 europe_osm --cfg -a ecl-base --cfg -a ecl-opt --sched guided --no-skip0 --cfg -a ecl-opt --sched guided --cfg -a ecl-opt --sched dynamic --cfg -a ecl-opt --sched dynamic --eb --cfg -a ecl-opt --sched dynamic --sample 2 --cfg -a ecl-opt --sched dynamic --eb --sample 2 --cfg -a ecl-opt --sched dynamic --eb --sample 2 --sample-undirected --cfg -a ecl-opt --sched dynamic --eb --sample 2 --compress-init --cfg -a ecl-opt --auto --auto-skew 0 --sched dynamic --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest
+# europe_osm: 50912018 nodes, 108109320 edges, read 0.10s
+# done Wed Dec 16 07:08:37 PM UTC 2026

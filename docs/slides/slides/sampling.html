@@ -1,0 +1,23 @@
+<section id="sampling" class="alt" lang="zh-TW">
+<p class="eyebrow">RQ3 · directed sampling</p>
+<h2 class="t">跳過最大元件，但一條邊都不能漏</h2>
+<div class="row" style="gap:56px;align-items:flex-start">
+<div class="col" style="width:620px;flex:none">
+<svg aria-label="示意圖：藍色大圈是取樣後的最大元件 c，裡面的點被跳過；圈外的橘色點 b 與圈內點 a 之間的邊由 b 負責處理" width="620" height="420" viewBox="0 0 620 420">
+<ellipse cx="230" cy="210" rx="200" ry="170" fill="#DCE9FA" stroke="#257DE0" stroke-width="4"/>
+<g stroke="#9AA5B8" stroke-width="4"><line x1="160" y1="140" x2="260" y2="200"/><line x1="260" y1="200" x2="180" y2="290"/><line x1="260" y1="200" x2="340" y2="140"/><line x1="340" y1="260" x2="520" y2="250"/><line x1="520" y1="250" x2="560" y2="110"/></g>
+<line x1="340" y1="260" x2="520" y2="250" stroke="#C2521A" stroke-width="8"/>
+<g fill="#257DE0" stroke="#DCE9FA" stroke-width="4"><circle cx="160" cy="140" r="20"/><circle cx="260" cy="200" r="20"/><circle cx="180" cy="290" r="20"/><circle cx="340" cy="140" r="20"/><circle cx="340" cy="260" r="24"/></g>
+<g fill="#F47230" stroke="#EEF1F5" stroke-width="4"><circle cx="520" cy="250" r="24"/><circle cx="560" cy="110" r="20"/></g>
+</svg>
+<p class="small">藍圈：取樣後的最大元件 c。粗線一端是圈內的 a、一端是圈外的橘點 b：這條邊由 b 負責。</p>
+</div>
+<div class="col" style="flex:1;gap:20px">
+<div class="card" style="flex:none;padding:20px 28px;gap:6px"><p class="k">1 · 取樣</p><p class="small">每點前 2 條、且 v &gt; u 的邊：都是 ECL-CC 本來就要做的，<b>不增加工作</b>（Afforest 兩個方向都取）。</p></div>
+<div class="card" style="flex:none;padding:20px 28px;gap:6px"><p class="k">2 · 找最大元件</p><p class="small">隨機抽 1024 點找 root，最多的就是 c；flatten 時同時寫一份 byte 快照：誰在 c 裡。</p></div>
+<div class="card" style="flex:none;padding:20px 28px;gap:6px"><p class="k">3 · 主迴圈的規則</p><p class="small">c 內的點整個跳過。其他點 v 處理：位置 ≥ 2 且 v &gt; u 的邊，以及<b>所有通往 c 的邊</b>。兩端都在 c 的邊不必處理。</p></div>
+<div class="card" style="flex:none;padding:20px 28px;gap:6px"><p class="ko">為何要快照</p><p class="small">執行中元件持續合併；若即時判斷「在不在 c」，一條邊可能兩端都以為對方會處理而漏掉。</p></div>
+</div>
+</div>
+<aside>這頁說明取樣優化的正確性。第一步，每個點只處理前兩條、而且 v 大於 u 的邊，這些都是 ECL-CC 本來就要做的，所以取樣本身不增加工作量，這是和原始 Afforest 不同的地方。第二步，隨機抽 1024 個點找 root，出現最多的就是最大元件 c，並在 flatten 的同一個迴圈裡寫一份快照，記錄誰在 c 裡。第三步，主迴圈裡 c 內的點整個跳過；其他點除了處理自己該處理的邊，還要處理所有通往 c 的邊，因為 c 那一端不會處理。為什麼要快照？因為執行中元件一直在合併，如果即時判斷，可能出現一條邊兩端都以為對方會處理的情況。我們一開始沒有用快照，推導時發現這個漏洞才改的。</aside>
+</section>

@@ -1,0 +1,10 @@
+# Wed Dec 16 09:55:00 AM UTC 2026  nova-c05  exp=stats  commit=962ddb4
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+# rmat22-ecl: 4194304 nodes, 65660814 edges, read 0.06s
+# done Wed Dec 16 09:55:01 AM UTC 2026
+# Wed Dec 16 09:55:02 AM UTC 2026  nova-c05  exp=stats  commit=962ddb4
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+# r4-2e23-ecl: 8388608 nodes, 67108846 edges, read 0.05s
+# done Wed Dec 16 09:55:04 AM UTC 2026

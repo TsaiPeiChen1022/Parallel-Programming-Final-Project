@@ -1,0 +1,12 @@
+# Wed Dec 16 06:54:42 PM UTC 2026  nova-c05  exp=algos  commit=2adc313
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 18:54:42 mixed8 T=8 2d-2e20 --time-limit 60 --cfg -a uf --cfg -a bfs --cfg -a ecl-base --cfg -a afforest --cfg -a sv --cfg -a lp --cfg -a ecl-opt --auto --sched dynamic
+# 2d-2e20: 1048576 nodes, 4190208 edges, read 0.00s
+# done Wed Dec 16 06:54:42 PM UTC 2026
+# Wed Dec 16 06:54:42 PM UTC 2026  nova-c05  exp=algos  commit=2adc313
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 18:54:43 mixed8 T=8 USA-road-d.USA --time-limit 60 --cfg -a uf --cfg -a bfs --cfg -a ecl-base --cfg -a afforest --cfg -a sv --cfg -a lp --cfg -a ecl-opt --auto --sched dynamic
+# USA-road-d.USA: 23947347 nodes, 57708624 edges, read 0.05s
+# done Wed Dec 16 06:57:34 PM UTC 2026

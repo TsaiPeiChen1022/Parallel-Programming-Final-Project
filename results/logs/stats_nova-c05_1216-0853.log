@@ -1,0 +1,90 @@
+# Wed Dec 16 08:53:24 AM UTC 2026  nova-c05  exp=stats  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+# 2d-2e20: 1048576 nodes, 4190208 edges, read 0.00s
+# done Wed Dec 16 08:53:24 AM UTC 2026
+# Wed Dec 16 08:53:24 AM UTC 2026  nova-c05  exp=stats  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+# USA-road-d.USA: 23947347 nodes, 57708624 edges, read 0.06s
+# done Wed Dec 16 08:53:25 AM UTC 2026
+# Wed Dec 16 08:53:26 AM UTC 2026  nova-c05  exp=stats  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+# europe_osm: 50912018 nodes, 108109320 edges, read 0.10s
+# done Wed Dec 16 08:53:29 AM UTC 2026
+# Wed Dec 16 08:53:29 AM UTC 2026  nova-c05  exp=stats  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+# delaunay_n24: 16777216 nodes, 100663202 edges, read 0.08s
+# done Wed Dec 16 08:53:30 AM UTC 2026
+# Wed Dec 16 08:53:31 AM UTC 2026  nova-c05  exp=stats  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+# r4-2e23: 8388608 nodes, 67108830 edges, read 0.05s
+# done Wed Dec 16 08:53:33 AM UTC 2026
+# Wed Dec 16 08:53:33 AM UTC 2026  nova-c05  exp=stats  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+# rmat22: 4194304 nodes, 65243340 edges, read 0.05s
+# done Wed Dec 16 08:53:34 AM UTC 2026
+# Wed Dec 16 08:53:34 AM UTC 2026  nova-c05  exp=stats  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+# kron_g500-logn21: 2097152 nodes, 182081864 edges, read 0.12s
+# done Wed Dec 16 08:53:35 AM UTC 2026
+# Wed Dec 16 08:53:36 AM UTC 2026  nova-c05  exp=stats  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+# soc-LiveJournal1: 4847571 nodes, 85702474 edges, read 0.06s
+# done Wed Dec 16 08:53:37 AM UTC 2026
+# Wed Dec 16 08:53:37 AM UTC 2026  nova-c05  exp=stats  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+# in-2004: 1382908 nodes, 27182946 edges, read 0.02s
+# done Wed Dec 16 08:53:37 AM UTC 2026
+# Wed Dec 16 08:53:37 AM UTC 2026  nova-c05  exp=stats  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+# uk-2002: 18520486 nodes, 523574516 edges, read 0.34s
+# done Wed Dec 16 08:53:39 AM UTC 2026
+# Wed Dec 16 08:53:40 AM UTC 2026  nova-c05  exp=stats  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+# cit-Patents: 3774768 nodes, 33037894 edges, read 0.03s
+# done Wed Dec 16 08:53:41 AM UTC 2026
+# Wed Dec 16 08:53:41 AM UTC 2026  nova-c05  exp=stats  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+# as-skitter: 1696415 nodes, 22190596 edges, read 0.02s
+# done Wed Dec 16 08:53:41 AM UTC 2026
+# Wed Dec 16 08:53:41 AM UTC 2026  nova-c05  exp=stats  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+# grid-4k: 16777216 nodes, 67092480 edges, read 0.05s
+# done Wed Dec 16 08:53:42 AM UTC 2026
+# Wed Dec 16 08:53:42 AM UTC 2026  nova-c05  exp=stats  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+# path-16m: 16777216 nodes, 33554430 edges, read 0.03s
+# done Wed Dec 16 08:53:49 AM UTC 2026
+# Wed Dec 16 08:53:49 AM UTC 2026  nova-c05  exp=stats  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+# er-2e23-d2: 8388608 nodes, 16777212 edges, read 0.02s
+# done Wed Dec 16 08:53:50 AM UTC 2026
+# Wed Dec 16 08:53:50 AM UTC 2026  nova-c05  exp=stats  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+# citationCiteseer: 268495 nodes, 2313294 edges, read 0.00s
+# done Wed Dec 16 08:53:50 AM UTC 2026
+# Wed Dec 16 08:53:50 AM UTC 2026  nova-c05  exp=stats  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+# amazon0601: 403394 nodes, 4886816 edges, read 0.00s
+# done Wed Dec 16 08:53:51 AM UTC 2026
+# Wed Dec 16 08:53:51 AM UTC 2026  nova-c05  exp=stats  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+# coPapersDBLP: 540486 nodes, 30491458 edges, read 0.02s
+# done Wed Dec 16 08:53:51 AM UTC 2026

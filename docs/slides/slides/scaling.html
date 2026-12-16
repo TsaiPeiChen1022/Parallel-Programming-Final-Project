@@ -1,0 +1,13 @@
+<section id="scaling" lang="zh-TW" style="padding:72px 128px">
+<p class="eyebrow">RQ2 · strong scaling：先用大核，再加小核</p>
+<h2 class="t" style="margin-bottom:20px;font-size:52px">加 4 顆小核：再快 1.5–1.8 倍，和用單核速度估算的 1.7 倍相當</h2>
+<div class="row" style="gap:48px;align-items:center;flex:1">
+<img src="/_blob/c00b4d8436b719bfee0d021e9524c2ff" alt="12 張圖的 strong scaling：1–4 threads 用大核、6–8 threads 加入小核。原版 ECL-CC 在 road-USA 8 threads 達 4.96 倍；只用小核時 4 threads 比 4 大核慢；ours 在 kron21 達 16.4 倍、r4-2e23 9.5 倍" style="width:1150px;height:757px;object-fit:contain;background:#FFFFFF;border-radius:12px;flex:none">
+<div class="col" style="flex:1;gap:20px">
+<div class="card stage" style="--i:0;flex:none;padding:22px 26px;gap:6px"><p class="k">1 顆小核 vs 1 顆大核</p><p class="num" style="font-size:56px">1.2–1.6×</p><p class="small">慢（原版 ECL-CC 單 thread，中位數 1.41；時脈比 1.45）。</p></div>
+<div class="card stage" style="--i:1;flex:none;padding:22px 26px;gap:6px"><p class="k">4 大核 → 4 大 + 4 小</p><p class="small">原版再快 1.46–1.76 倍；若小核速度 = 大核 ÷ 1.41，估算 ≈ 1.71。小核<b>有用</b>，只是要分得對。</p></div>
+<div class="card stage" style="--i:2;flex:none;padding:22px 26px;gap:6px"><p class="ko">例外：2d-2e20</p><p class="small">只有 2.6 ms，原版 8 threads 只到 1.5×；我們的 dynamic 版到 3.5×。</p></div>
+</div>
+</div>
+<aside>這張是 strong scaling。橫軸是 thread 數，1 到 4 個 thread 都在大核上，6 到 8 開始加入小核，灰色區域就是加了小核的部分；縱軸是相對原版 ECL-CC 單 thread 的加速。綠線是只用小核：單一小核比大核慢 1.2 到 1.6 倍，中位數 1.41，和時脈比 1.45 差不多。重點是從 4 顆大核加到 4 大 4 小，原版還能再快 1.5 到 1.8 倍；如果用單核速度估算，大約是 1.7 倍，所以小核是有用的，前提是工作要分得對。2D 小格網是例外，整個只要 2.6 毫秒，原版 8 個 thread 只快 1.5 倍，我們用 dynamic 排程可以到 3.5 倍。</aside>
+</section>

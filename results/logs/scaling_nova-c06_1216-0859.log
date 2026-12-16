@@ -1,0 +1,24 @@
+# Wed Dec 16 08:59:07 AM UTC 2026  nova-c06  exp=scaling  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 08:59:07 mixed T=8 delaunay_n24 --cfg -a ecl-base -t 1 --cfg -a ecl-base -t 2 --cfg -a ecl-base -t 4 --cfg -a ecl-base -t 6 --cfg -a ecl-base -t 8 --cfg -a ecl-opt --auto --sched dynamic -t 1 --cfg -a ecl-opt --auto --sched dynamic -t 2 --cfg -a ecl-opt --auto --sched dynamic -t 4 --cfg -a ecl-opt --auto --sched dynamic -t 6 --cfg -a ecl-opt --auto --sched dynamic -t 8 --cfg -a afforest -t 1 --cfg -a afforest -t 4 --cfg -a afforest -t 8
+# delaunay_n24: 16777216 nodes, 100663202 edges, read 0.08s
+== 08:59:18 little T=4 delaunay_n24 --cfg -a ecl-base -t 1 --cfg -a ecl-base -t 2 --cfg -a ecl-base -t 4 --cfg -a ecl-opt --auto --sched dynamic -t 1 --cfg -a ecl-opt --auto --sched dynamic -t 4
+# delaunay_n24: 16777216 nodes, 100663202 edges, read 0.10s
+# done Wed Dec 16 08:59:27 AM UTC 2026
+# Wed Dec 16 08:59:27 AM UTC 2026  nova-c06  exp=scaling  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 08:59:27 mixed T=8 r4-2e23 --cfg -a ecl-base -t 1 --cfg -a ecl-base -t 2 --cfg -a ecl-base -t 4 --cfg -a ecl-base -t 6 --cfg -a ecl-base -t 8 --cfg -a ecl-opt --auto --sched dynamic -t 1 --cfg -a ecl-opt --auto --sched dynamic -t 2 --cfg -a ecl-opt --auto --sched dynamic -t 4 --cfg -a ecl-opt --auto --sched dynamic -t 6 --cfg -a ecl-opt --auto --sched dynamic -t 8 --cfg -a afforest -t 1 --cfg -a afforest -t 4 --cfg -a afforest -t 8
+# r4-2e23: 8388608 nodes, 67108830 edges, read 0.05s
+== 08:59:42 little T=4 r4-2e23 --cfg -a ecl-base -t 1 --cfg -a ecl-base -t 2 --cfg -a ecl-base -t 4 --cfg -a ecl-opt --auto --sched dynamic -t 1 --cfg -a ecl-opt --auto --sched dynamic -t 4
+# r4-2e23: 8388608 nodes, 67108830 edges, read 0.06s
+# done Wed Dec 16 08:59:50 AM UTC 2026
+# Wed Dec 16 08:59:50 AM UTC 2026  nova-c06  exp=scaling  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 08:59:50 mixed T=8 rmat22 --cfg -a ecl-base -t 1 --cfg -a ecl-base -t 2 --cfg -a ecl-base -t 4 --cfg -a ecl-base -t 6 --cfg -a ecl-base -t 8 --cfg -a ecl-opt --auto --sched dynamic -t 1 --cfg -a ecl-opt --auto --sched dynamic -t 2 --cfg -a ecl-opt --auto --sched dynamic -t 4 --cfg -a ecl-opt --auto --sched dynamic -t 6 --cfg -a ecl-opt --auto --sched dynamic -t 8 --cfg -a afforest -t 1 --cfg -a afforest -t 4 --cfg -a afforest -t 8
+# rmat22: 4194304 nodes, 65243340 edges, read 0.05s
+== 08:59:56 little T=4 rmat22 --cfg -a ecl-base -t 1 --cfg -a ecl-base -t 2 --cfg -a ecl-base -t 4 --cfg -a ecl-opt --auto --sched dynamic -t 1 --cfg -a ecl-opt --auto --sched dynamic -t 4
+# rmat22: 4194304 nodes, 65243340 edges, read 0.06s
+# done Wed Dec 16 09:00:00 AM UTC 2026
