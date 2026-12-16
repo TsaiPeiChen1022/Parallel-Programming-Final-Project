@@ -155,30 +155,29 @@ OpenMP 版用 `schedule(guided)`；GPU 版依度數分三層（thread / warp / b
 
 ### 6.7 GPU 對照（RTX 5090，GPU 組員；詳見 `docs/GPU_NOTES.md`、`results/gpu_*.csv`）
 
-計時規則與 CPU 相同（kernel 只算 init+compute+flatten；H2D／D2H 另計），所有結果 verified=1。CPU 最快 = 原版／ours（auto v2）／Afforest 中最快者（8 threads，E1 重跑後的數字）。GPU 端到端 = pinned H2D + kernel + D2H（取自 `results/gpu_summary.md`）。
+計時規則與 CPU 相同（kernel 只算 init+compute+flatten；H2D／D2H 另計），所有結果 verified=1。CPU 最快 = 原版／ours（auto v2）／Afforest 中最快者（8 threads，E1 重跑後的數字）。GPU 端到端 = pinned H2D + kernel + D2H，比值用未四捨五入的時間計算（取自 `results/gpu_summary.md`，與 `docs/GPU_NOTES.md` 一致）。
 
 | 圖 | CPU 最快 ms | CPU G 邊/s | GPU 原版 ms | GPU 優化 ms | H2D pinned ms | GPU 端到端 ms | 端到端 GPU 加速 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| USA-road | 75.7 | 0.76 | 2.135 | 2.135 | 11.5 | 17.0 | 4.5× |
+| USA-road | 75.7 | 0.76 | 2.135 | 2.135 | 11.5 | 17.0 | 4.4× |
 | europe_osm | 110.2 | 0.98 | 4.880 | 3.702 | 22.4 | 33.3 | 3.3× |
 | cit-Patents | 20.2 | 1.64 | 1.190 | 0.385 | 5.2 | 6.3 | 3.2× |
 | delaunay_n24 | 49.6 | 2.03 | 2.467 | 1.191 | 16.6 | 20.1 | 2.5× |
 | r4-2e23（ECL 版） | 25.3 | 2.65 | 1.265 | 0.595 | 10.6 | 12.5 | 2.0× |
 | rmat22（ECL 版） | 23.4 | 2.81 | 1.427 | 0.379 | 9.9 | 10.9 | 2.1× |
-| 2d-2e20 | 1.2 | 3.62 | 0.289 | 0.206 | 0.75 | 1.2 | 0.97× |
+| 2d-2e20 | 1.2 | 3.62 | 0.289 | 0.206 | 0.75 | 1.2 | 0.98× |
 | LiveJournal | 17.0 | 5.04 | 1.631 | 0.293 | 12.8 | 13.8 | 1.2× |
-| in-2004 | 3.9 | 6.98 | 0.402 | 0.244 | 4.0 | 4.5 | 0.87× |
+| in-2004 | 3.9 | 6.98 | 0.402 | 0.244 | 4.0 | 4.5 | 0.86× |
 | uk-2002 | 72.5 | 7.22 | 8.528 | 2.219 | 76.3 | 81.2 | 0.89× |
 | as-skitter | 3.0 | 7.36 | 0.386 | 0.086 | 3.4 | 3.8 | 0.79× |
 | kron_g500-21 | 11.3 | 16.06 | 2.210 | 0.586 | 25.9 | 26.8 | 0.42× |
 
-- **kernel**：GPU 優化版比 CPU ours 快 19–62 倍（2d 小圖 6 倍）；若改和 CPU 三者中最快者比，為 6–62 倍（`docs/GPU_NOTES.md` 採此基準，但該文件中的 CPU 數字是 auto v1 時期的，見下）。
+- **kernel**：GPU 優化版比 CPU ours 快 19–62 倍（2d 小圖 6 倍）；若改和 CPU 三者中最快者比，為 6–62 倍（`docs/GPU_NOTES.md` 採此基準）。
 - **抽樣在 GPU 上同樣有效**（同一套 k=2、1024 樣本、gflag 快照）：power-law／web 圖 3.1–5.6×、delaunay／r4 約 2×、道路圖 1.0×；雙向抽樣在 uk-2002、cit-Patents 較好，與 CPU 觀察一致。
 - **抽樣方向的最佳門檻 CPU 與 GPU 不同**（GPU 組員的觀察，見 `docs/GPU_NOTES.md` §1）：把 v2 規則（偏斜度 ≥ 16 → 雙向）套到 GPU 上，web 圖與 cit-Patents 選對了，但 LiveJournal、rmat22、kron 會選雙向，在 GPU 上比有向慢 24%／10%／6%（CPU 上這三張雙向較快）。推測雙向多出的 hook／atomic 在 GPU 上較貴，尚未驗證。也就是說，依結構選擇的規則需要依硬體各自校準。
 - **門檻（thread／warp／block 分級）**：無抽樣時 T_LOW=32–64 讓 power-law 圖快 12–22%，拿掉 block 層讓 kron 慢 2.4×；但與抽樣不疊加（±5%），因為 hub 都在最大元件內已被跳過。
 - **傳輸是瓶頸**：H2D＋D2H 佔 GPU 總時間 86–97%。pinned H2D ≈ 28 GB/s ≈ 7 G 條邊/s（int32 CSR）→ **CPU 吞吐量低於約 7 G 邊/s 時搬到 GPU 才划算**：12 張圖中 GPU 端到端贏 7 張、CPU 贏 5 張。例外是 2d（太小，固定開銷）與 in-2004（6.98，就在分界線上）。
 - rmat22、r4-2e23：GPU 端使用 ECL 網站的版本（md5 見 `results/graphs_manifest.csv`），與 CPU 其他實驗自行產生的版本不同（ECL rmat22：65,660,814 邊、428,640 個元件；ECL r4-2e23：67,108,846 邊、連通）。上表這兩列的 CPU 數字是在 ECL 版本上量的（`results/cpu_algos.csv` 的 `rmat22-ecl`、`r4-2e23-ecl`）。
-- `docs/GPU_NOTES.md` 與 `results/gpu_summary.md` 的 CPU 對照欄是 auto v1 時期的 CPU 數字；以本節表格為準。
 
 ## 7. 結論
 
@@ -186,5 +185,5 @@ OpenMP 版用 `schedule(guided)`；GPU 版依度數分三層（thread / warp / b
 2. **大小核 CPU 上，最大的負載不平衡來自演算法本身。** ECL-CC 只處理 v > u 的邊，工作量隨 ID 遞增，static 下最慢／最快 thread 差 5.8–99 倍；依時脈加權（hetero）只能消除大小核造成的鋸齒（小核／大核 1.42–1.54 → 1.03–1.11）。不需要硬體資訊的 dynamic,1024 最穩；加入 4 顆小核可再快 1.5–1.8 倍，與依單核速度估算的 1.7 倍相當。
 3. **我們的 ECL-CC**（skip init edge + dynamic,1024 + 抽樣 + 依平均度數決定是否抽樣、依偏斜度決定方向）在 18 張圖上幾何平均 1.63–1.66×（兩批獨立實驗），高於 Afforest 的 1.37×；18 張圖中 11 張最快，只有 road-USA 與原版持平（0.98×）。
 4. **限制**：web 圖（uk-2002、in-2004）與 as-skitter 上 Afforest 較快；偏斜度門檻由同一批圖選出、沒有獨立驗證集；頂點編號可讓結果差近 3 倍；只測一種 CPU。
-5. **GPU**：kernel 快 20–60 倍，但傳輸佔 86–97%；只有 CPU 處理得慢的圖（道路、引用、三角網格、隨機圖）端到端值得搬到 GPU（2.0–4.5×），kron 等 CPU 本來就快的 power-law 圖 CPU 較快（0.42×）。
+5. **GPU**：kernel 快 20–60 倍，但傳輸佔 86–97%；只有 CPU 處理得慢的圖（道路、引用、三角網格、隨機圖）端到端值得搬到 GPU（2.0–4.4×），kron 等 CPU 本來就快的 power-law 圖 CPU 較快（0.42×）。
 6. **未來工作**：用更多圖驗證偏斜度門檻；研究 Afforest 在 web 圖上較快的原因；GPU 上的資料壓縮或 overlap 傳輸以降低搬資料成本。

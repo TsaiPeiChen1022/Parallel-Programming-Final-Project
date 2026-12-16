@@ -5,15 +5,15 @@
 <div style="flex:1">
 <table class="data" style="font-size:22px">
 <tr><th>圖（依 CPU 吞吐量排序）</th><th class="r">CPU 最快 ms</th><th class="r">CPU G邊/s</th><th class="r">GPU 原版 ms</th><th class="r">GPU 優化 ms</th><th class="r">H2D ms</th><th class="r">端到端 GPU 加速</th></tr>
-<tr><td>USA-road</td><td class="r">75.7</td><td class="r">0.76</td><td class="r">2.14</td><td class="r">2.14</td><td class="r">11.5</td><td class="r"><b>4.5×</b></td></tr>
+<tr><td>USA-road</td><td class="r">75.7</td><td class="r">0.76</td><td class="r">2.14</td><td class="r">2.14</td><td class="r">11.5</td><td class="r"><b>4.4×</b></td></tr>
 <tr><td>europe_osm</td><td class="r">110.2</td><td class="r">0.98</td><td class="r">4.88</td><td class="r">3.70</td><td class="r">22.4</td><td class="r"><b>3.3×</b></td></tr>
 <tr><td>cit-Patents</td><td class="r">20.2</td><td class="r">1.64</td><td class="r">1.19</td><td class="r">0.39</td><td class="r">5.2</td><td class="r"><b>3.2×</b></td></tr>
 <tr><td>delaunay_n24</td><td class="r">49.6</td><td class="r">2.03</td><td class="r">2.47</td><td class="r">1.19</td><td class="r">16.6</td><td class="r"><b>2.5×</b></td></tr>
 <tr><td>r4-2e23 *</td><td class="r">25.3</td><td class="r">2.65</td><td class="r">1.27</td><td class="r">0.60</td><td class="r">10.6</td><td class="r"><b>2.0×</b></td></tr>
 <tr><td>rmat22 *</td><td class="r">23.4</td><td class="r">2.81</td><td class="r">1.43</td><td class="r">0.38</td><td class="r">9.9</td><td class="r"><b>2.1×</b></td></tr>
-<tr><td>2d-2e20</td><td class="r">1.2</td><td class="r">3.62</td><td class="r">0.29</td><td class="r">0.21</td><td class="r">0.75</td><td class="r" style="color:var(--orange)">0.97×</td></tr>
+<tr><td>2d-2e20</td><td class="r">1.2</td><td class="r">3.62</td><td class="r">0.29</td><td class="r">0.21</td><td class="r">0.75</td><td class="r" style="color:var(--orange)">0.98×</td></tr>
 <tr><td>LiveJournal</td><td class="r">17.0</td><td class="r">5.04</td><td class="r">1.63</td><td class="r">0.29</td><td class="r">12.8</td><td class="r"><b>1.2×</b></td></tr>
-<tr><td>in-2004</td><td class="r">3.9</td><td class="r">6.98</td><td class="r">0.40</td><td class="r">0.24</td><td class="r">4.0</td><td class="r" style="color:var(--orange)">0.87×</td></tr>
+<tr><td>in-2004</td><td class="r">3.9</td><td class="r">6.98</td><td class="r">0.40</td><td class="r">0.24</td><td class="r">4.0</td><td class="r" style="color:var(--orange)">0.86×</td></tr>
 <tr><td>uk-2002</td><td class="r">72.5</td><td class="r">7.22</td><td class="r">8.53</td><td class="r">2.22</td><td class="r">76.3</td><td class="r" style="color:var(--orange)">0.89×</td></tr>
 <tr><td>as-skitter</td><td class="r">3.0</td><td class="r">7.36</td><td class="r">0.39</td><td class="r">0.09</td><td class="r">3.4</td><td class="r" style="color:var(--orange)">0.79×</td></tr>
 <tr><td>kron_g500-21</td><td class="r">11.3</td><td class="r">16.06</td><td class="r">2.21</td><td class="r">0.59</td><td class="r">25.9</td><td class="r" style="color:var(--orange)">0.42×</td></tr>
@@ -26,5 +26,5 @@
 <div class="card stage" style="--i:2;flex:none;padding:22px 26px;gap:6px"><p class="ko">門檻調整不疊加</p><p class="small">T_LOW 調到 32–64 讓 power-law 圖快 12–22%，但有抽樣時差距在 ±5% 內：hub 都在最大元件裡，已經被跳過了。</p></div>
 </div>
 </div>
-<aside>GPU 部分是組員在 RTX 5090 上跑的，用同一組圖、同一套計時規則。只看 kernel，GPU 比我們 CPU 八個 thread 快 20 到 60 倍；GPU 上也用同一套 k 等於 2 的抽樣，在 power-law 和網頁圖上再快 3 到 5.6 倍，道路圖沒有幫助，這和 CPU 上的觀察一致；不過抽樣方向的最佳選擇在 GPU 上不太一樣，LiveJournal、rmat、kron 在 GPU 上反而是只抽一個方向比較快，所以依圖結構選擇的規則，也要依硬體各自校準。但是把圖從主機搬到 GPU 佔了總時間的 86% 到 97%。pinned memory 的傳輸大約每秒 28 GB，換算成 int32 的 CSR 大約每秒 70 億條邊，這就是分界線：CPU 每秒處理不到 70 億條邊的圖，例如道路圖、引用圖、三角網格，搬到 GPU 端到端還是快 2.5 到 4.5 倍；CPU 已經很快的 power-law 圖，例如 kron，CPU 反而贏，GPU 只有 0.42 倍。2D 格網是例外，圖太小，固定開銷吃掉了優勢。另外，GPU 的 thread、warp、block 分級門檻調整，在有抽樣之後就沒有效果了，因為 hub 都在最大元件裡，已經被跳過。</aside>
+<aside>GPU 部分是組員在 RTX 5090 上跑的，用同一組圖、同一套計時規則。只看 kernel，GPU 比我們 CPU 八個 thread 快 20 到 60 倍；GPU 上也用同一套 k 等於 2 的抽樣，在 power-law 和網頁圖上再快 3 到 5.6 倍，道路圖沒有幫助，這和 CPU 上的觀察一致；不過抽樣方向的最佳選擇在 GPU 上不太一樣，LiveJournal、rmat、kron 在 GPU 上反而是只抽一個方向比較快，所以依圖結構選擇的規則，也要依硬體各自校準。但是把圖從主機搬到 GPU 佔了總時間的 86% 到 97%。pinned memory 的傳輸大約每秒 28 GB，換算成 int32 的 CSR 大約每秒 70 億條邊，這就是分界線：CPU 每秒處理不到 70 億條邊的圖，例如道路圖、引用圖、三角網格，搬到 GPU 端到端還是快 2.5 到 4.4 倍；CPU 已經很快的 power-law 圖，例如 kron，CPU 反而贏，GPU 只有 0.42 倍。2D 格網是例外，圖太小，固定開銷吃掉了優勢。另外，GPU 的 thread、warp、block 分級門檻調整，在有抽樣之後就沒有效果了，因為 hub 都在最大元件裡，已經被跳過。</aside>
 </section>
