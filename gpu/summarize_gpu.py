@@ -32,7 +32,7 @@ def note_field(note, key):
 
 
 def load(path):
-    d = defaultdict(lambda: {"t": [], "x": [], "h2d": [], "d2h": [], "ok": True, "edges": 0, "ncc": None, "note": ""})
+    d = defaultdict(lambda: {"t": [], "x": [], "h2d": [], "d2h": [], "lb": [], "lb1": [], "lbt": 0, "ok": True, "edges": 0, "ncc": None, "note": ""})
     with open(path) as f:
         for r in csv.DictReader(f):
             k = (r["variant"], r["graph"])
@@ -43,6 +43,11 @@ def load(path):
                 continue
             e["t"].append(float(r["time_s"]))
             e["x"].append(float(r["transfer_s"]))
+            lbv = note_field(r["note"], "lo_build")
+            if lbv is not None:
+                e["lb"].append(lbv)
+                e["lb1"].append(note_field(r["note"], "lo_build_1t"))
+                e["lbt"] = int(note_field(r["note"], "lo_build_threads"))
             h = note_field(r["note"], "h2d")
             if h is not None:
                 e["h2d"].append(h)
@@ -113,6 +118,28 @@ def main():
                 e = th.get((v, g))
                 cells.append(f"{med(e['t']) * 1e3:.3f}" + ("" if e["ok"] else "!") if e and e["t"] else "")
             out.append(f"| {v} | " + " | ".join(cells) + " |")
+    half = data.get("gpu_half")
+    if half:
+        out.append("\n## Half CSR (lower triangle only; same job for full and half rows; median ms)\n")
+        out.append("E2E = pinned H2D + best kernel + D2H. (a) half CSR already stored; (b) half CSR built on the host from the full CSR before H2D (build_threads from the note; this cluster allows 2 CPUs per GPU job).\n")
+        out.append("| graph | H2D full | H2D half | half/full | best kernel full | kernel half | kernel half-sample2-dir | host build (T threads) | build 1 thread | E2E full | E2E half (a) | E2E half+build (b) | vs CPU best: full | (a) | (b) |")
+        out.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+        for g in GRAPHS:
+            f = half.get(("full-pinned", g)); h = half.get(("half", g)); hs = half.get(("half-sample2-dir", g))
+            sd = half.get(("full-sample2-dir-pinned", g)); sb = half.get(("full-sample2-both-pinned", g))
+            if not (f and h and hs and sd and sb and f["t"] and h["t"]):
+                continue
+            hf, hh = med(f["h2d"]) * 1e3, med(h["h2d"]) * 1e3
+            kf = min(med(e["t"]) for e in (f, sd, sb)) * 1e3
+            kh0, khs = med(h["t"]) * 1e3, med(hs["t"]) * 1e3
+            kh = min(kh0, khs)
+            lb, lb1, lbt = med(h["lb"]) * 1e3, med(h["lb1"]) * 1e3, h["lbt"]
+            ef = hf + kf + med(f["d2h"]) * 1e3
+            ea = hh + kh + med(h["d2h"]) * 1e3
+            eb = ea + lb
+            c = min(CPU_MS.get(g, (float("nan"),)))
+            ok = all(e["ok"] for e in (f, h, hs, sd, sb))
+            out.append(f"| {g}{'' if ok else ' (VERIFY FAIL)'} | {hf:.2f} | {hh:.2f} | {hh / hf:.2f} | {kf:.3f} | {kh0:.3f} | {khs:.3f} | {lb:.1f} (T={lbt}) | {lb1:.1f} | {ef:.2f} | {ea:.2f} | {eb:.1f} | {c / ef:.2f}x | {c / ea:.2f}x | {c / eb:.2f}x |")
     print("\n".join(out))
 
 

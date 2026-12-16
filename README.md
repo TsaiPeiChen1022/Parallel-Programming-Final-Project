@@ -55,6 +55,7 @@ Connected Components
 | 工作分配門檻 | T_LOW 32–64 讓 power-law 圖快 12–22%；T_LOW 4 讓 delaunay／r4 慢 3.9–4.2×；拿掉 block 層讓 kron 慢 2.4×（`figures/gpu_thresholds.png`）；但和抽樣不疊加（±5%） |
 | 傳輸成本 | pageable 傳輸佔 GPU 總時間 86–97%；pinned H2D 約 28 GB/s，比 pageable 快 3 倍；pinned H2D + 最佳 kernel + D2H 中傳輸仍佔 83–98%（`figures/gpu_time_breakdown.png`） |
 | GPU vs CPU（Ryzen AI 7 350，8 threads，CPU 端最快的版本） | 只看 kernel：GPU 快 6–62 倍；端到端：GPU 勝 7 張（road-USA 4.44×、europe 3.31×、cit-Patents 3.23×…）、CPU 勝 5 張（kron 0.42×）。分界線：CPU 每秒處理不到約 7 G 條邊的圖才值得搬到 GPU |
+| 只傳一半的邊（lower CSR） | H2D 降到 51–66%，kernel 不改、結果相同。若圖事先就以 half-CSR 存放，端到端 GPU 變成 **11 勝 1 敗**（uk-2002 0.89× → 1.50×、road-USA 4.44× → 5.95×，只剩 kron 0.75× 輸），分界線提高到約 13–14 G 條邊/秒；若每次執行才從完整 CSR 轉換，轉換時間（8.5–401 ms）遠大於省下的傳輸，GPU 全輸（0.11–0.39×）。half-CSR 下抽樣無法略過 giant 點，幾乎沒有效果 |
 
 CPU 的數字取自 `cpu-experiments` 的最終版本（auto v2），寫在 `gpu/summarize_gpu.py` 的 `CPU_MS`；CPU 的原始數據在 `cpu-experiments` 分支。
 
@@ -69,6 +70,8 @@ CPU 的數字取自 `cpu-experiments` 的最終版本（auto v2），寫在 `gpu
 | `gpu/run_gpu.sh` | 對一個版本跑整份圖清單，寫入 `results/<csv>.csv` |
 | `gpu/run_all.sh` | 同一個 Slurm job 內跑 baseline／sample／transfer／thresh（同一張 GPU，數字可直接比） |
 | `gpu/run_thresh.sh`, `gpu/run_opt.sh` | 門檻／block 掃描；門檻 + 抽樣組合 |
+| `gpu/run_half.sh` | 只傳一半邊（lower CSR，`ecl_cc_bench -H`）與完整 CSR 在同一個 job 內對照 |
+| `gpu/lo_build_bench.cpp` | host 端 lower CSR 建表的單執行緒微基準（兩種寫法） |
 | `gpu/make_manifest.sh` | 產生圖檔清單 `results/gpu_graphs_manifest.csv`（來源 URL、大小、md5） |
 | `gpu/summarize_gpu.py` | `results/gpu_*.csv` → `results/gpu_summary.md`（中位數表、傳輸、與 CPU 對照） |
 | `gpu/plot_gpu.py` | `results/gpu_*.csv` → `figures/gpu_*.png` |
@@ -94,6 +97,7 @@ CPU 的數字取自 `cpu-experiments` 的最終版本（auto v2），寫在 `gpu
 | transfer | pinned host memory 的 H2D／D2H | `gpu_transfer.csv` |
 | thresholds | T_LOW 4–64、T_HIGH 64–∞、block 128–1024，共 13 組 | `gpu_thresh.csv` |
 | opt | 門檻／block 調整 + 抽樣的組合 | `gpu_opt.csv` |
+| half | 只傳 lower-triangle CSR（一半的邊）；host 建表時間另計；含 half + 有向抽樣 | `gpu_half.csv` |
 
 所有時間：1 次 warm-up + 5 次量測取 median；kernel 時間只算 init → compute → flatten（`cudaEvent`），H2D／D2H 另外記在 `transfer_s` 與 `note`。
 
@@ -105,6 +109,7 @@ for c in 4_352_b256 8_352_b256 16_352_b256 32_352_b256 64_352_b256 16_64_b256 16
 cd ..
 srun -p nvidia --gres=gpu:nvidia:1 gpu/run_all.sh     # baseline / sample / transfer / thresh（同一個 job）
 srun -p nvidia --gres=gpu:nvidia:1 gpu/run_opt.sh     # 門檻 + 抽樣
+srun -p nvidia --gres=gpu:nvidia:1 -c 2 gpu/run_half.sh   # 只傳一半的邊（此叢集每個 GPU job 最多 2 CPU）
 python3 gpu/summarize_gpu.py results > results/gpu_summary.md
 python3 gpu/plot_gpu.py results figures               # 需要 matplotlib、pandas、numpy
 ```

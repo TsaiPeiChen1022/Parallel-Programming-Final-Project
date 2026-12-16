@@ -1,0 +1,1210 @@
+=== 2026-12-16T20:08:23+00:00 host=gpu4 bin=gpu/bin/ecl_cc_bench variant=full-pinned extra=-p CUDA_VISIBLE_DEVICES=0
+graph 2d-2e20.sym: 1048576 nodes, 4190208 edges, avg deg 4.00, max deg 4
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000300 s  (h2d 0.0008 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=1 ok
+run 1: 0.000316 s  13246.7 Medges/s  (h2d 0.0008 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=1 ok
+run 2: 0.000301 s  13918.4 Medges/s  (h2d 0.0008 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=1 ok
+run 3: 0.000316 s  13246.7 Medges/s  (h2d 0.0008 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=1 ok
+run 4: 0.000313 s  13405.4 Medges/s  (h2d 0.0008 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=1 ok
+run 5: 0.000283 s  14804.3 Medges/s  (h2d 0.0008 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=1 ok
+median: 0.000313 s  13405.4 Medges/s  ncc=1  all verified
+graph USA-road-d.USA: 23947347 nodes, 57708624 edges, avg deg 2.41, max deg 9
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.002138 s  (h2d 0.0115 s, d2h 0.0035 s, lo_build 0.0000 s)  ncc=1 ok
+run 1: 0.002146 s  26885.4 Medges/s  (h2d 0.0115 s, d2h 0.0043 s, lo_build 0.0000 s)  ncc=1 ok
+run 2: 0.002116 s  27277.5 Medges/s  (h2d 0.0115 s, d2h 0.0044 s, lo_build 0.0000 s)  ncc=1 ok
+run 3: 0.002117 s  27265.5 Medges/s  (h2d 0.0115 s, d2h 0.0044 s, lo_build 0.0000 s)  ncc=1 ok
+run 4: 0.002108 s  27379.3 Medges/s  (h2d 0.0115 s, d2h 0.0044 s, lo_build 0.0000 s)  ncc=1 ok
+run 5: 0.002124 s  27173.1 Medges/s  (h2d 0.0115 s, d2h 0.0043 s, lo_build 0.0000 s)  ncc=1 ok
+median: 0.002117 s  27265.5 Medges/s  ncc=1  all verified
+graph europe_osm: 50912018 nodes, 108109320 edges, avg deg 2.12, max deg 13
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.004861 s  (h2d 0.0224 s, d2h 0.0072 s, lo_build 0.0000 s)  ncc=1 ok
+run 1: 0.004867 s  22212.5 Medges/s  (h2d 0.0224 s, d2h 0.0084 s, lo_build 0.0000 s)  ncc=1 ok
+run 2: 0.004881 s  22150.8 Medges/s  (h2d 0.0224 s, d2h 0.0085 s, lo_build 0.0000 s)  ncc=1 ok
+run 3: 0.004901 s  22057.9 Medges/s  (h2d 0.0224 s, d2h 0.0085 s, lo_build 0.0000 s)  ncc=1 ok
+run 4: 0.004832 s  22372.3 Medges/s  (h2d 0.0224 s, d2h 0.0087 s, lo_build 0.0000 s)  ncc=1 ok
+run 5: 0.004868 s  22208.3 Medges/s  (h2d 0.0224 s, d2h 0.0084 s, lo_build 0.0000 s)  ncc=1 ok
+median: 0.004868 s  22208.3 Medges/s  ncc=1  all verified
+graph delaunay_n24: 16777216 nodes, 100663202 edges, avg deg 6.00, max deg 26
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.002456 s  (h2d 0.0166 s, d2h 0.0027 s, lo_build 0.0000 s)  ncc=1 ok
+run 1: 0.002410 s  41767.0 Medges/s  (h2d 0.0165 s, d2h 0.0032 s, lo_build 0.0000 s)  ncc=1 ok
+run 2: 0.002427 s  41481.7 Medges/s  (h2d 0.0165 s, d2h 0.0030 s, lo_build 0.0000 s)  ncc=1 ok
+run 3: 0.002463 s  40876.9 Medges/s  (h2d 0.0165 s, d2h 0.0031 s, lo_build 0.0000 s)  ncc=1 ok
+run 4: 0.002467 s  40803.8 Medges/s  (h2d 0.0165 s, d2h 0.0031 s, lo_build 0.0000 s)  ncc=1 ok
+run 5: 0.002436 s  41325.9 Medges/s  (h2d 0.0165 s, d2h 0.0030 s, lo_build 0.0000 s)  ncc=1 ok
+median: 0.002436 s  41325.9 Medges/s  ncc=1  all verified
+graph r4-2e23.sym: 8388608 nodes, 67108846 edges, avg deg 8.00, max deg 26
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.001254 s  (h2d 0.0107 s, d2h 0.0012 s, lo_build 0.0000 s)  ncc=1 ok
+run 1: 0.001328 s  50535.0 Medges/s  (h2d 0.0107 s, d2h 0.0016 s, lo_build 0.0000 s)  ncc=1 ok
+run 2: 0.001282 s  52330.7 Medges/s  (h2d 0.0106 s, d2h 0.0015 s, lo_build 0.0000 s)  ncc=1 ok
+run 3: 0.001330 s  50474.2 Medges/s  (h2d 0.0106 s, d2h 0.0015 s, lo_build 0.0000 s)  ncc=1 ok
+run 4: 0.001296 s  51770.0 Medges/s  (h2d 0.0106 s, d2h 0.0016 s, lo_build 0.0000 s)  ncc=1 ok
+run 5: 0.001246 s  53879.5 Medges/s  (h2d 0.0106 s, d2h 0.0015 s, lo_build 0.0000 s)  ncc=1 ok
+median: 0.001296 s  51770.0 Medges/s  ncc=1  all verified
+graph rmat22.sym: 4194304 nodes, 65660814 edges, avg deg 15.65, max deg 3687
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.001431 s  (h2d 0.0099 s, d2h 0.0007 s, lo_build 0.0000 s)  ncc=428640 ok
+run 1: 0.001425 s  46088.4 Medges/s  (h2d 0.0098 s, d2h 0.0008 s, lo_build 0.0000 s)  ncc=428640 ok
+run 2: 0.001424 s  46118.4 Medges/s  (h2d 0.0098 s, d2h 0.0008 s, lo_build 0.0000 s)  ncc=428640 ok
+run 3: 0.001422 s  46169.3 Medges/s  (h2d 0.0098 s, d2h 0.0009 s, lo_build 0.0000 s)  ncc=428640 ok
+run 4: 0.001426 s  46033.6 Medges/s  (h2d 0.0098 s, d2h 0.0008 s, lo_build 0.0000 s)  ncc=428640 ok
+run 5: 0.001424 s  46113.2 Medges/s  (h2d 0.0098 s, d2h 0.0008 s, lo_build 0.0000 s)  ncc=428640 ok
+median: 0.001424 s  46113.2 Medges/s  ncc=428640  all verified
+graph kron_g500-logn21: 2097152 nodes, 182081864 edges, avg deg 86.82, max deg 213904
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.002276 s  (h2d 0.0259 s, d2h 0.0004 s, lo_build 0.0000 s)  ncc=553159 ok
+run 1: 0.002248 s  80983.4 Medges/s  (h2d 0.0259 s, d2h 0.0004 s, lo_build 0.0000 s)  ncc=553159 ok
+run 2: 0.002263 s  80443.0 Medges/s  (h2d 0.0259 s, d2h 0.0004 s, lo_build 0.0000 s)  ncc=553159 ok
+run 3: 0.002256 s  80712.3 Medges/s  (h2d 0.0259 s, d2h 0.0004 s, lo_build 0.0000 s)  ncc=553159 ok
+run 4: 0.002251 s  80876.4 Medges/s  (h2d 0.0259 s, d2h 0.0004 s, lo_build 0.0000 s)  ncc=553159 ok
+run 5: 0.002259 s  80586.6 Medges/s  (h2d 0.0259 s, d2h 0.0004 s, lo_build 0.0000 s)  ncc=553159 ok
+median: 0.002256 s  80712.3 Medges/s  ncc=553159  all verified
+graph soc-LiveJournal1: 4847571 nodes, 85702474 edges, avg deg 17.68, max deg 20333
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.001636 s  (h2d 0.0128 s, d2h 0.0007 s, lo_build 0.0000 s)  ncc=1876 ok
+run 1: 0.001630 s  52567.4 Medges/s  (h2d 0.0128 s, d2h 0.0009 s, lo_build 0.0000 s)  ncc=1876 ok
+run 2: 0.001632 s  52526.1 Medges/s  (h2d 0.0128 s, d2h 0.0010 s, lo_build 0.0000 s)  ncc=1876 ok
+run 3: 0.001632 s  52525.1 Medges/s  (h2d 0.0128 s, d2h 0.0009 s, lo_build 0.0000 s)  ncc=1876 ok
+run 4: 0.001639 s  52296.4 Medges/s  (h2d 0.0128 s, d2h 0.0009 s, lo_build 0.0000 s)  ncc=1876 ok
+run 5: 0.001634 s  52442.8 Medges/s  (h2d 0.0128 s, d2h 0.0009 s, lo_build 0.0000 s)  ncc=1876 ok
+median: 0.001632 s  52525.1 Medges/s  ncc=1876  all verified
+graph in-2004: 1382908 nodes, 27182946 edges, avg deg 19.66, max deg 21869
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000422 s  (h2d 0.0040 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=134 ok
+run 1: 0.000420 s  64775.6 Medges/s  (h2d 0.0040 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=134 ok
+run 2: 0.000418 s  65083.3 Medges/s  (h2d 0.0040 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=134 ok
+run 3: 0.000416 s  65318.5 Medges/s  (h2d 0.0040 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=134 ok
+run 4: 0.000417 s  65168.2 Medges/s  (h2d 0.0040 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=134 ok
+run 5: 0.000423 s  64314.6 Medges/s  (h2d 0.0040 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=134 ok
+median: 0.000418 s  65083.3 Medges/s  ncc=134  all verified
+graph uk-2002: 18520486 nodes, 523574516 edges, avg deg 28.27, max deg 194955
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.008465 s  (h2d 0.0763 s, d2h 0.0027 s, lo_build 0.0000 s)  ncc=38359 ok
+run 1: 0.008425 s  62148.2 Medges/s  (h2d 0.0763 s, d2h 0.0036 s, lo_build 0.0000 s)  ncc=38359 ok
+run 2: 0.008451 s  61951.3 Medges/s  (h2d 0.0763 s, d2h 0.0033 s, lo_build 0.0000 s)  ncc=38359 ok
+run 3: 0.008474 s  61787.7 Medges/s  (h2d 0.0763 s, d2h 0.0033 s, lo_build 0.0000 s)  ncc=38359 ok
+run 4: 0.008427 s  62129.8 Medges/s  (h2d 0.0763 s, d2h 0.0034 s, lo_build 0.0000 s)  ncc=38359 ok
+run 5: 0.008501 s  61590.0 Medges/s  (h2d 0.0763 s, d2h 0.0035 s, lo_build 0.0000 s)  ncc=38359 ok
+median: 0.008451 s  61951.3 Medges/s  ncc=38359  all verified
+graph cit-Patents: 3774768 nodes, 33037894 edges, avg deg 8.75, max deg 793
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.001373 s  (h2d 0.0052 s, d2h 0.0007 s, lo_build 0.0000 s)  ncc=3627 ok
+run 1: 0.001425 s  23186.2 Medges/s  (h2d 0.0052 s, d2h 0.0008 s, lo_build 0.0000 s)  ncc=3627 ok
+run 2: 0.001389 s  23777.3 Medges/s  (h2d 0.0052 s, d2h 0.0008 s, lo_build 0.0000 s)  ncc=3627 ok
+run 3: 0.001357 s  24343.5 Medges/s  (h2d 0.0052 s, d2h 0.0008 s, lo_build 0.0000 s)  ncc=3627 ok
+run 4: 0.001342 s  24621.0 Medges/s  (h2d 0.0052 s, d2h 0.0007 s, lo_build 0.0000 s)  ncc=3627 ok
+run 5: 0.001273 s  25946.4 Medges/s  (h2d 0.0052 s, d2h 0.0008 s, lo_build 0.0000 s)  ncc=3627 ok
+median: 0.001357 s  24343.5 Medges/s  ncc=3627  all verified
+graph as-skitter: 1696415 nodes, 22190596 edges, avg deg 13.08, max deg 35455
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000403 s  (h2d 0.0034 s, d2h 0.0004 s, lo_build 0.0000 s)  ncc=756 ok
+run 1: 0.000382 s  58151.5 Medges/s  (h2d 0.0034 s, d2h 0.0004 s, lo_build 0.0000 s)  ncc=756 ok
+run 2: 0.000378 s  58658.1 Medges/s  (h2d 0.0034 s, d2h 0.0004 s, lo_build 0.0000 s)  ncc=756 ok
+run 3: 0.000379 s  58549.2 Medges/s  (h2d 0.0034 s, d2h 0.0004 s, lo_build 0.0000 s)  ncc=756 ok
+run 4: 0.000381 s  58258.9 Medges/s  (h2d 0.0034 s, d2h 0.0004 s, lo_build 0.0000 s)  ncc=756 ok
+run 5: 0.000379 s  58544.2 Medges/s  (h2d 0.0034 s, d2h 0.0004 s, lo_build 0.0000 s)  ncc=756 ok
+median: 0.000379 s  58544.2 Medges/s  ncc=756  all verified
+=== 2026-12-16T20:08:37+00:00 host=gpu4 bin=gpu/bin/ecl_cc_bench variant=full-sample2-dir-pinned extra=-p -k 2 -m dir CUDA_VISIBLE_DEVICES=0
+graph 2d-2e20.sym: 1048576 nodes, 4190208 edges, avg deg 4.00, max deg 4
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000225 s  (h2d 0.0008 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=1 ok
+run 1: 0.000193 s  21729.8 Medges/s  (h2d 0.0008 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=1 ok
+run 2: 0.000211 s  19897.3 Medges/s  (h2d 0.0008 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=1 ok
+run 3: 0.000200 s  20988.0 Medges/s  (h2d 0.0008 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=1 ok
+run 4: 0.000202 s  20692.8 Medges/s  (h2d 0.0008 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=1 ok
+run 5: 0.000210 s  19982.3 Medges/s  (h2d 0.0008 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=1 ok
+median: 0.000202 s  20692.8 Medges/s  ncc=1  all verified
+graph USA-road-d.USA: 23947347 nodes, 57708624 edges, avg deg 2.41, max deg 9
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.002260 s  (h2d 0.0115 s, d2h 0.0034 s, lo_build 0.0000 s)  ncc=1 ok
+run 1: 0.002217 s  26024.9 Medges/s  (h2d 0.0115 s, d2h 0.0042 s, lo_build 0.0000 s)  ncc=1 ok
+run 2: 0.002211 s  26103.6 Medges/s  (h2d 0.0115 s, d2h 0.0043 s, lo_build 0.0000 s)  ncc=1 ok
+run 3: 0.002188 s  26379.3 Medges/s  (h2d 0.0115 s, d2h 0.0043 s, lo_build 0.0000 s)  ncc=1 ok
+run 4: 0.002212 s  26092.3 Medges/s  (h2d 0.0115 s, d2h 0.0042 s, lo_build 0.0000 s)  ncc=1 ok
+run 5: 0.002191 s  26336.2 Medges/s  (h2d 0.0115 s, d2h 0.0044 s, lo_build 0.0000 s)  ncc=1 ok
+median: 0.002211 s  26103.6 Medges/s  ncc=1  all verified
+graph europe_osm: 50912018 nodes, 108109320 edges, avg deg 2.12, max deg 13
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.003715 s  (h2d 0.0224 s, d2h 0.0072 s, lo_build 0.0000 s)  ncc=1 ok
+run 1: 0.003725 s  29022.9 Medges/s  (h2d 0.0224 s, d2h 0.0084 s, lo_build 0.0000 s)  ncc=1 ok
+run 2: 0.003751 s  28818.9 Medges/s  (h2d 0.0224 s, d2h 0.0085 s, lo_build 0.0000 s)  ncc=1 ok
+run 3: 0.003662 s  29518.2 Medges/s  (h2d 0.0224 s, d2h 0.0085 s, lo_build 0.0000 s)  ncc=1 ok
+run 4: 0.003707 s  29164.5 Medges/s  (h2d 0.0224 s, d2h 0.0086 s, lo_build 0.0000 s)  ncc=1 ok
+run 5: 0.003720 s  29060.4 Medges/s  (h2d 0.0392 s, d2h 0.0084 s, lo_build 0.0000 s)  ncc=1 ok
+median: 0.003720 s  29060.4 Medges/s  ncc=1  all verified
+graph delaunay_n24: 16777216 nodes, 100663202 edges, avg deg 6.00, max deg 26
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.001161 s  (h2d 0.0166 s, d2h 0.0024 s, lo_build 0.0000 s)  ncc=1 ok
+run 1: 0.001171 s  85937.0 Medges/s  (h2d 0.0165 s, d2h 0.0030 s, lo_build 0.0000 s)  ncc=1 ok
+run 2: 0.001191 s  84548.9 Medges/s  (h2d 0.0165 s, d2h 0.0030 s, lo_build 0.0000 s)  ncc=1 ok
+run 3: 0.001185 s  84953.0 Medges/s  (h2d 0.0165 s, d2h 0.0027 s, lo_build 0.0000 s)  ncc=1 ok
+run 4: 0.001192 s  84478.5 Medges/s  (h2d 0.0165 s, d2h 0.0030 s, lo_build 0.0000 s)  ncc=1 ok
+run 5: 0.001189 s  84671.8 Medges/s  (h2d 0.0165 s, d2h 0.0030 s, lo_build 0.0000 s)  ncc=1 ok
+median: 0.001189 s  84671.8 Medges/s  ncc=1  all verified
+graph r4-2e23.sym: 8388608 nodes, 67108846 edges, avg deg 8.00, max deg 26
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000603 s  (h2d 0.0106 s, d2h 0.0012 s, lo_build 0.0000 s)  ncc=1 ok
+run 1: 0.000614 s  109289.3 Medges/s  (h2d 0.0106 s, d2h 0.0015 s, lo_build 0.0000 s)  ncc=1 ok
+run 2: 0.000655 s  102530.1 Medges/s  (h2d 0.0106 s, d2h 0.0015 s, lo_build 0.0000 s)  ncc=1 ok
+run 3: 0.000575 s  116676.9 Medges/s  (h2d 0.0106 s, d2h 0.0015 s, lo_build 0.0000 s)  ncc=1 ok
+run 4: 0.000586 s  114429.6 Medges/s  (h2d 0.0106 s, d2h 0.0016 s, lo_build 0.0000 s)  ncc=1 ok
+run 5: 0.000591 s  113635.9 Medges/s  (h2d 0.0106 s, d2h 0.0016 s, lo_build 0.0000 s)  ncc=1 ok
+median: 0.000591 s  113635.9 Medges/s  ncc=1  all verified
+graph rmat22.sym: 4194304 nodes, 65660814 edges, avg deg 15.65, max deg 3687
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000393 s  (h2d 0.0099 s, d2h 0.0007 s, lo_build 0.0000 s)  ncc=428640 ok
+run 1: 0.000381 s  172428.6 Medges/s  (h2d 0.0098 s, d2h 0.0008 s, lo_build 0.0000 s)  ncc=428640 ok
+run 2: 0.000378 s  173816.2 Medges/s  (h2d 0.0099 s, d2h 0.0008 s, lo_build 0.0000 s)  ncc=428640 ok
+run 3: 0.000388 s  169103.4 Medges/s  (h2d 0.0099 s, d2h 0.0008 s, lo_build 0.0000 s)  ncc=428640 ok
+run 4: 0.000376 s  174689.3 Medges/s  (h2d 0.0098 s, d2h 0.0009 s, lo_build 0.0000 s)  ncc=428640 ok
+run 5: 0.000378 s  173566.3 Medges/s  (h2d 0.0099 s, d2h 0.0008 s, lo_build 0.0000 s)  ncc=428640 ok
+median: 0.000378 s  173566.3 Medges/s  ncc=428640  all verified
+graph kron_g500-logn21: 2097152 nodes, 182081864 edges, avg deg 86.82, max deg 213904
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000582 s  (h2d 0.0259 s, d2h 0.0004 s, lo_build 0.0000 s)  ncc=553159 ok
+run 1: 0.000565 s  322200.4 Medges/s  (h2d 0.0259 s, d2h 0.0004 s, lo_build 0.0000 s)  ncc=553159 ok
+run 2: 0.000554 s  328563.3 Medges/s  (h2d 0.0259 s, d2h 0.0004 s, lo_build 0.0000 s)  ncc=553159 ok
+run 3: 0.000567 s  321308.8 Medges/s  (h2d 0.0260 s, d2h 0.0004 s, lo_build 0.0000 s)  ncc=553159 ok
+run 4: 0.000560 s  325109.0 Medges/s  (h2d 0.0259 s, d2h 0.0004 s, lo_build 0.0000 s)  ncc=553159 ok
+run 5: 0.000553 s  329076.3 Medges/s  (h2d 0.0259 s, d2h 0.0004 s, lo_build 0.0000 s)  ncc=553159 ok
+median: 0.000560 s  325109.0 Medges/s  ncc=553159  all verified
+graph soc-LiveJournal1: 4847571 nodes, 85702474 edges, avg deg 17.68, max deg 20333
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000309 s  (h2d 0.0128 s, d2h 0.0007 s, lo_build 0.0000 s)  ncc=1876 ok
+run 1: 0.000292 s  293373.0 Medges/s  (h2d 0.0128 s, d2h 0.0009 s, lo_build 0.0000 s)  ncc=1876 ok
+run 2: 0.000311 s  275591.9 Medges/s  (h2d 0.0128 s, d2h 0.0009 s, lo_build 0.0000 s)  ncc=1876 ok
+run 3: 0.000289 s  296490.9 Medges/s  (h2d 0.0128 s, d2h 0.0010 s, lo_build 0.0000 s)  ncc=1876 ok
+run 4: 0.000287 s  298973.3 Medges/s  (h2d 0.0128 s, d2h 0.0009 s, lo_build 0.0000 s)  ncc=1876 ok
+run 5: 0.000315 s  272064.4 Medges/s  (h2d 0.0128 s, d2h 0.0010 s, lo_build 0.0000 s)  ncc=1876 ok
+median: 0.000292 s  293373.0 Medges/s  ncc=1876  all verified
+graph in-2004: 1382908 nodes, 27182946 edges, avg deg 19.66, max deg 21869
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000317 s  (h2d 0.0040 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=134 ok
+run 1: 0.000290 s  93884.5 Medges/s  (h2d 0.0040 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=134 ok
+run 2: 0.000292 s  93000.6 Medges/s  (h2d 0.0040 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=134 ok
+run 3: 0.000291 s  93276.3 Medges/s  (h2d 0.0040 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=134 ok
+run 4: 0.000290 s  93770.5 Medges/s  (h2d 0.0040 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=134 ok
+run 5: 0.000299 s  90959.1 Medges/s  (h2d 0.0040 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=134 ok
+median: 0.000291 s  93276.3 Medges/s  ncc=134  all verified
+graph uk-2002: 18520486 nodes, 523574516 edges, avg deg 28.27, max deg 194955
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.003073 s  (h2d 0.0763 s, d2h 0.0029 s, lo_build 0.0000 s)  ncc=38359 ok
+run 1: 0.003048 s  171754.8 Medges/s  (h2d 0.0763 s, d2h 0.0034 s, lo_build 0.0000 s)  ncc=38359 ok
+run 2: 0.003059 s  171147.5 Medges/s  (h2d 0.0763 s, d2h 0.0034 s, lo_build 0.0000 s)  ncc=38359 ok
+run 3: 0.003077 s  170172.1 Medges/s  (h2d 0.0763 s, d2h 0.0035 s, lo_build 0.0000 s)  ncc=38359 ok
+run 4: 0.003032 s  172704.8 Medges/s  (h2d 0.0763 s, d2h 0.0036 s, lo_build 0.0000 s)  ncc=38359 ok
+run 5: 0.003018 s  173459.1 Medges/s  (h2d 0.0763 s, d2h 0.0036 s, lo_build 0.0000 s)  ncc=38359 ok
+median: 0.003048 s  171754.8 Medges/s  ncc=38359  all verified
+graph cit-Patents: 3774768 nodes, 33037894 edges, avg deg 8.75, max deg 793
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000977 s  (h2d 0.0052 s, d2h 0.0007 s, lo_build 0.0000 s)  ncc=3627 ok
+run 1: 0.000921 s  35855.9 Medges/s  (h2d 0.0052 s, d2h 0.0008 s, lo_build 0.0000 s)  ncc=3627 ok
+run 2: 0.000915 s  36107.9 Medges/s  (h2d 0.0052 s, d2h 0.0008 s, lo_build 0.0000 s)  ncc=3627 ok
+run 3: 0.000953 s  34676.9 Medges/s  (h2d 0.0052 s, d2h 0.0008 s, lo_build 0.0000 s)  ncc=3627 ok
+run 4: 0.000878 s  37608.7 Medges/s  (h2d 0.0052 s, d2h 0.0008 s, lo_build 0.0000 s)  ncc=3627 ok
+run 5: 0.000938 s  35206.6 Medges/s  (h2d 0.0052 s, d2h 0.0007 s, lo_build 0.0000 s)  ncc=3627 ok
+median: 0.000921 s  35855.9 Medges/s  ncc=3627  all verified
+graph as-skitter: 1696415 nodes, 22190596 edges, avg deg 13.08, max deg 35455
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000105 s  (h2d 0.0034 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=756 ok
+run 1: 0.000083 s  265997.7 Medges/s  (h2d 0.0034 s, d2h 0.0004 s, lo_build 0.0000 s)  ncc=756 ok
+run 2: 0.000084 s  264476.0 Medges/s  (h2d 0.0034 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=756 ok
+run 3: 0.000083 s  267537.1 Medges/s  (h2d 0.0034 s, d2h 0.0004 s, lo_build 0.0000 s)  ncc=756 ok
+run 4: 0.000084 s  262672.8 Medges/s  (h2d 0.0034 s, d2h 0.0004 s, lo_build 0.0000 s)  ncc=756 ok
+run 5: 0.000086 s  257982.2 Medges/s  (h2d 0.0034 s, d2h 0.0004 s, lo_build 0.0000 s)  ncc=756 ok
+median: 0.000084 s  264476.0 Medges/s  ncc=756  all verified
+=== 2026-12-16T20:08:50+00:00 host=gpu4 bin=gpu/bin/ecl_cc_bench variant=full-sample2-both-pinned extra=-p -k 2 -m both CUDA_VISIBLE_DEVICES=0
+graph 2d-2e20.sym: 1048576 nodes, 4190208 edges, avg deg 4.00, max deg 4
+sampling: k=2 mode=both
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000281 s  (h2d 0.0008 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=1 ok
+run 1: 0.000271 s  15476.2 Medges/s  (h2d 0.0008 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=1 ok
+run 2: 0.000285 s  14704.5 Medges/s  (h2d 0.0008 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=1 ok
+run 3: 0.000245 s  17078.9 Medges/s  (h2d 0.0008 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=1 ok
+run 4: 0.000245 s  17074.5 Medges/s  (h2d 0.0008 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=1 ok
+run 5: 0.000265 s  15816.4 Medges/s  (h2d 0.0008 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=1 ok
+median: 0.000265 s  15816.4 Medges/s  ncc=1  all verified
+graph USA-road-d.USA: 23947347 nodes, 57708624 edges, avg deg 2.41, max deg 9
+sampling: k=2 mode=both
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.002178 s  (h2d 0.0115 s, d2h 0.0034 s, lo_build 0.0000 s)  ncc=1 ok
+run 1: 0.002172 s  26565.0 Medges/s  (h2d 0.0115 s, d2h 0.0043 s, lo_build 0.0000 s)  ncc=1 ok
+run 2: 0.002152 s  26816.3 Medges/s  (h2d 0.0115 s, d2h 0.0043 s, lo_build 0.0000 s)  ncc=1 ok
+run 3: 0.002177 s  26513.9 Medges/s  (h2d 0.0115 s, d2h 0.0043 s, lo_build 0.0000 s)  ncc=1 ok
+run 4: 0.002152 s  26817.9 Medges/s  (h2d 0.0115 s, d2h 0.0043 s, lo_build 0.0000 s)  ncc=1 ok
+run 5: 0.002157 s  26760.2 Medges/s  (h2d 0.0115 s, d2h 0.0043 s, lo_build 0.0000 s)  ncc=1 ok
+median: 0.002157 s  26760.2 Medges/s  ncc=1  all verified
+graph europe_osm: 50912018 nodes, 108109320 edges, avg deg 2.12, max deg 13
+sampling: k=2 mode=both
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.004004 s  (h2d 0.0224 s, d2h 0.0072 s, lo_build 0.0000 s)  ncc=1 ok
+run 1: 0.003982 s  27150.0 Medges/s  (h2d 0.0224 s, d2h 0.0085 s, lo_build 0.0000 s)  ncc=1 ok
+run 2: 0.004006 s  26983.5 Medges/s  (h2d 0.0224 s, d2h 0.0085 s, lo_build 0.0000 s)  ncc=1 ok
+run 3: 0.003989 s  27100.6 Medges/s  (h2d 0.0224 s, d2h 0.0087 s, lo_build 0.0000 s)  ncc=1 ok
+run 4: 0.004006 s  26987.2 Medges/s  (h2d 0.0224 s, d2h 0.0086 s, lo_build 0.0000 s)  ncc=1 ok
+run 5: 0.004013 s  26940.9 Medges/s  (h2d 0.0224 s, d2h 0.0079 s, lo_build 0.0000 s)  ncc=1 ok
+median: 0.004006 s  26987.2 Medges/s  ncc=1  all verified
+graph delaunay_n24: 16777216 nodes, 100663202 edges, avg deg 6.00, max deg 26
+sampling: k=2 mode=both
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.001175 s  (h2d 0.0166 s, d2h 0.0026 s, lo_build 0.0000 s)  ncc=1 ok
+run 1: 0.001188 s  84753.9 Medges/s  (h2d 0.0165 s, d2h 0.0029 s, lo_build 0.0000 s)  ncc=1 ok
+run 2: 0.001180 s  85330.9 Medges/s  (h2d 0.0165 s, d2h 0.0030 s, lo_build 0.0000 s)  ncc=1 ok
+run 3: 0.001199 s  83944.2 Medges/s  (h2d 0.0165 s, d2h 0.0031 s, lo_build 0.0000 s)  ncc=1 ok
+run 4: 0.001183 s  85118.5 Medges/s  (h2d 0.0166 s, d2h 0.0031 s, lo_build 0.0000 s)  ncc=1 ok
+run 5: 0.001194 s  84274.8 Medges/s  (h2d 0.0165 s, d2h 0.0029 s, lo_build 0.0000 s)  ncc=1 ok
+median: 0.001188 s  84753.9 Medges/s  ncc=1  all verified
+graph r4-2e23.sym: 8388608 nodes, 67108846 edges, avg deg 8.00, max deg 26
+sampling: k=2 mode=both
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000594 s  (h2d 0.0106 s, d2h 0.0014 s, lo_build 0.0000 s)  ncc=1 ok
+run 1: 0.000555 s  120984.9 Medges/s  (h2d 0.0106 s, d2h 0.0016 s, lo_build 0.0000 s)  ncc=1 ok
+run 2: 0.000614 s  109238.0 Medges/s  (h2d 0.0106 s, d2h 0.0016 s, lo_build 0.0000 s)  ncc=1 ok
+run 3: 0.000549 s  122183.1 Medges/s  (h2d 0.0106 s, d2h 0.0016 s, lo_build 0.0000 s)  ncc=1 ok
+run 4: 0.000545 s  123209.6 Medges/s  (h2d 0.0106 s, d2h 0.0016 s, lo_build 0.0000 s)  ncc=1 ok
+run 5: 0.000594 s  112968.7 Medges/s  (h2d 0.0106 s, d2h 0.0016 s, lo_build 0.0000 s)  ncc=1 ok
+median: 0.000555 s  120984.9 Medges/s  ncc=1  all verified
+graph rmat22.sym: 4194304 nodes, 65660814 edges, avg deg 15.65, max deg 3687
+sampling: k=2 mode=both
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000439 s  (h2d 0.0099 s, d2h 0.0008 s, lo_build 0.0000 s)  ncc=428640 ok
+run 1: 0.000431 s  152195.6 Medges/s  (h2d 0.0098 s, d2h 0.0008 s, lo_build 0.0000 s)  ncc=428640 ok
+run 2: 0.000419 s  156729.3 Medges/s  (h2d 0.0099 s, d2h 0.0009 s, lo_build 0.0000 s)  ncc=428640 ok
+run 3: 0.000427 s  153838.7 Medges/s  (h2d 0.0099 s, d2h 0.0009 s, lo_build 0.0000 s)  ncc=428640 ok
+run 4: 0.000419 s  156597.8 Medges/s  (h2d 0.0099 s, d2h 0.0008 s, lo_build 0.0000 s)  ncc=428640 ok
+run 5: 0.000434 s  151409.4 Medges/s  (h2d 0.0099 s, d2h 0.0009 s, lo_build 0.0000 s)  ncc=428640 ok
+median: 0.000427 s  153838.7 Medges/s  ncc=428640  all verified
+graph kron_g500-logn21: 2097152 nodes, 182081864 edges, avg deg 86.82, max deg 213904
+sampling: k=2 mode=both
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000590 s  (h2d 0.0259 s, d2h 0.0004 s, lo_build 0.0000 s)  ncc=553159 ok
+run 1: 0.000633 s  287652.7 Medges/s  (h2d 0.0259 s, d2h 0.0004 s, lo_build 0.0000 s)  ncc=553159 ok
+run 2: 0.000611 s  297893.2 Medges/s  (h2d 0.0259 s, d2h 0.0004 s, lo_build 0.0000 s)  ncc=553159 ok
+run 3: 0.000571 s  318663.7 Medges/s  (h2d 0.0259 s, d2h 0.0004 s, lo_build 0.0000 s)  ncc=553159 ok
+run 4: 0.000596 s  305654.2 Medges/s  (h2d 0.0259 s, d2h 0.0004 s, lo_build 0.0000 s)  ncc=553159 ok
+run 5: 0.000598 s  304232.4 Medges/s  (h2d 0.0259 s, d2h 0.0004 s, lo_build 0.0000 s)  ncc=553159 ok
+median: 0.000598 s  304232.4 Medges/s  ncc=553159  all verified
+graph soc-LiveJournal1: 4847571 nodes, 85702474 edges, avg deg 17.68, max deg 20333
+sampling: k=2 mode=both
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000359 s  (h2d 0.0128 s, d2h 0.0008 s, lo_build 0.0000 s)  ncc=1876 ok
+run 1: 0.000345 s  248303.6 Medges/s  (h2d 0.0128 s, d2h 0.0009 s, lo_build 0.0000 s)  ncc=1876 ok
+run 2: 0.000345 s  248096.6 Medges/s  (h2d 0.0128 s, d2h 0.0010 s, lo_build 0.0000 s)  ncc=1876 ok
+run 3: 0.000342 s  250369.5 Medges/s  (h2d 0.0128 s, d2h 0.0009 s, lo_build 0.0000 s)  ncc=1876 ok
+run 4: 0.000351 s  244495.4 Medges/s  (h2d 0.0128 s, d2h 0.0009 s, lo_build 0.0000 s)  ncc=1876 ok
+run 5: 0.000350 s  245189.3 Medges/s  (h2d 0.0128 s, d2h 0.0010 s, lo_build 0.0000 s)  ncc=1876 ok
+median: 0.000345 s  248096.6 Medges/s  ncc=1876  all verified
+graph in-2004: 1382908 nodes, 27182946 edges, avg deg 19.66, max deg 21869
+sampling: k=2 mode=both
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000283 s  (h2d 0.0040 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=134 ok
+run 1: 0.000266 s  102099.4 Medges/s  (h2d 0.0040 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=134 ok
+run 2: 0.000260 s  104614.2 Medges/s  (h2d 0.0040 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=134 ok
+run 3: 0.000262 s  103910.3 Medges/s  (h2d 0.0040 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=134 ok
+run 4: 0.000265 s  102444.2 Medges/s  (h2d 0.0040 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=134 ok
+run 5: 0.000261 s  103961.2 Medges/s  (h2d 0.0040 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=134 ok
+median: 0.000262 s  103910.3 Medges/s  ncc=134  all verified
+graph uk-2002: 18520486 nodes, 523574516 edges, avg deg 28.27, max deg 194955
+sampling: k=2 mode=both
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.002220 s  (h2d 0.0763 s, d2h 0.0030 s, lo_build 0.0000 s)  ncc=38359 ok
+run 1: 0.002179 s  240319.9 Medges/s  (h2d 0.0763 s, d2h 0.0034 s, lo_build 0.0000 s)  ncc=38359 ok
+run 2: 0.002188 s  239258.7 Medges/s  (h2d 0.0763 s, d2h 0.0034 s, lo_build 0.0000 s)  ncc=38359 ok
+run 3: 0.002200 s  238033.4 Medges/s  (h2d 0.0763 s, d2h 0.0034 s, lo_build 0.0000 s)  ncc=38359 ok
+run 4: 0.002210 s  236961.3 Medges/s  (h2d 0.0763 s, d2h 0.0033 s, lo_build 0.0000 s)  ncc=38359 ok
+run 5: 0.002177 s  240546.1 Medges/s  (h2d 0.0763 s, d2h 0.0033 s, lo_build 0.0000 s)  ncc=38359 ok
+median: 0.002188 s  239258.7 Medges/s  ncc=38359  all verified
+graph cit-Patents: 3774768 nodes, 33037894 edges, avg deg 8.75, max deg 793
+sampling: k=2 mode=both
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000392 s  (h2d 0.0052 s, d2h 0.0007 s, lo_build 0.0000 s)  ncc=3627 ok
+run 1: 0.000387 s  85289.9 Medges/s  (h2d 0.0052 s, d2h 0.0008 s, lo_build 0.0000 s)  ncc=3627 ok
+run 2: 0.000378 s  87287.3 Medges/s  (h2d 0.0052 s, d2h 0.0007 s, lo_build 0.0000 s)  ncc=3627 ok
+run 3: 0.000372 s  88704.7 Medges/s  (h2d 0.0052 s, d2h 0.0008 s, lo_build 0.0000 s)  ncc=3627 ok
+run 4: 0.000364 s  90851.3 Medges/s  (h2d 0.0052 s, d2h 0.0007 s, lo_build 0.0000 s)  ncc=3627 ok
+run 5: 0.000372 s  88765.7 Medges/s  (h2d 0.0052 s, d2h 0.0008 s, lo_build 0.0000 s)  ncc=3627 ok
+median: 0.000372 s  88704.7 Medges/s  ncc=3627  all verified
+graph as-skitter: 1696415 nodes, 22190596 edges, avg deg 13.08, max deg 35455
+sampling: k=2 mode=both
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000107 s  (h2d 0.0034 s, d2h 0.0004 s, lo_build 0.0000 s)  ncc=756 ok
+run 1: 0.000087 s  255510.7 Medges/s  (h2d 0.0034 s, d2h 0.0004 s, lo_build 0.0000 s)  ncc=756 ok
+run 2: 0.000084 s  263771.8 Medges/s  (h2d 0.0034 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=756 ok
+run 3: 0.000084 s  263471.2 Medges/s  (h2d 0.0034 s, d2h 0.0004 s, lo_build 0.0000 s)  ncc=756 ok
+run 4: 0.000086 s  256930.8 Medges/s  (h2d 0.0034 s, d2h 0.0004 s, lo_build 0.0000 s)  ncc=756 ok
+run 5: 0.000083 s  268781.4 Medges/s  (h2d 0.0034 s, d2h 0.0004 s, lo_build 0.0000 s)  ncc=756 ok
+median: 0.000084 s  263471.2 Medges/s  ncc=756  all verified
+=== 2026-12-16T20:09:04+00:00 host=gpu4 bin=gpu/bin/ecl_cc_bench variant=half extra=-H -T 8 CUDA_VISIBLE_DEVICES=0
+half CSR: 2095104 of 4190208 edges (50.0%), single-thread build 0.0130 s
+graph 2d-2e20.sym: 1048576 nodes, 4190208 edges, avg deg 4.00, max deg 4
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000316 s  (h2d 0.0005 s, d2h 0.0002 s, lo_build 0.0105 s)  ncc=1 ok
+run 1: 0.000307 s  13659.9 Medges/s  (h2d 0.0005 s, d2h 0.0002 s, lo_build 0.0092 s)  ncc=1 ok
+run 2: 0.000343 s  12202.4 Medges/s  (h2d 0.0005 s, d2h 0.0002 s, lo_build 0.0095 s)  ncc=1 ok
+run 3: 0.000323 s  12978.9 Medges/s  (h2d 0.0005 s, d2h 0.0002 s, lo_build 0.0098 s)  ncc=1 ok
+run 4: 0.000322 s  13006.0 Medges/s  (h2d 0.0005 s, d2h 0.0002 s, lo_build 0.0089 s)  ncc=1 ok
+run 5: 0.000329 s  12720.4 Medges/s  (h2d 0.0005 s, d2h 0.0002 s, lo_build 0.0095 s)  ncc=1 ok
+median: 0.000323 s  12978.9 Medges/s  ncc=1  all verified
+half CSR: 28854312 of 57708624 edges (50.0%), single-thread build 0.3116 s
+graph USA-road-d.USA: 23947347 nodes, 57708624 edges, avg deg 2.41, max deg 9
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.001846 s  (h2d 0.0075 s, d2h 0.0034 s, lo_build 0.2008 s)  ncc=1 ok
+run 1: 0.001828 s  31565.4 Medges/s  (h2d 0.0075 s, d2h 0.0034 s, lo_build 0.2009 s)  ncc=1 ok
+run 2: 0.001865 s  30943.6 Medges/s  (h2d 0.0075 s, d2h 0.0034 s, lo_build 0.2008 s)  ncc=1 ok
+run 3: 0.001880 s  30701.8 Medges/s  (h2d 0.0075 s, d2h 0.0034 s, lo_build 0.2066 s)  ncc=1 ok
+run 4: 0.001834 s  31463.0 Medges/s  (h2d 0.0075 s, d2h 0.0034 s, lo_build 0.1990 s)  ncc=1 ok
+run 5: 0.001834 s  31458.6 Medges/s  (h2d 0.0075 s, d2h 0.0034 s, lo_build 0.2030 s)  ncc=1 ok
+median: 0.001834 s  31458.6 Medges/s  ncc=1  all verified
+half CSR: 54054660 of 108109320 edges (50.0%), single-thread build 0.3959 s
+graph europe_osm: 50912018 nodes, 108109320 edges, avg deg 2.12, max deg 13
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.004233 s  (h2d 0.0148 s, d2h 0.0072 s, lo_build 0.3011 s)  ncc=1 ok
+run 1: 0.004199 s  25745.4 Medges/s  (h2d 0.0148 s, d2h 0.0072 s, lo_build 0.2959 s)  ncc=1 ok
+run 2: 0.004179 s  25867.2 Medges/s  (h2d 0.0148 s, d2h 0.0072 s, lo_build 0.2904 s)  ncc=1 ok
+run 3: 0.004195 s  25771.9 Medges/s  (h2d 0.0148 s, d2h 0.0072 s, lo_build 0.2926 s)  ncc=1 ok
+run 4: 0.004202 s  25726.2 Medges/s  (h2d 0.0148 s, d2h 0.0072 s, lo_build 0.2959 s)  ncc=1 ok
+run 5: 0.004200 s  25741.1 Medges/s  (h2d 0.0148 s, d2h 0.0072 s, lo_build 0.2957 s)  ncc=1 ok
+median: 0.004199 s  25745.4 Medges/s  ncc=1  all verified
+half CSR: 50331601 of 100663202 edges (50.0%), single-thread build 0.2826 s
+graph delaunay_n24: 16777216 nodes, 100663202 edges, avg deg 6.00, max deg 26
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.002599 s  (h2d 0.0095 s, d2h 0.0024 s, lo_build 0.1762 s)  ncc=1 ok
+run 1: 0.002587 s  38906.2 Medges/s  (h2d 0.0095 s, d2h 0.0024 s, lo_build 0.1766 s)  ncc=1 ok
+run 2: 0.002596 s  38771.0 Medges/s  (h2d 0.0095 s, d2h 0.0024 s, lo_build 0.1753 s)  ncc=1 ok
+run 3: 0.002611 s  38553.4 Medges/s  (h2d 0.0095 s, d2h 0.0024 s, lo_build 0.1967 s)  ncc=1 ok
+run 4: 0.002557 s  39367.8 Medges/s  (h2d 0.0095 s, d2h 0.0024 s, lo_build 0.1778 s)  ncc=1 ok
+run 5: 0.002553 s  39433.9 Medges/s  (h2d 0.0095 s, d2h 0.0024 s, lo_build 0.1823 s)  ncc=1 ok
+median: 0.002587 s  38906.2 Medges/s  ncc=1  all verified
+half CSR: 33554423 of 67108846 edges (50.0%), single-thread build 0.1329 s
+graph r4-2e23.sym: 8388608 nodes, 67108846 edges, avg deg 8.00, max deg 26
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000906 s  (h2d 0.0059 s, d2h 0.0012 s, lo_build 0.0875 s)  ncc=1 ok
+run 1: 0.000884 s  75926.0 Medges/s  (h2d 0.0059 s, d2h 0.0012 s, lo_build 0.0878 s)  ncc=1 ok
+run 2: 0.000844 s  79521.9 Medges/s  (h2d 0.0059 s, d2h 0.0012 s, lo_build 0.0872 s)  ncc=1 ok
+run 3: 0.000856 s  78424.6 Medges/s  (h2d 0.0059 s, d2h 0.0012 s, lo_build 0.0873 s)  ncc=1 ok
+run 4: 0.000884 s  75904.0 Medges/s  (h2d 0.0059 s, d2h 0.0012 s, lo_build 0.0875 s)  ncc=1 ok
+run 5: 0.000865 s  77594.7 Medges/s  (h2d 0.0059 s, d2h 0.0012 s, lo_build 0.0873 s)  ncc=1 ok
+median: 0.000865 s  77594.7 Medges/s  ncc=1  all verified
+half CSR: 32830407 of 65660814 edges (50.0%), single-thread build 0.0944 s
+graph rmat22.sym: 4194304 nodes, 65660814 edges, avg deg 15.65, max deg 3687
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.001059 s  (h2d 0.0052 s, d2h 0.0006 s, lo_build 0.0632 s)  ncc=428640 ok
+run 1: 0.001050 s  62537.0 Medges/s  (h2d 0.0052 s, d2h 0.0006 s, lo_build 0.0616 s)  ncc=428640 ok
+run 2: 0.001048 s  62647.7 Medges/s  (h2d 0.0052 s, d2h 0.0006 s, lo_build 0.0618 s)  ncc=428640 ok
+run 3: 0.001057 s  62126.1 Medges/s  (h2d 0.0052 s, d2h 0.0006 s, lo_build 0.0614 s)  ncc=428640 ok
+run 4: 0.001044 s  62893.5 Medges/s  (h2d 0.0052 s, d2h 0.0006 s, lo_build 0.0614 s)  ncc=428640 ok
+run 5: 0.001049 s  62615.2 Medges/s  (h2d 0.0052 s, d2h 0.0006 s, lo_build 0.0622 s)  ncc=428640 ok
+median: 0.001049 s  62615.2 Medges/s  ncc=428640  all verified
+half CSR: 91040932 of 182081864 edges (50.0%), single-thread build 0.1141 s
+graph kron_g500-logn21: 2097152 nodes, 182081864 edges, avg deg 86.82, max deg 213904
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.001712 s  (h2d 0.0131 s, d2h 0.0003 s, lo_build 0.0907 s)  ncc=553159 ok
+run 1: 0.001712 s  106342.3 Medges/s  (h2d 0.0131 s, d2h 0.0003 s, lo_build 0.0905 s)  ncc=553159 ok
+run 2: 0.001728 s  105375.4 Medges/s  (h2d 0.0131 s, d2h 0.0003 s, lo_build 0.0907 s)  ncc=553159 ok
+run 3: 0.001710 s  106509.5 Medges/s  (h2d 0.0131 s, d2h 0.0003 s, lo_build 0.0895 s)  ncc=553159 ok
+run 4: 0.001720 s  105836.0 Medges/s  (h2d 0.0131 s, d2h 0.0003 s, lo_build 0.0901 s)  ncc=553159 ok
+run 5: 0.001744 s  104414.3 Medges/s  (h2d 0.0131 s, d2h 0.0003 s, lo_build 0.0900 s)  ncc=553159 ok
+median: 0.001720 s  105836.0 Medges/s  ncc=553159  all verified
+half CSR: 42851237 of 85702474 edges (50.0%), single-thread build 0.1181 s
+graph soc-LiveJournal1: 4847571 nodes, 85702474 edges, avg deg 17.68, max deg 20333
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.001243 s  (h2d 0.0067 s, d2h 0.0007 s, lo_build 0.0795 s)  ncc=1876 ok
+run 1: 0.001241 s  69052.5 Medges/s  (h2d 0.0067 s, d2h 0.0007 s, lo_build 0.0781 s)  ncc=1876 ok
+run 2: 0.001240 s  69129.2 Medges/s  (h2d 0.0068 s, d2h 0.0007 s, lo_build 0.0806 s)  ncc=1876 ok
+run 3: 0.001242 s  68988.5 Medges/s  (h2d 0.0067 s, d2h 0.0007 s, lo_build 0.0772 s)  ncc=1876 ok
+run 4: 0.001243 s  68972.5 Medges/s  (h2d 0.0067 s, d2h 0.0007 s, lo_build 0.0778 s)  ncc=1876 ok
+run 5: 0.001245 s  68848.4 Medges/s  (h2d 0.0067 s, d2h 0.0007 s, lo_build 0.0788 s)  ncc=1876 ok
+median: 0.001242 s  68988.5 Medges/s  ncc=1876  all verified
+half CSR: 13591473 of 27182946 edges (50.0%), single-thread build 0.0270 s
+graph in-2004: 1382908 nodes, 27182946 edges, avg deg 19.66, max deg 21869
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000254 s  (h2d 0.0021 s, d2h 0.0002 s, lo_build 0.0194 s)  ncc=134 ok
+run 1: 0.000235 s  115825.9 Medges/s  (h2d 0.0021 s, d2h 0.0002 s, lo_build 0.0186 s)  ncc=134 ok
+run 2: 0.000238 s  114390.9 Medges/s  (h2d 0.0021 s, d2h 0.0002 s, lo_build 0.0186 s)  ncc=134 ok
+run 3: 0.000242 s  112155.7 Medges/s  (h2d 0.0021 s, d2h 0.0002 s, lo_build 0.0187 s)  ncc=134 ok
+run 4: 0.000254 s  107228.9 Medges/s  (h2d 0.0021 s, d2h 0.0002 s, lo_build 0.0197 s)  ncc=134 ok
+run 5: 0.000231 s  117768.9 Medges/s  (h2d 0.0021 s, d2h 0.0002 s, lo_build 0.0188 s)  ncc=134 ok
+median: 0.000238 s  114390.9 Medges/s  ncc=134  all verified
+half CSR: 261787258 of 523574516 edges (50.0%), single-thread build 0.4706 s
+graph uk-2002: 18520486 nodes, 523574516 edges, avg deg 28.27, max deg 194955
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.006255 s  (h2d 0.0395 s, d2h 0.0026 s, lo_build 0.3399 s)  ncc=38359 ok
+run 1: 0.006194 s  84529.5 Medges/s  (h2d 0.0395 s, d2h 0.0026 s, lo_build 0.3577 s)  ncc=38359 ok
+run 2: 0.006251 s  83755.8 Medges/s  (h2d 0.0395 s, d2h 0.0026 s, lo_build 0.3626 s)  ncc=38359 ok
+run 3: 0.006289 s  83253.0 Medges/s  (h2d 0.0395 s, d2h 0.0026 s, lo_build 0.3917 s)  ncc=38359 ok
+run 4: 0.006226 s  84092.0 Medges/s  (h2d 0.0395 s, d2h 0.0026 s, lo_build 0.3347 s)  ncc=38359 ok
+run 5: 0.006286 s  83298.7 Medges/s  (h2d 0.0395 s, d2h 0.0026 s, lo_build 0.3391 s)  ncc=38359 ok
+median: 0.006251 s  83755.8 Medges/s  ncc=38359  all verified
+half CSR: 16518947 of 33037894 edges (50.0%), single-thread build 0.0604 s
+graph cit-Patents: 3774768 nodes, 33037894 edges, avg deg 8.75, max deg 793
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.001065 s  (h2d 0.0029 s, d2h 0.0005 s, lo_build 0.0393 s)  ncc=3627 ok
+run 1: 0.000925 s  35724.4 Medges/s  (h2d 0.0029 s, d2h 0.0005 s, lo_build 0.0379 s)  ncc=3627 ok
+run 2: 0.000983 s  33612.3 Medges/s  (h2d 0.0029 s, d2h 0.0005 s, lo_build 0.0384 s)  ncc=3627 ok
+run 3: 0.001072 s  30825.4 Medges/s  (h2d 0.0029 s, d2h 0.0005 s, lo_build 0.0389 s)  ncc=3627 ok
+run 4: 0.001040 s  31770.1 Medges/s  (h2d 0.0029 s, d2h 0.0005 s, lo_build 0.0384 s)  ncc=3627 ok
+run 5: 0.001038 s  31814.2 Medges/s  (h2d 0.0029 s, d2h 0.0005 s, lo_build 0.0388 s)  ncc=3627 ok
+median: 0.001038 s  31814.2 Medges/s  ncc=3627  all verified
+half CSR: 11095298 of 22190596 edges (50.0%), single-thread build 0.0326 s
+graph as-skitter: 1696415 nodes, 22190596 edges, avg deg 13.08, max deg 35455
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000252 s  (h2d 0.0018 s, d2h 0.0003 s, lo_build 0.0217 s)  ncc=756 ok
+run 1: 0.000247 s  90000.8 Medges/s  (h2d 0.0018 s, d2h 0.0003 s, lo_build 0.0223 s)  ncc=756 ok
+run 2: 0.000247 s  89977.4 Medges/s  (h2d 0.0018 s, d2h 0.0003 s, lo_build 0.0207 s)  ncc=756 ok
+run 3: 0.000248 s  89432.1 Medges/s  (h2d 0.0018 s, d2h 0.0003 s, lo_build 0.0221 s)  ncc=756 ok
+run 4: 0.000246 s  90211.5 Medges/s  (h2d 0.0018 s, d2h 0.0002 s, lo_build 0.0209 s)  ncc=756 ok
+run 5: 0.000246 s  90223.3 Medges/s  (h2d 0.0018 s, d2h 0.0003 s, lo_build 0.0214 s)  ncc=756 ok
+median: 0.000247 s  90000.8 Medges/s  ncc=756  all verified
+=== 2026-12-16T20:09:29+00:00 host=gpu4 bin=gpu/bin/ecl_cc_bench variant=half-sample2-dir extra=-H -T 8 -k 2 -m dir CUDA_VISIBLE_DEVICES=0
+half CSR: 2095104 of 4190208 edges (50.0%), single-thread build 0.0129 s
+graph 2d-2e20.sym: 1048576 nodes, 4190208 edges, avg deg 4.00, max deg 4
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000260 s  (h2d 0.0005 s, d2h 0.0002 s, lo_build 0.0095 s)  ncc=1 ok
+run 1: 0.000224 s  18714.3 Medges/s  (h2d 0.0005 s, d2h 0.0002 s, lo_build 0.0095 s)  ncc=1 ok
+run 2: 0.000211 s  19843.0 Medges/s  (h2d 0.0005 s, d2h 0.0002 s, lo_build 0.0097 s)  ncc=1 ok
+run 3: 0.000217 s  19287.7 Medges/s  (h2d 0.0005 s, d2h 0.0002 s, lo_build 0.0093 s)  ncc=1 ok
+run 4: 0.000216 s  19436.5 Medges/s  (h2d 0.0005 s, d2h 0.0002 s, lo_build 0.0090 s)  ncc=1 ok
+run 5: 0.000212 s  19747.2 Medges/s  (h2d 0.0005 s, d2h 0.0002 s, lo_build 0.0094 s)  ncc=1 ok
+median: 0.000216 s  19436.5 Medges/s  ncc=1  all verified
+half CSR: 28854312 of 57708624 edges (50.0%), single-thread build 0.3073 s
+graph USA-road-d.USA: 23947347 nodes, 57708624 edges, avg deg 2.41, max deg 9
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.002413 s  (h2d 0.0075 s, d2h 0.0034 s, lo_build 0.1999 s)  ncc=1 ok
+run 1: 0.002429 s  23762.6 Medges/s  (h2d 0.0075 s, d2h 0.0034 s, lo_build 0.1997 s)  ncc=1 ok
+run 2: 0.002535 s  22767.5 Medges/s  (h2d 0.0075 s, d2h 0.0034 s, lo_build 0.2015 s)  ncc=1 ok
+run 3: 0.002460 s  23456.7 Medges/s  (h2d 0.0075 s, d2h 0.0034 s, lo_build 0.1996 s)  ncc=1 ok
+run 4: 0.002409 s  23957.4 Medges/s  (h2d 0.0075 s, d2h 0.0034 s, lo_build 0.1987 s)  ncc=1 ok
+run 5: 0.002435 s  23699.6 Medges/s  (h2d 0.0075 s, d2h 0.0034 s, lo_build 0.1983 s)  ncc=1 ok
+median: 0.002435 s  23699.6 Medges/s  ncc=1  all verified
+half CSR: 54054660 of 108109320 edges (50.0%), single-thread build 0.3968 s
+graph europe_osm: 50912018 nodes, 108109320 edges, avg deg 2.12, max deg 13
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.004063 s  (h2d 0.0148 s, d2h 0.0072 s, lo_build 0.3061 s)  ncc=1 ok
+run 1: 0.003962 s  27283.6 Medges/s  (h2d 0.0148 s, d2h 0.0072 s, lo_build 0.2945 s)  ncc=1 ok
+run 2: 0.003988 s  27106.7 Medges/s  (h2d 0.0148 s, d2h 0.0072 s, lo_build 0.2882 s)  ncc=1 ok
+run 3: 0.003998 s  27039.0 Medges/s  (h2d 0.0148 s, d2h 0.0072 s, lo_build 0.2883 s)  ncc=1 ok
+run 4: 0.004001 s  27022.8 Medges/s  (h2d 0.0148 s, d2h 0.0072 s, lo_build 0.2883 s)  ncc=1 ok
+run 5: 0.004047 s  26716.6 Medges/s  (h2d 0.0148 s, d2h 0.0072 s, lo_build 0.2898 s)  ncc=1 ok
+median: 0.003998 s  27039.0 Medges/s  ncc=1  all verified
+half CSR: 50331601 of 100663202 edges (50.0%), single-thread build 0.2795 s
+graph delaunay_n24: 16777216 nodes, 100663202 edges, avg deg 6.00, max deg 26
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.001701 s  (h2d 0.0095 s, d2h 0.0024 s, lo_build 0.1766 s)  ncc=1 ok
+run 1: 0.001706 s  59005.9 Medges/s  (h2d 0.0095 s, d2h 0.0024 s, lo_build 0.1776 s)  ncc=1 ok
+run 2: 0.001712 s  58796.4 Medges/s  (h2d 0.0095 s, d2h 0.0024 s, lo_build 0.1751 s)  ncc=1 ok
+run 3: 0.001720 s  58522.9 Medges/s  (h2d 0.0095 s, d2h 0.0024 s, lo_build 0.1905 s)  ncc=1 ok
+run 4: 0.001709 s  58903.2 Medges/s  (h2d 0.0095 s, d2h 0.0024 s, lo_build 0.1743 s)  ncc=1 ok
+run 5: 0.001709 s  58888.9 Medges/s  (h2d 0.0095 s, d2h 0.0024 s, lo_build 0.1761 s)  ncc=1 ok
+median: 0.001709 s  58888.9 Medges/s  ncc=1  all verified
+half CSR: 33554423 of 67108846 edges (50.0%), single-thread build 0.1383 s
+graph r4-2e23.sym: 8388608 nodes, 67108846 edges, avg deg 8.00, max deg 26
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000855 s  (h2d 0.0059 s, d2h 0.0012 s, lo_build 0.0911 s)  ncc=1 ok
+run 1: 0.000823 s  81518.8 Medges/s  (h2d 0.0059 s, d2h 0.0012 s, lo_build 0.0889 s)  ncc=1 ok
+run 2: 0.000825 s  81313.3 Medges/s  (h2d 0.0059 s, d2h 0.0012 s, lo_build 0.0891 s)  ncc=1 ok
+run 3: 0.000842 s  79679.0 Medges/s  (h2d 0.0059 s, d2h 0.0012 s, lo_build 0.0894 s)  ncc=1 ok
+run 4: 0.000809 s  83002.9 Medges/s  (h2d 0.0059 s, d2h 0.0012 s, lo_build 0.0895 s)  ncc=1 ok
+run 5: 0.000812 s  82662.7 Medges/s  (h2d 0.0059 s, d2h 0.0012 s, lo_build 0.0907 s)  ncc=1 ok
+median: 0.000823 s  81518.8 Medges/s  ncc=1  all verified
+half CSR: 32830407 of 65660814 edges (50.0%), single-thread build 0.0935 s
+graph rmat22.sym: 4194304 nodes, 65660814 edges, avg deg 15.65, max deg 3687
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.001069 s  (h2d 0.0053 s, d2h 0.0006 s, lo_build 0.0634 s)  ncc=428640 ok
+run 1: 0.001049 s  62596.1 Medges/s  (h2d 0.0052 s, d2h 0.0006 s, lo_build 0.0626 s)  ncc=428640 ok
+run 2: 0.001060 s  61934.8 Medges/s  (h2d 0.0052 s, d2h 0.0006 s, lo_build 0.0620 s)  ncc=428640 ok
+run 3: 0.001052 s  62432.3 Medges/s  (h2d 0.0052 s, d2h 0.0006 s, lo_build 0.0614 s)  ncc=428640 ok
+run 4: 0.001053 s  62341.3 Medges/s  (h2d 0.0052 s, d2h 0.0006 s, lo_build 0.0622 s)  ncc=428640 ok
+run 5: 0.001050 s  62554.1 Medges/s  (h2d 0.0052 s, d2h 0.0006 s, lo_build 0.0618 s)  ncc=428640 ok
+median: 0.001052 s  62432.3 Medges/s  ncc=428640  all verified
+half CSR: 91040932 of 182081864 edges (50.0%), single-thread build 0.1135 s
+graph kron_g500-logn21: 2097152 nodes, 182081864 edges, avg deg 86.82, max deg 213904
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.001682 s  (h2d 0.0131 s, d2h 0.0003 s, lo_build 0.0917 s)  ncc=553159 ok
+run 1: 0.001639 s  111103.6 Medges/s  (h2d 0.0131 s, d2h 0.0003 s, lo_build 0.0913 s)  ncc=553159 ok
+run 2: 0.001622 s  112267.6 Medges/s  (h2d 0.0132 s, d2h 0.0003 s, lo_build 0.0916 s)  ncc=553159 ok
+run 3: 0.001643 s  110805.0 Medges/s  (h2d 0.0132 s, d2h 0.0003 s, lo_build 0.1181 s)  ncc=553159 ok
+run 4: 0.001623 s  112159.2 Medges/s  (h2d 0.0132 s, d2h 0.0003 s, lo_build 0.0919 s)  ncc=553159 ok
+run 5: 0.001619 s  112436.2 Medges/s  (h2d 0.0131 s, d2h 0.0003 s, lo_build 0.0909 s)  ncc=553159 ok
+median: 0.001623 s  112159.2 Medges/s  ncc=553159  all verified
+half CSR: 42851237 of 85702474 edges (50.0%), single-thread build 0.1177 s
+graph soc-LiveJournal1: 4847571 nodes, 85702474 edges, avg deg 17.68, max deg 20333
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.001062 s  (h2d 0.0067 s, d2h 0.0007 s, lo_build 0.0797 s)  ncc=1876 ok
+run 1: 0.001048 s  81767.2 Medges/s  (h2d 0.0067 s, d2h 0.0007 s, lo_build 0.0783 s)  ncc=1876 ok
+run 2: 0.001049 s  81667.5 Medges/s  (h2d 0.0067 s, d2h 0.0007 s, lo_build 0.0811 s)  ncc=1876 ok
+run 3: 0.001063 s  80651.7 Medges/s  (h2d 0.0067 s, d2h 0.0007 s, lo_build 0.0805 s)  ncc=1876 ok
+run 4: 0.001055 s  81224.1 Medges/s  (h2d 0.0067 s, d2h 0.0007 s, lo_build 0.0777 s)  ncc=1876 ok
+run 5: 0.001062 s  80663.9 Medges/s  (h2d 0.0067 s, d2h 0.0007 s, lo_build 0.0796 s)  ncc=1876 ok
+median: 0.001055 s  81224.1 Medges/s  ncc=1876  all verified
+half CSR: 13591473 of 27182946 edges (50.0%), single-thread build 0.0270 s
+graph in-2004: 1382908 nodes, 27182946 edges, avg deg 19.66, max deg 21869
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000298 s  (h2d 0.0021 s, d2h 0.0002 s, lo_build 0.0194 s)  ncc=134 ok
+run 1: 0.000249 s  109256.2 Medges/s  (h2d 0.0021 s, d2h 0.0002 s, lo_build 0.0186 s)  ncc=134 ok
+run 2: 0.000251 s  108171.0 Medges/s  (h2d 0.0021 s, d2h 0.0002 s, lo_build 0.0191 s)  ncc=134 ok
+run 3: 0.000250 s  108544.2 Medges/s  (h2d 0.0021 s, d2h 0.0002 s, lo_build 0.0187 s)  ncc=134 ok
+run 4: 0.000251 s  108295.1 Medges/s  (h2d 0.0021 s, d2h 0.0002 s, lo_build 0.0184 s)  ncc=134 ok
+run 5: 0.000249 s  109368.8 Medges/s  (h2d 0.0021 s, d2h 0.0002 s, lo_build 0.0186 s)  ncc=134 ok
+median: 0.000250 s  108544.2 Medges/s  ncc=134  all verified
+half CSR: 261787258 of 523574516 edges (50.0%), single-thread build 0.4627 s
+graph uk-2002: 18520486 nodes, 523574516 edges, avg deg 28.27, max deg 194955
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.006189 s  (h2d 0.0395 s, d2h 0.0026 s, lo_build 0.3339 s)  ncc=38359 ok
+run 1: 0.006156 s  85056.0 Medges/s  (h2d 0.0395 s, d2h 0.0026 s, lo_build 0.3696 s)  ncc=38359 ok
+run 2: 0.006194 s  84530.0 Medges/s  (h2d 0.0395 s, d2h 0.0026 s, lo_build 0.3382 s)  ncc=38359 ok
+run 3: 0.006155 s  85067.5 Medges/s  (h2d 0.0395 s, d2h 0.0026 s, lo_build 0.3564 s)  ncc=38359 ok
+run 4: 0.006213 s  84267.4 Medges/s  (h2d 0.0395 s, d2h 0.0026 s, lo_build 0.3676 s)  ncc=38359 ok
+run 5: 0.006182 s  84691.4 Medges/s  (h2d 0.0395 s, d2h 0.0026 s, lo_build 0.3346 s)  ncc=38359 ok
+median: 0.006182 s  84691.4 Medges/s  ncc=38359  all verified
+half CSR: 16518947 of 33037894 edges (50.0%), single-thread build 0.0605 s
+graph cit-Patents: 3774768 nodes, 33037894 edges, avg deg 8.75, max deg 793
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000947 s  (h2d 0.0029 s, d2h 0.0005 s, lo_build 0.0403 s)  ncc=3627 ok
+run 1: 0.000914 s  36147.1 Medges/s  (h2d 0.0029 s, d2h 0.0005 s, lo_build 0.0393 s)  ncc=3627 ok
+run 2: 0.000919 s  35947.0 Medges/s  (h2d 0.0029 s, d2h 0.0005 s, lo_build 0.0399 s)  ncc=3627 ok
+run 3: 0.000889 s  37154.0 Medges/s  (h2d 0.0029 s, d2h 0.0005 s, lo_build 0.0410 s)  ncc=3627 ok
+run 4: 0.000917 s  36022.3 Medges/s  (h2d 0.0029 s, d2h 0.0005 s, lo_build 0.0394 s)  ncc=3627 ok
+run 5: 0.000918 s  35998.4 Medges/s  (h2d 0.0029 s, d2h 0.0005 s, lo_build 0.0397 s)  ncc=3627 ok
+median: 0.000917 s  36022.3 Medges/s  ncc=3627  all verified
+half CSR: 11095298 of 22190596 edges (50.0%), single-thread build 0.0325 s
+graph as-skitter: 1696415 nodes, 22190596 edges, avg deg 13.08, max deg 35455
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000254 s  (h2d 0.0018 s, d2h 0.0003 s, lo_build 0.0226 s)  ncc=756 ok
+run 1: 0.000195 s  113793.3 Medges/s  (h2d 0.0018 s, d2h 0.0003 s, lo_build 0.0217 s)  ncc=756 ok
+run 2: 0.000197 s  112373.4 Medges/s  (h2d 0.0018 s, d2h 0.0003 s, lo_build 0.0210 s)  ncc=756 ok
+run 3: 0.000197 s  112665.5 Medges/s  (h2d 0.0018 s, d2h 0.0003 s, lo_build 0.0225 s)  ncc=756 ok
+run 4: 0.000196 s  113125.0 Medges/s  (h2d 0.0018 s, d2h 0.0003 s, lo_build 0.0213 s)  ncc=756 ok
+run 5: 0.000196 s  113272.8 Medges/s  (h2d 0.0018 s, d2h 0.0003 s, lo_build 0.0210 s)  ncc=756 ok
+median: 0.000196 s  113125.0 Medges/s  ncc=756  all verified
+=== 2026-12-16T20:10:48+00:00 host=gpu4 bin=gpu/bin/ecl_cc_bench variant=full-pinned extra=-p CUDA_VISIBLE_DEVICES=0
+graph 2d-2e20.sym: 1048576 nodes, 4190208 edges, avg deg 4.00, max deg 4
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000297 s  (h2d 0.0008 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=1 ok
+run 1: 0.000300 s  13956.9 Medges/s  (h2d 0.0008 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=1 ok
+run 2: 0.000274 s  15266.9 Medges/s  (h2d 0.0008 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=1 ok
+run 3: 0.000321 s  13038.3 Medges/s  (h2d 0.0008 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=1 ok
+run 4: 0.000290 s  14448.2 Medges/s  (h2d 0.0008 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=1 ok
+run 5: 0.000302 s  13853.6 Medges/s  (h2d 0.0008 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=1 ok
+median: 0.000300 s  13956.9 Medges/s  ncc=1  all verified
+graph USA-road-d.USA: 23947347 nodes, 57708624 edges, avg deg 2.41, max deg 9
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.002131 s  (h2d 0.0115 s, d2h 0.0034 s, lo_build 0.0000 s)  ncc=1 ok
+run 1: 0.002107 s  27385.2 Medges/s  (h2d 0.0115 s, d2h 0.0034 s, lo_build 0.0000 s)  ncc=1 ok
+run 2: 0.002125 s  27160.4 Medges/s  (h2d 0.0115 s, d2h 0.0034 s, lo_build 0.0000 s)  ncc=1 ok
+run 3: 0.002121 s  27203.0 Medges/s  (h2d 0.0115 s, d2h 0.0034 s, lo_build 0.0000 s)  ncc=1 ok
+run 4: 0.002147 s  26881.0 Medges/s  (h2d 0.0115 s, d2h 0.0034 s, lo_build 0.0000 s)  ncc=1 ok
+run 5: 0.002121 s  27202.2 Medges/s  (h2d 0.0115 s, d2h 0.0034 s, lo_build 0.0000 s)  ncc=1 ok
+median: 0.002121 s  27202.2 Medges/s  ncc=1  all verified
+graph europe_osm: 50912018 nodes, 108109320 edges, avg deg 2.12, max deg 13
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.004879 s  (h2d 0.0224 s, d2h 0.0072 s, lo_build 0.0000 s)  ncc=1 ok
+run 1: 0.004891 s  22103.1 Medges/s  (h2d 0.0224 s, d2h 0.0072 s, lo_build 0.0000 s)  ncc=1 ok
+run 2: 0.004893 s  22094.0 Medges/s  (h2d 0.0224 s, d2h 0.0072 s, lo_build 0.0000 s)  ncc=1 ok
+run 3: 0.004876 s  22171.1 Medges/s  (h2d 0.0224 s, d2h 0.0072 s, lo_build 0.0000 s)  ncc=1 ok
+run 4: 0.004866 s  22216.5 Medges/s  (h2d 0.0224 s, d2h 0.0072 s, lo_build 0.0000 s)  ncc=1 ok
+run 5: 0.004871 s  22192.7 Medges/s  (h2d 0.0224 s, d2h 0.0072 s, lo_build 0.0000 s)  ncc=1 ok
+median: 0.004876 s  22171.1 Medges/s  ncc=1  all verified
+graph delaunay_n24: 16777216 nodes, 100663202 edges, avg deg 6.00, max deg 26
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.002403 s  (h2d 0.0166 s, d2h 0.0024 s, lo_build 0.0000 s)  ncc=1 ok
+run 1: 0.002442 s  41224.6 Medges/s  (h2d 0.0166 s, d2h 0.0024 s, lo_build 0.0000 s)  ncc=1 ok
+run 2: 0.002452 s  41054.6 Medges/s  (h2d 0.0165 s, d2h 0.0024 s, lo_build 0.0000 s)  ncc=1 ok
+run 3: 0.002417 s  41643.2 Medges/s  (h2d 0.0165 s, d2h 0.0024 s, lo_build 0.0000 s)  ncc=1 ok
+run 4: 0.002469 s  40773.6 Medges/s  (h2d 0.0165 s, d2h 0.0024 s, lo_build 0.0000 s)  ncc=1 ok
+run 5: 0.002443 s  41196.5 Medges/s  (h2d 0.0165 s, d2h 0.0024 s, lo_build 0.0000 s)  ncc=1 ok
+median: 0.002443 s  41196.5 Medges/s  ncc=1  all verified
+graph r4-2e23.sym: 8388608 nodes, 67108846 edges, avg deg 8.00, max deg 26
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.001307 s  (h2d 0.0107 s, d2h 0.0012 s, lo_build 0.0000 s)  ncc=1 ok
+run 1: 0.001264 s  53091.1 Medges/s  (h2d 0.0106 s, d2h 0.0012 s, lo_build 0.0000 s)  ncc=1 ok
+run 2: 0.001259 s  53282.6 Medges/s  (h2d 0.0106 s, d2h 0.0012 s, lo_build 0.0000 s)  ncc=1 ok
+run 3: 0.001229 s  54617.6 Medges/s  (h2d 0.0106 s, d2h 0.0012 s, lo_build 0.0000 s)  ncc=1 ok
+run 4: 0.001267 s  52955.7 Medges/s  (h2d 0.0106 s, d2h 0.0012 s, lo_build 0.0000 s)  ncc=1 ok
+run 5: 0.001254 s  53515.1 Medges/s  (h2d 0.0106 s, d2h 0.0012 s, lo_build 0.0000 s)  ncc=1 ok
+median: 0.001259 s  53282.6 Medges/s  ncc=1  all verified
+graph rmat22.sym: 4194304 nodes, 65660814 edges, avg deg 15.65, max deg 3687
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.001437 s  (h2d 0.0099 s, d2h 0.0006 s, lo_build 0.0000 s)  ncc=428640 ok
+run 1: 0.001426 s  46061.5 Medges/s  (h2d 0.0099 s, d2h 0.0006 s, lo_build 0.0000 s)  ncc=428640 ok
+run 2: 0.001427 s  46007.8 Medges/s  (h2d 0.0098 s, d2h 0.0006 s, lo_build 0.0000 s)  ncc=428640 ok
+run 3: 0.001422 s  46167.2 Medges/s  (h2d 0.0098 s, d2h 0.0006 s, lo_build 0.0000 s)  ncc=428640 ok
+run 4: 0.001419 s  46284.9 Medges/s  (h2d 0.0098 s, d2h 0.0006 s, lo_build 0.0000 s)  ncc=428640 ok
+run 5: 0.001426 s  46047.0 Medges/s  (h2d 0.0099 s, d2h 0.0006 s, lo_build 0.0000 s)  ncc=428640 ok
+median: 0.001426 s  46061.5 Medges/s  ncc=428640  all verified
+graph kron_g500-logn21: 2097152 nodes, 182081864 edges, avg deg 86.82, max deg 213904
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.002258 s  (h2d 0.0259 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=553159 ok
+run 1: 0.002266 s  80356.7 Medges/s  (h2d 0.0259 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=553159 ok
+run 2: 0.002265 s  80391.9 Medges/s  (h2d 0.0259 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=553159 ok
+run 3: 0.002258 s  80649.4 Medges/s  (h2d 0.0259 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=553159 ok
+run 4: 0.002259 s  80614.0 Medges/s  (h2d 0.0259 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=553159 ok
+run 5: 0.002253 s  80827.0 Medges/s  (h2d 0.0259 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=553159 ok
+median: 0.002259 s  80614.0 Medges/s  ncc=553159  all verified
+graph soc-LiveJournal1: 4847571 nodes, 85702474 edges, avg deg 17.68, max deg 20333
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.001637 s  (h2d 0.0128 s, d2h 0.0007 s, lo_build 0.0000 s)  ncc=1876 ok
+run 1: 0.001628 s  52657.3 Medges/s  (h2d 0.0128 s, d2h 0.0007 s, lo_build 0.0000 s)  ncc=1876 ok
+run 2: 0.001640 s  52250.5 Medges/s  (h2d 0.0128 s, d2h 0.0007 s, lo_build 0.0000 s)  ncc=1876 ok
+run 3: 0.001638 s  52328.1 Medges/s  (h2d 0.0128 s, d2h 0.0007 s, lo_build 0.0000 s)  ncc=1876 ok
+run 4: 0.001642 s  52199.5 Medges/s  (h2d 0.0128 s, d2h 0.0007 s, lo_build 0.0000 s)  ncc=1876 ok
+run 5: 0.001640 s  52269.8 Medges/s  (h2d 0.0128 s, d2h 0.0007 s, lo_build 0.0000 s)  ncc=1876 ok
+median: 0.001640 s  52269.8 Medges/s  ncc=1876  all verified
+graph in-2004: 1382908 nodes, 27182946 edges, avg deg 19.66, max deg 21869
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000424 s  (h2d 0.0040 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=134 ok
+run 1: 0.000419 s  64929.1 Medges/s  (h2d 0.0040 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=134 ok
+run 2: 0.000415 s  65454.4 Medges/s  (h2d 0.0040 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=134 ok
+run 3: 0.000414 s  65682.1 Medges/s  (h2d 0.0040 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=134 ok
+run 4: 0.000417 s  65173.2 Medges/s  (h2d 0.0040 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=134 ok
+run 5: 0.000414 s  65590.8 Medges/s  (h2d 0.0040 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=134 ok
+median: 0.000415 s  65454.4 Medges/s  ncc=134  all verified
+graph uk-2002: 18520486 nodes, 523574516 edges, avg deg 28.27, max deg 194955
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.008546 s  (h2d 0.0763 s, d2h 0.0026 s, lo_build 0.0000 s)  ncc=38359 ok
+run 1: 0.008529 s  61386.9 Medges/s  (h2d 0.0763 s, d2h 0.0026 s, lo_build 0.0000 s)  ncc=38359 ok
+run 2: 0.008589 s  60957.9 Medges/s  (h2d 0.0763 s, d2h 0.0026 s, lo_build 0.0000 s)  ncc=38359 ok
+run 3: 0.008518 s  61469.5 Medges/s  (h2d 0.0763 s, d2h 0.0026 s, lo_build 0.0000 s)  ncc=38359 ok
+run 4: 0.008476 s  61774.9 Medges/s  (h2d 0.0763 s, d2h 0.0026 s, lo_build 0.0000 s)  ncc=38359 ok
+run 5: 0.008474 s  61787.3 Medges/s  (h2d 0.0763 s, d2h 0.0026 s, lo_build 0.0000 s)  ncc=38359 ok
+median: 0.008518 s  61469.5 Medges/s  ncc=38359  all verified
+graph cit-Patents: 3774768 nodes, 33037894 edges, avg deg 8.75, max deg 793
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.001242 s  (h2d 0.0052 s, d2h 0.0006 s, lo_build 0.0000 s)  ncc=3627 ok
+run 1: 0.001269 s  26034.1 Medges/s  (h2d 0.0052 s, d2h 0.0005 s, lo_build 0.0000 s)  ncc=3627 ok
+run 2: 0.001217 s  27137.2 Medges/s  (h2d 0.0052 s, d2h 0.0005 s, lo_build 0.0000 s)  ncc=3627 ok
+run 3: 0.001241 s  26629.0 Medges/s  (h2d 0.0052 s, d2h 0.0006 s, lo_build 0.0000 s)  ncc=3627 ok
+run 4: 0.001292 s  25570.5 Medges/s  (h2d 0.0052 s, d2h 0.0005 s, lo_build 0.0000 s)  ncc=3627 ok
+run 5: 0.001388 s  23803.1 Medges/s  (h2d 0.0052 s, d2h 0.0005 s, lo_build 0.0000 s)  ncc=3627 ok
+median: 0.001269 s  26034.1 Medges/s  ncc=3627  all verified
+graph as-skitter: 1696415 nodes, 22190596 edges, avg deg 13.08, max deg 35455
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000406 s  (h2d 0.0034 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=756 ok
+run 1: 0.000382 s  58102.7 Medges/s  (h2d 0.0034 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=756 ok
+run 2: 0.000381 s  58273.6 Medges/s  (h2d 0.0034 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=756 ok
+run 3: 0.000379 s  58554.1 Medges/s  (h2d 0.0034 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=756 ok
+run 4: 0.000381 s  58234.5 Medges/s  (h2d 0.0034 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=756 ok
+run 5: 0.000380 s  58401.2 Medges/s  (h2d 0.0034 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=756 ok
+median: 0.000381 s  58273.6 Medges/s  ncc=756  all verified
+=== 2026-12-16T20:11:02+00:00 host=gpu4 bin=gpu/bin/ecl_cc_bench variant=full-sample2-dir-pinned extra=-p -k 2 -m dir CUDA_VISIBLE_DEVICES=0
+graph 2d-2e20.sym: 1048576 nodes, 4190208 edges, avg deg 4.00, max deg 4
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000215 s  (h2d 0.0008 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=1 ok
+run 1: 0.000213 s  19679.0 Medges/s  (h2d 0.0008 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=1 ok
+run 2: 0.000198 s  21205.5 Medges/s  (h2d 0.0008 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=1 ok
+run 3: 0.000203 s  20656.9 Medges/s  (h2d 0.0008 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=1 ok
+run 4: 0.000200 s  20991.3 Medges/s  (h2d 0.0008 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=1 ok
+run 5: 0.000193 s  21722.6 Medges/s  (h2d 0.0008 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=1 ok
+median: 0.000200 s  20991.3 Medges/s  ncc=1  all verified
+graph USA-road-d.USA: 23947347 nodes, 57708624 edges, avg deg 2.41, max deg 9
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.002217 s  (h2d 0.0115 s, d2h 0.0034 s, lo_build 0.0000 s)  ncc=1 ok
+run 1: 0.002255 s  25590.6 Medges/s  (h2d 0.0115 s, d2h 0.0034 s, lo_build 0.0000 s)  ncc=1 ok
+run 2: 0.002193 s  26313.9 Medges/s  (h2d 0.0115 s, d2h 0.0034 s, lo_build 0.0000 s)  ncc=1 ok
+run 3: 0.002209 s  26120.6 Medges/s  (h2d 0.0115 s, d2h 0.0034 s, lo_build 0.0000 s)  ncc=1 ok
+run 4: 0.002245 s  25705.5 Medges/s  (h2d 0.0115 s, d2h 0.0034 s, lo_build 0.0000 s)  ncc=1 ok
+run 5: 0.002224 s  25952.6 Medges/s  (h2d 0.0115 s, d2h 0.0034 s, lo_build 0.0000 s)  ncc=1 ok
+median: 0.002224 s  25952.6 Medges/s  ncc=1  all verified
+graph europe_osm: 50912018 nodes, 108109320 edges, avg deg 2.12, max deg 13
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.003739 s  (h2d 0.0224 s, d2h 0.0072 s, lo_build 0.0000 s)  ncc=1 ok
+run 1: 0.003833 s  28207.1 Medges/s  (h2d 0.0224 s, d2h 0.0072 s, lo_build 0.0000 s)  ncc=1 ok
+run 2: 0.003765 s  28715.3 Medges/s  (h2d 0.0224 s, d2h 0.0072 s, lo_build 0.0000 s)  ncc=1 ok
+run 3: 0.003722 s  29045.9 Medges/s  (h2d 0.0224 s, d2h 0.0072 s, lo_build 0.0000 s)  ncc=1 ok
+run 4: 0.003710 s  29142.6 Medges/s  (h2d 0.0224 s, d2h 0.0072 s, lo_build 0.0000 s)  ncc=1 ok
+run 5: 0.003752 s  28817.2 Medges/s  (h2d 0.0224 s, d2h 0.0072 s, lo_build 0.0000 s)  ncc=1 ok
+median: 0.003752 s  28817.2 Medges/s  ncc=1  all verified
+graph delaunay_n24: 16777216 nodes, 100663202 edges, avg deg 6.00, max deg 26
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.001189 s  (h2d 0.0166 s, d2h 0.0024 s, lo_build 0.0000 s)  ncc=1 ok
+run 1: 0.001187 s  84797.3 Medges/s  (h2d 0.0165 s, d2h 0.0024 s, lo_build 0.0000 s)  ncc=1 ok
+run 2: 0.001187 s  84804.1 Medges/s  (h2d 0.0166 s, d2h 0.0024 s, lo_build 0.0000 s)  ncc=1 ok
+run 3: 0.001182 s  85143.9 Medges/s  (h2d 0.0166 s, d2h 0.0024 s, lo_build 0.0000 s)  ncc=1 ok
+run 4: 0.001194 s  84277.0 Medges/s  (h2d 0.0165 s, d2h 0.0024 s, lo_build 0.0000 s)  ncc=1 ok
+run 5: 0.001194 s  84310.9 Medges/s  (h2d 0.0165 s, d2h 0.0024 s, lo_build 0.0000 s)  ncc=1 ok
+median: 0.001187 s  84797.3 Medges/s  ncc=1  all verified
+graph r4-2e23.sym: 8388608 nodes, 67108846 edges, avg deg 8.00, max deg 26
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000632 s  (h2d 0.0107 s, d2h 0.0012 s, lo_build 0.0000 s)  ncc=1 ok
+run 1: 0.000606 s  110708.5 Medges/s  (h2d 0.0107 s, d2h 0.0012 s, lo_build 0.0000 s)  ncc=1 ok
+run 2: 0.000606 s  110813.8 Medges/s  (h2d 0.0106 s, d2h 0.0012 s, lo_build 0.0000 s)  ncc=1 ok
+run 3: 0.000600 s  111812.3 Medges/s  (h2d 0.0107 s, d2h 0.0012 s, lo_build 0.0000 s)  ncc=1 ok
+run 4: 0.000578 s  116025.0 Medges/s  (h2d 0.0109 s, d2h 0.0012 s, lo_build 0.0000 s)  ncc=1 ok
+run 5: 0.000606 s  110679.3 Medges/s  (h2d 0.0106 s, d2h 0.0012 s, lo_build 0.0000 s)  ncc=1 ok
+median: 0.000606 s  110813.8 Medges/s  ncc=1  all verified
+graph rmat22.sym: 4194304 nodes, 65660814 edges, avg deg 15.65, max deg 3687
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000419 s  (h2d 0.0099 s, d2h 0.0006 s, lo_build 0.0000 s)  ncc=428640 ok
+run 1: 0.000371 s  177132.3 Medges/s  (h2d 0.0099 s, d2h 0.0006 s, lo_build 0.0000 s)  ncc=428640 ok
+run 2: 0.000374 s  175601.2 Medges/s  (h2d 0.0098 s, d2h 0.0006 s, lo_build 0.0000 s)  ncc=428640 ok
+run 3: 0.000385 s  170693.0 Medges/s  (h2d 0.0099 s, d2h 0.0006 s, lo_build 0.0000 s)  ncc=428640 ok
+run 4: 0.000382 s  171865.3 Medges/s  (h2d 0.0098 s, d2h 0.0006 s, lo_build 0.0000 s)  ncc=428640 ok
+run 5: 0.000378 s  173566.3 Medges/s  (h2d 0.0099 s, d2h 0.0006 s, lo_build 0.0000 s)  ncc=428640 ok
+median: 0.000378 s  173566.3 Medges/s  ncc=428640  all verified
+graph kron_g500-logn21: 2097152 nodes, 182081864 edges, avg deg 86.82, max deg 213904
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000581 s  (h2d 0.0259 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=553159 ok
+run 1: 0.000557 s  326864.6 Medges/s  (h2d 0.0259 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=553159 ok
+run 2: 0.000574 s  317100.9 Medges/s  (h2d 0.0259 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=553159 ok
+run 3: 0.000560 s  324960.5 Medges/s  (h2d 0.0259 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=553159 ok
+run 4: 0.000570 s  319504.6 Medges/s  (h2d 0.0259 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=553159 ok
+run 5: 0.000565 s  322492.5 Medges/s  (h2d 0.0259 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=553159 ok
+median: 0.000565 s  322492.5 Medges/s  ncc=553159  all verified
+graph soc-LiveJournal1: 4847571 nodes, 85702474 edges, avg deg 17.68, max deg 20333
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000306 s  (h2d 0.0128 s, d2h 0.0007 s, lo_build 0.0000 s)  ncc=1876 ok
+run 1: 0.000288 s  297445.8 Medges/s  (h2d 0.0128 s, d2h 0.0007 s, lo_build 0.0000 s)  ncc=1876 ok
+run 2: 0.000289 s  296688.0 Medges/s  (h2d 0.0128 s, d2h 0.0007 s, lo_build 0.0000 s)  ncc=1876 ok
+run 3: 0.000290 s  295313.9 Medges/s  (h2d 0.0128 s, d2h 0.0007 s, lo_build 0.0000 s)  ncc=1876 ok
+run 4: 0.000300 s  286010.5 Medges/s  (h2d 0.0128 s, d2h 0.0007 s, lo_build 0.0000 s)  ncc=1876 ok
+run 5: 0.000290 s  295411.7 Medges/s  (h2d 0.0128 s, d2h 0.0007 s, lo_build 0.0000 s)  ncc=1876 ok
+median: 0.000290 s  295411.7 Medges/s  ncc=1876  all verified
+graph in-2004: 1382908 nodes, 27182946 edges, avg deg 19.66, max deg 21869
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000313 s  (h2d 0.0040 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=134 ok
+run 1: 0.000292 s  93061.7 Medges/s  (h2d 0.0040 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=134 ok
+run 2: 0.000298 s  91291.5 Medges/s  (h2d 0.0040 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=134 ok
+run 3: 0.000289 s  93978.0 Medges/s  (h2d 0.0040 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=134 ok
+run 4: 0.000293 s  92767.0 Medges/s  (h2d 0.0040 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=134 ok
+run 5: 0.000291 s  93543.3 Medges/s  (h2d 0.0040 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=134 ok
+median: 0.000292 s  93061.7 Medges/s  ncc=134  all verified
+graph uk-2002: 18520486 nodes, 523574516 edges, avg deg 28.27, max deg 194955
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.003075 s  (h2d 0.0763 s, d2h 0.0026 s, lo_build 0.0000 s)  ncc=38359 ok
+run 1: 0.003049 s  171738.6 Medges/s  (h2d 0.0763 s, d2h 0.0026 s, lo_build 0.0000 s)  ncc=38359 ok
+run 2: 0.003029 s  172852.6 Medges/s  (h2d 0.0763 s, d2h 0.0026 s, lo_build 0.0000 s)  ncc=38359 ok
+run 3: 0.003022 s  173268.1 Medges/s  (h2d 0.0763 s, d2h 0.0026 s, lo_build 0.0000 s)  ncc=38359 ok
+run 4: 0.003079 s  170039.4 Medges/s  (h2d 0.0763 s, d2h 0.0026 s, lo_build 0.0000 s)  ncc=38359 ok
+run 5: 0.003028 s  172936.6 Medges/s  (h2d 0.0763 s, d2h 0.0026 s, lo_build 0.0000 s)  ncc=38359 ok
+median: 0.003029 s  172852.6 Medges/s  ncc=38359  all verified
+graph cit-Patents: 3774768 nodes, 33037894 edges, avg deg 8.75, max deg 793
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.001063 s  (h2d 0.0052 s, d2h 0.0005 s, lo_build 0.0000 s)  ncc=3627 ok
+run 1: 0.000932 s  35444.7 Medges/s  (h2d 0.0052 s, d2h 0.0005 s, lo_build 0.0000 s)  ncc=3627 ok
+run 2: 0.000943 s  35021.5 Medges/s  (h2d 0.0052 s, d2h 0.0006 s, lo_build 0.0000 s)  ncc=3627 ok
+run 3: 0.000930 s  35542.4 Medges/s  (h2d 0.0052 s, d2h 0.0005 s, lo_build 0.0000 s)  ncc=3627 ok
+run 4: 0.000985 s  33547.8 Medges/s  (h2d 0.0052 s, d2h 0.0006 s, lo_build 0.0000 s)  ncc=3627 ok
+run 5: 0.000925 s  35726.8 Medges/s  (h2d 0.0052 s, d2h 0.0005 s, lo_build 0.0000 s)  ncc=3627 ok
+median: 0.000932 s  35444.7 Medges/s  ncc=3627  all verified
+graph as-skitter: 1696415 nodes, 22190596 edges, avg deg 13.08, max deg 35455
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000108 s  (h2d 0.0034 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=756 ok
+run 1: 0.000084 s  264375.2 Medges/s  (h2d 0.0034 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=756 ok
+run 2: 0.000087 s  255793.5 Medges/s  (h2d 0.0034 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=756 ok
+run 3: 0.000084 s  264476.0 Medges/s  (h2d 0.0034 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=756 ok
+run 4: 0.000084 s  264476.0 Medges/s  (h2d 0.0034 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=756 ok
+run 5: 0.000083 s  267433.9 Medges/s  (h2d 0.0034 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=756 ok
+median: 0.000084 s  264476.0 Medges/s  ncc=756  all verified
+=== 2026-12-16T20:11:16+00:00 host=gpu4 bin=gpu/bin/ecl_cc_bench variant=full-sample2-both-pinned extra=-p -k 2 -m both CUDA_VISIBLE_DEVICES=0
+graph 2d-2e20.sym: 1048576 nodes, 4190208 edges, avg deg 4.00, max deg 4
+sampling: k=2 mode=both
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000317 s  (h2d 0.0008 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=1 ok
+run 1: 0.000274 s  15299.0 Medges/s  (h2d 0.0008 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=1 ok
+run 2: 0.000290 s  14449.8 Medges/s  (h2d 0.0008 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=1 ok
+run 3: 0.000266 s  15723.3 Medges/s  (h2d 0.0008 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=1 ok
+run 4: 0.000238 s  17595.3 Medges/s  (h2d 0.0008 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=1 ok
+run 5: 0.000262 s  15970.7 Medges/s  (h2d 0.0008 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=1 ok
+median: 0.000266 s  15723.3 Medges/s  ncc=1  all verified
+graph USA-road-d.USA: 23947347 nodes, 57708624 edges, avg deg 2.41, max deg 9
+sampling: k=2 mode=both
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.002227 s  (h2d 0.0115 s, d2h 0.0034 s, lo_build 0.0000 s)  ncc=1 ok
+run 1: 0.002158 s  26739.1 Medges/s  (h2d 0.0115 s, d2h 0.0034 s, lo_build 0.0000 s)  ncc=1 ok
+run 2: 0.002179 s  26481.6 Medges/s  (h2d 0.0115 s, d2h 0.0034 s, lo_build 0.0000 s)  ncc=1 ok
+run 3: 0.002176 s  26523.2 Medges/s  (h2d 0.0115 s, d2h 0.0034 s, lo_build 0.0000 s)  ncc=1 ok
+run 4: 0.002163 s  26683.7 Medges/s  (h2d 0.0115 s, d2h 0.0034 s, lo_build 0.0000 s)  ncc=1 ok
+run 5: 0.002173 s  26562.3 Medges/s  (h2d 0.0115 s, d2h 0.0034 s, lo_build 0.0000 s)  ncc=1 ok
+median: 0.002173 s  26562.3 Medges/s  ncc=1  all verified
+graph europe_osm: 50912018 nodes, 108109320 edges, avg deg 2.12, max deg 13
+sampling: k=2 mode=both
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.004015 s  (h2d 0.0224 s, d2h 0.0072 s, lo_build 0.0000 s)  ncc=1 ok
+run 1: 0.003981 s  27155.7 Medges/s  (h2d 0.0224 s, d2h 0.0072 s, lo_build 0.0000 s)  ncc=1 ok
+run 2: 0.003991 s  27089.7 Medges/s  (h2d 0.0224 s, d2h 0.0072 s, lo_build 0.0000 s)  ncc=1 ok
+run 3: 0.003993 s  27075.4 Medges/s  (h2d 0.0224 s, d2h 0.0072 s, lo_build 0.0000 s)  ncc=1 ok
+run 4: 0.004030 s  26827.7 Medges/s  (h2d 0.0224 s, d2h 0.0072 s, lo_build 0.0000 s)  ncc=1 ok
+run 5: 0.004009 s  26964.8 Medges/s  (h2d 0.0224 s, d2h 0.0227 s, lo_build 0.0000 s)  ncc=1 ok
+median: 0.003993 s  27075.4 Medges/s  ncc=1  all verified
+graph delaunay_n24: 16777216 nodes, 100663202 edges, avg deg 6.00, max deg 26
+sampling: k=2 mode=both
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.001176 s  (h2d 0.0166 s, d2h 0.0024 s, lo_build 0.0000 s)  ncc=1 ok
+run 1: 0.001190 s  84558.0 Medges/s  (h2d 0.0165 s, d2h 0.0024 s, lo_build 0.0000 s)  ncc=1 ok
+run 2: 0.001190 s  84560.2 Medges/s  (h2d 0.0165 s, d2h 0.0024 s, lo_build 0.0000 s)  ncc=1 ok
+run 3: 0.001200 s  83888.2 Medges/s  (h2d 0.0165 s, d2h 0.0024 s, lo_build 0.0000 s)  ncc=1 ok
+run 4: 0.001199 s  83937.5 Medges/s  (h2d 0.0165 s, d2h 0.0024 s, lo_build 0.0000 s)  ncc=1 ok
+run 5: 0.001216 s  82790.9 Medges/s  (h2d 0.0165 s, d2h 0.0024 s, lo_build 0.0000 s)  ncc=1 ok
+median: 0.001199 s  83937.5 Medges/s  ncc=1  all verified
+graph r4-2e23.sym: 8388608 nodes, 67108846 edges, avg deg 8.00, max deg 26
+sampling: k=2 mode=both
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000594 s  (h2d 0.0107 s, d2h 0.0012 s, lo_build 0.0000 s)  ncc=1 ok
+run 1: 0.000571 s  117428.3 Medges/s  (h2d 0.0107 s, d2h 0.0012 s, lo_build 0.0000 s)  ncc=1 ok
+run 2: 0.000600 s  111818.3 Medges/s  (h2d 0.0106 s, d2h 0.0012 s, lo_build 0.0000 s)  ncc=1 ok
+run 3: 0.000608 s  110329.9 Medges/s  (h2d 0.0106 s, d2h 0.0012 s, lo_build 0.0000 s)  ncc=1 ok
+run 4: 0.000559 s  120111.8 Medges/s  (h2d 0.0106 s, d2h 0.0012 s, lo_build 0.0000 s)  ncc=1 ok
+run 5: 0.000618 s  108503.3 Medges/s  (h2d 0.0107 s, d2h 0.0012 s, lo_build 0.0000 s)  ncc=1 ok
+median: 0.000600 s  111818.3 Medges/s  ncc=1  all verified
+graph rmat22.sym: 4194304 nodes, 65660814 edges, avg deg 15.65, max deg 3687
+sampling: k=2 mode=both
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000444 s  (h2d 0.0099 s, d2h 0.0006 s, lo_build 0.0000 s)  ncc=428640 ok
+run 1: 0.000418 s  157017.2 Medges/s  (h2d 0.0098 s, d2h 0.0006 s, lo_build 0.0000 s)  ncc=428640 ok
+run 2: 0.000421 s  155789.3 Medges/s  (h2d 0.0099 s, d2h 0.0006 s, lo_build 0.0000 s)  ncc=428640 ok
+run 3: 0.000428 s  153550.9 Medges/s  (h2d 0.0098 s, d2h 0.0006 s, lo_build 0.0000 s)  ncc=428640 ok
+run 4: 0.000418 s  157137.4 Medges/s  (h2d 0.0099 s, d2h 0.0006 s, lo_build 0.0000 s)  ncc=428640 ok
+run 5: 0.000407 s  161198.9 Medges/s  (h2d 0.0098 s, d2h 0.0006 s, lo_build 0.0000 s)  ncc=428640 ok
+median: 0.000418 s  157017.2 Medges/s  ncc=428640  all verified
+graph kron_g500-logn21: 2097152 nodes, 182081864 edges, avg deg 86.82, max deg 213904
+sampling: k=2 mode=both
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000615 s  (h2d 0.0259 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=553159 ok
+run 1: 0.000576 s  316342.8 Medges/s  (h2d 0.0259 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=553159 ok
+run 2: 0.000601 s  302807.6 Medges/s  (h2d 0.0259 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=553159 ok
+run 3: 0.000575 s  316589.2 Medges/s  (h2d 0.0259 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=553159 ok
+run 4: 0.000571 s  318985.2 Medges/s  (h2d 0.0259 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=553159 ok
+run 5: 0.000598 s  304492.9 Medges/s  (h2d 0.0259 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=553159 ok
+median: 0.000576 s  316342.8 Medges/s  ncc=553159  all verified
+graph soc-LiveJournal1: 4847571 nodes, 85702474 edges, avg deg 17.68, max deg 20333
+sampling: k=2 mode=both
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000368 s  (h2d 0.0128 s, d2h 0.0007 s, lo_build 0.0000 s)  ncc=1876 ok
+run 1: 0.000345 s  248349.6 Medges/s  (h2d 0.0128 s, d2h 0.0007 s, lo_build 0.0000 s)  ncc=1876 ok
+run 2: 0.000356 s  240521.1 Medges/s  (h2d 0.0128 s, d2h 0.0007 s, lo_build 0.0000 s)  ncc=1876 ok
+run 3: 0.000344 s  248857.3 Medges/s  (h2d 0.0128 s, d2h 0.0007 s, lo_build 0.0000 s)  ncc=1876 ok
+run 4: 0.000349 s  245729.2 Medges/s  (h2d 0.0128 s, d2h 0.0007 s, lo_build 0.0000 s)  ncc=1876 ok
+run 5: 0.000348 s  246135.7 Medges/s  (h2d 0.0128 s, d2h 0.0007 s, lo_build 0.0000 s)  ncc=1876 ok
+median: 0.000348 s  246135.7 Medges/s  ncc=1876  all verified
+graph in-2004: 1382908 nodes, 27182946 edges, avg deg 19.66, max deg 21869
+sampling: k=2 mode=both
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000282 s  (h2d 0.0040 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=134 ok
+run 1: 0.000267 s  101915.7 Medges/s  (h2d 0.0040 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=134 ok
+run 2: 0.000267 s  101769.1 Medges/s  (h2d 0.0040 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=134 ok
+run 3: 0.000265 s  102580.3 Medges/s  (h2d 0.0040 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=134 ok
+run 4: 0.000261 s  104152.4 Medges/s  (h2d 0.0040 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=134 ok
+run 5: 0.000257 s  105589.4 Medges/s  (h2d 0.0040 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=134 ok
+median: 0.000265 s  102580.3 Medges/s  ncc=134  all verified
+graph uk-2002: 18520486 nodes, 523574516 edges, avg deg 28.27, max deg 194955
+sampling: k=2 mode=both
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.002189 s  (h2d 0.0763 s, d2h 0.0026 s, lo_build 0.0000 s)  ncc=38359 ok
+run 1: 0.002221 s  235783.2 Medges/s  (h2d 0.0763 s, d2h 0.0026 s, lo_build 0.0000 s)  ncc=38359 ok
+run 2: 0.002202 s  237725.6 Medges/s  (h2d 0.0763 s, d2h 0.0026 s, lo_build 0.0000 s)  ncc=38359 ok
+run 3: 0.002225 s  235267.9 Medges/s  (h2d 0.0763 s, d2h 0.0026 s, lo_build 0.0000 s)  ncc=38359 ok
+run 4: 0.002183 s  239802.2 Medges/s  (h2d 0.0763 s, d2h 0.0026 s, lo_build 0.0000 s)  ncc=38359 ok
+run 5: 0.002177 s  240450.6 Medges/s  (h2d 0.0763 s, d2h 0.0026 s, lo_build 0.0000 s)  ncc=38359 ok
+median: 0.002202 s  237725.6 Medges/s  ncc=38359  all verified
+graph cit-Patents: 3774768 nodes, 33037894 edges, avg deg 8.75, max deg 793
+sampling: k=2 mode=both
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000393 s  (h2d 0.0052 s, d2h 0.0005 s, lo_build 0.0000 s)  ncc=3627 ok
+run 1: 0.000376 s  87941.6 Medges/s  (h2d 0.0052 s, d2h 0.0005 s, lo_build 0.0000 s)  ncc=3627 ok
+run 2: 0.000371 s  89033.6 Medges/s  (h2d 0.0052 s, d2h 0.0005 s, lo_build 0.0000 s)  ncc=3627 ok
+run 3: 0.000374 s  88378.2 Medges/s  (h2d 0.0052 s, d2h 0.0006 s, lo_build 0.0000 s)  ncc=3627 ok
+run 4: 0.000389 s  84960.0 Medges/s  (h2d 0.0052 s, d2h 0.0006 s, lo_build 0.0000 s)  ncc=3627 ok
+run 5: 0.000372 s  88834.5 Medges/s  (h2d 0.0052 s, d2h 0.0005 s, lo_build 0.0000 s)  ncc=3627 ok
+median: 0.000374 s  88378.2 Medges/s  ncc=3627  all verified
+graph as-skitter: 1696415 nodes, 22190596 edges, avg deg 13.08, max deg 35455
+sampling: k=2 mode=both
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000107 s  (h2d 0.0034 s, d2h 0.0003 s, lo_build 0.0000 s)  ncc=756 ok
+run 1: 0.000083 s  267640.3 Medges/s  (h2d 0.0034 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=756 ok
+run 2: 0.000084 s  263972.6 Medges/s  (h2d 0.0034 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=756 ok
+run 3: 0.000086 s  257982.2 Medges/s  (h2d 0.0034 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=756 ok
+run 4: 0.000084 s  264173.8 Medges/s  (h2d 0.0034 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=756 ok
+run 5: 0.000087 s  256360.8 Medges/s  (h2d 0.0034 s, d2h 0.0002 s, lo_build 0.0000 s)  ncc=756 ok
+median: 0.000084 s  263972.6 Medges/s  ncc=756  all verified
+=== 2026-12-16T20:11:30+00:00 host=gpu4 bin=gpu/bin/ecl_cc_bench variant=half extra=-H -T 2 CUDA_VISIBLE_DEVICES=0
+half CSR: 2095104 of 4190208 edges (50.0%), single-thread build 0.0133 s
+graph 2d-2e20.sym: 1048576 nodes, 4190208 edges, avg deg 4.00, max deg 4
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000320 s  (h2d 0.0005 s, d2h 0.0002 s, lo_build 0.0088 s)  ncc=1 ok
+run 1: 0.000341 s  12301.0 Medges/s  (h2d 0.0005 s, d2h 0.0002 s, lo_build 0.0086 s)  ncc=1 ok
+run 2: 0.000301 s  13927.2 Medges/s  (h2d 0.0005 s, d2h 0.0002 s, lo_build 0.0085 s)  ncc=1 ok
+run 3: 0.000322 s  12994.3 Medges/s  (h2d 0.0005 s, d2h 0.0002 s, lo_build 0.0085 s)  ncc=1 ok
+run 4: 0.000339 s  12377.7 Medges/s  (h2d 0.0005 s, d2h 0.0002 s, lo_build 0.0085 s)  ncc=1 ok
+run 5: 0.000309 s  13560.9 Medges/s  (h2d 0.0005 s, d2h 0.0002 s, lo_build 0.0085 s)  ncc=1 ok
+median: 0.000322 s  12994.3 Medges/s  ncc=1  all verified
+half CSR: 28854312 of 57708624 edges (50.0%), single-thread build 0.3154 s
+graph USA-road-d.USA: 23947347 nodes, 57708624 edges, avg deg 2.41, max deg 9
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.001854 s  (h2d 0.0075 s, d2h 0.0034 s, lo_build 0.1993 s)  ncc=1 ok
+run 1: 0.001867 s  30917.6 Medges/s  (h2d 0.0182 s, d2h 0.0034 s, lo_build 0.1989 s)  ncc=1 ok
+run 2: 0.001863 s  30975.0 Medges/s  (h2d 0.0075 s, d2h 0.0034 s, lo_build 0.2165 s)  ncc=1 ok
+run 3: 0.001825 s  31613.0 Medges/s  (h2d 0.0075 s, d2h 0.0034 s, lo_build 0.1988 s)  ncc=1 ok
+run 4: 0.001846 s  31256.8 Medges/s  (h2d 0.0075 s, d2h 0.0034 s, lo_build 0.2654 s)  ncc=1 ok
+run 5: 0.001835 s  31449.8 Medges/s  (h2d 0.0075 s, d2h 0.0034 s, lo_build 0.1998 s)  ncc=1 ok
+median: 0.001846 s  31256.8 Medges/s  ncc=1  all verified
+half CSR: 54054660 of 108109320 edges (50.0%), single-thread build 0.4151 s
+graph europe_osm: 50912018 nodes, 108109320 edges, avg deg 2.12, max deg 13
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.004235 s  (h2d 0.0148 s, d2h 0.0072 s, lo_build 0.3116 s)  ncc=1 ok
+run 1: 0.004210 s  25676.7 Medges/s  (h2d 0.0148 s, d2h 0.0072 s, lo_build 0.2931 s)  ncc=1 ok
+run 2: 0.004212 s  25664.8 Medges/s  (h2d 0.0148 s, d2h 0.0072 s, lo_build 0.3587 s)  ncc=1 ok
+run 3: 0.004230 s  25560.4 Medges/s  (h2d 0.0148 s, d2h 0.0072 s, lo_build 0.3770 s)  ncc=1 ok
+run 4: 0.004196 s  25765.4 Medges/s  (h2d 0.0148 s, d2h 0.0072 s, lo_build 0.2934 s)  ncc=1 ok
+run 5: 0.004209 s  25682.6 Medges/s  (h2d 0.0148 s, d2h 0.0072 s, lo_build 0.2930 s)  ncc=1 ok
+median: 0.004210 s  25676.7 Medges/s  ncc=1  all verified
+half CSR: 50331601 of 100663202 edges (50.0%), single-thread build 0.2858 s
+graph delaunay_n24: 16777216 nodes, 100663202 edges, avg deg 6.00, max deg 26
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.002559 s  (h2d 0.0095 s, d2h 0.0024 s, lo_build 0.1805 s)  ncc=1 ok
+run 1: 0.002607 s  38610.2 Medges/s  (h2d 0.0095 s, d2h 0.0024 s, lo_build 0.1917 s)  ncc=1 ok
+run 2: 0.002567 s  39208.8 Medges/s  (h2d 0.0095 s, d2h 0.0024 s, lo_build 0.1984 s)  ncc=1 ok
+run 3: 0.002588 s  38894.7 Medges/s  (h2d 0.0095 s, d2h 0.0024 s, lo_build 0.1814 s)  ncc=1 ok
+run 4: 0.002567 s  39211.3 Medges/s  (h2d 0.0095 s, d2h 0.0024 s, lo_build 0.1808 s)  ncc=1 ok
+run 5: 0.002585 s  38947.7 Medges/s  (h2d 0.0095 s, d2h 0.0024 s, lo_build 0.2443 s)  ncc=1 ok
+median: 0.002585 s  38947.7 Medges/s  ncc=1  all verified
+half CSR: 33554423 of 67108846 edges (50.0%), single-thread build 0.1364 s
+graph r4-2e23.sym: 8388608 nodes, 67108846 edges, avg deg 8.00, max deg 26
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000855 s  (h2d 0.0059 s, d2h 0.0012 s, lo_build 0.0873 s)  ncc=1 ok
+run 1: 0.000933 s  71921.2 Medges/s  (h2d 0.0059 s, d2h 0.0012 s, lo_build 0.0872 s)  ncc=1 ok
+run 2: 0.000905 s  74190.8 Medges/s  (h2d 0.0059 s, d2h 0.0012 s, lo_build 0.0874 s)  ncc=1 ok
+run 3: 0.000843 s  79570.2 Medges/s  (h2d 0.0059 s, d2h 0.0012 s, lo_build 0.0875 s)  ncc=1 ok
+run 4: 0.000906 s  74052.0 Medges/s  (h2d 0.0060 s, d2h 0.0012 s, lo_build 0.0878 s)  ncc=1 ok
+run 5: 0.000852 s  78778.1 Medges/s  (h2d 0.0059 s, d2h 0.0012 s, lo_build 0.0869 s)  ncc=1 ok
+median: 0.000905 s  74190.8 Medges/s  ncc=1  all verified
+half CSR: 32830407 of 65660814 edges (50.0%), single-thread build 0.0929 s
+graph rmat22.sym: 4194304 nodes, 65660814 edges, avg deg 15.65, max deg 3687
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.001064 s  (h2d 0.0053 s, d2h 0.0006 s, lo_build 0.0631 s)  ncc=428640 ok
+run 1: 0.001066 s  61574.3 Medges/s  (h2d 0.0053 s, d2h 0.0006 s, lo_build 0.0641 s)  ncc=428640 ok
+run 2: 0.001032 s  63595.2 Medges/s  (h2d 0.0052 s, d2h 0.0006 s, lo_build 0.0640 s)  ncc=428640 ok
+run 3: 0.001084 s  60574.5 Medges/s  (h2d 0.0053 s, d2h 0.0006 s, lo_build 0.0643 s)  ncc=428640 ok
+run 4: 0.001057 s  62092.2 Medges/s  (h2d 0.0053 s, d2h 0.0006 s, lo_build 0.0646 s)  ncc=428640 ok
+run 5: 0.001050 s  62516.0 Medges/s  (h2d 0.0053 s, d2h 0.0006 s, lo_build 0.0650 s)  ncc=428640 ok
+median: 0.001057 s  62092.2 Medges/s  ncc=428640  all verified
+half CSR: 91040932 of 182081864 edges (50.0%), single-thread build 0.1163 s
+graph kron_g500-logn21: 2097152 nodes, 182081864 edges, avg deg 86.82, max deg 213904
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.001708 s  (h2d 0.0131 s, d2h 0.0003 s, lo_build 0.0912 s)  ncc=553159 ok
+run 1: 0.001735 s  104928.4 Medges/s  (h2d 0.0131 s, d2h 0.0003 s, lo_build 0.0912 s)  ncc=553159 ok
+run 2: 0.001701 s  107034.4 Medges/s  (h2d 0.0131 s, d2h 0.0003 s, lo_build 0.0916 s)  ncc=553159 ok
+run 3: 0.001724 s  105641.4 Medges/s  (h2d 0.0216 s, d2h 0.0003 s, lo_build 0.0919 s)  ncc=553159 ok
+run 4: 0.001742 s  104517.9 Medges/s  (h2d 0.0132 s, d2h 0.0003 s, lo_build 0.1218 s)  ncc=553159 ok
+run 5: 0.001751 s  104005.9 Medges/s  (h2d 0.0131 s, d2h 0.0003 s, lo_build 0.0917 s)  ncc=553159 ok
+median: 0.001735 s  104928.4 Medges/s  ncc=553159  all verified
+half CSR: 42851237 of 85702474 edges (50.0%), single-thread build 0.1202 s
+graph soc-LiveJournal1: 4847571 nodes, 85702474 edges, avg deg 17.68, max deg 20333
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.001244 s  (h2d 0.0068 s, d2h 0.0007 s, lo_build 0.0923 s)  ncc=1876 ok
+run 1: 0.001246 s  68790.0 Medges/s  (h2d 0.0068 s, d2h 0.0007 s, lo_build 0.0914 s)  ncc=1876 ok
+run 2: 0.001252 s  68440.2 Medges/s  (h2d 0.0068 s, d2h 0.0007 s, lo_build 0.0916 s)  ncc=1876 ok
+run 3: 0.001241 s  69036.5 Medges/s  (h2d 0.0068 s, d2h 0.0007 s, lo_build 0.0915 s)  ncc=1876 ok
+run 4: 0.001244 s  68890.9 Medges/s  (h2d 0.0068 s, d2h 0.0007 s, lo_build 0.0912 s)  ncc=1876 ok
+run 5: 0.001261 s  67983.3 Medges/s  (h2d 0.0068 s, d2h 0.0007 s, lo_build 0.1422 s)  ncc=1876 ok
+median: 0.001246 s  68790.0 Medges/s  ncc=1876  all verified
+half CSR: 13591473 of 27182946 edges (50.0%), single-thread build 0.0279 s
+graph in-2004: 1382908 nodes, 27182946 edges, avg deg 19.66, max deg 21869
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000248 s  (h2d 0.0021 s, d2h 0.0002 s, lo_build 0.0182 s)  ncc=134 ok
+run 1: 0.000246 s  110435.1 Medges/s  (h2d 0.0023 s, d2h 0.0002 s, lo_build 0.0179 s)  ncc=134 ok
+run 2: 0.000238 s  114083.7 Medges/s  (h2d 0.0021 s, d2h 0.0002 s, lo_build 0.0179 s)  ncc=134 ok
+run 3: 0.000260 s  104459.8 Medges/s  (h2d 0.0021 s, d2h 0.0002 s, lo_build 0.0179 s)  ncc=134 ok
+run 4: 0.000241 s  112721.2 Medges/s  (h2d 0.0021 s, d2h 0.0002 s, lo_build 0.0179 s)  ncc=134 ok
+run 5: 0.000234 s  116126.7 Medges/s  (h2d 0.0021 s, d2h 0.0002 s, lo_build 0.0179 s)  ncc=134 ok
+median: 0.000241 s  112721.2 Medges/s  ncc=134  all verified
+half CSR: 261787258 of 523574516 edges (50.0%), single-thread build 0.4883 s
+graph uk-2002: 18520486 nodes, 523574516 edges, avg deg 28.27, max deg 194955
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.006260 s  (h2d 0.0395 s, d2h 0.0026 s, lo_build 0.3443 s)  ncc=38359 ok
+run 1: 0.006359 s  82341.3 Medges/s  (h2d 0.0395 s, d2h 0.0026 s, lo_build 0.3859 s)  ncc=38359 ok
+run 2: 0.006322 s  82819.3 Medges/s  (h2d 0.0395 s, d2h 0.0026 s, lo_build 0.4801 s)  ncc=38359 ok
+run 3: 0.006242 s  83875.6 Medges/s  (h2d 0.0395 s, d2h 0.0026 s, lo_build 0.3967 s)  ncc=38359 ok
+run 4: 0.006277 s  83406.6 Medges/s  (h2d 0.0395 s, d2h 0.0026 s, lo_build 0.4010 s)  ncc=38359 ok
+run 5: 0.006327 s  82755.2 Medges/s  (h2d 0.0395 s, d2h 0.0026 s, lo_build 0.4947 s)  ncc=38359 ok
+median: 0.006322 s  82819.3 Medges/s  ncc=38359  all verified
+half CSR: 16518947 of 33037894 edges (50.0%), single-thread build 0.0611 s
+graph cit-Patents: 3774768 nodes, 33037894 edges, avg deg 8.75, max deg 793
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000999 s  (h2d 0.0029 s, d2h 0.0005 s, lo_build 0.0470 s)  ncc=3627 ok
+run 1: 0.000971 s  34010.9 Medges/s  (h2d 0.0029 s, d2h 0.0005 s, lo_build 0.0470 s)  ncc=3627 ok
+run 2: 0.001086 s  30414.9 Medges/s  (h2d 0.0029 s, d2h 0.0005 s, lo_build 0.0470 s)  ncc=3627 ok
+run 3: 0.000887 s  37239.7 Medges/s  (h2d 0.0029 s, d2h 0.0005 s, lo_build 0.0469 s)  ncc=3627 ok
+run 4: 0.001070 s  30873.3 Medges/s  (h2d 0.0029 s, d2h 0.0005 s, lo_build 0.0469 s)  ncc=3627 ok
+run 5: 0.001058 s  31234.8 Medges/s  (h2d 0.0029 s, d2h 0.0005 s, lo_build 0.0469 s)  ncc=3627 ok
+median: 0.001058 s  31234.8 Medges/s  ncc=3627  all verified
+half CSR: 11095298 of 22190596 edges (50.0%), single-thread build 0.0326 s
+graph as-skitter: 1696415 nodes, 22190596 edges, avg deg 13.08, max deg 35455
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000256 s  (h2d 0.0018 s, d2h 0.0003 s, lo_build 0.0244 s)  ncc=756 ok
+run 1: 0.000249 s  88984.5 Medges/s  (h2d 0.0018 s, d2h 0.0002 s, lo_build 0.0239 s)  ncc=756 ok
+run 2: 0.000251 s  88282.1 Medges/s  (h2d 0.0018 s, d2h 0.0002 s, lo_build 0.0241 s)  ncc=756 ok
+run 3: 0.000249 s  89236.4 Medges/s  (h2d 0.0018 s, d2h 0.0002 s, lo_build 0.0239 s)  ncc=756 ok
+run 4: 0.000248 s  89628.6 Medges/s  (h2d 0.0018 s, d2h 0.0003 s, lo_build 0.0239 s)  ncc=756 ok
+run 5: 0.000250 s  88836.3 Medges/s  (h2d 0.0018 s, d2h 0.0002 s, lo_build 0.0239 s)  ncc=756 ok
+median: 0.000249 s  88984.5 Medges/s  ncc=756  all verified
+=== 2026-12-16T20:11:56+00:00 host=gpu4 bin=gpu/bin/ecl_cc_bench variant=half-sample2-dir extra=-H -T 2 -k 2 -m dir CUDA_VISIBLE_DEVICES=0
+half CSR: 2095104 of 4190208 edges (50.0%), single-thread build 0.0131 s
+graph 2d-2e20.sym: 1048576 nodes, 4190208 edges, avg deg 4.00, max deg 4
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000259 s  (h2d 0.0005 s, d2h 0.0002 s, lo_build 0.0086 s)  ncc=1 ok
+run 1: 0.000209 s  20046.5 Medges/s  (h2d 0.0005 s, d2h 0.0002 s, lo_build 0.0086 s)  ncc=1 ok
+run 2: 0.000209 s  20089.6 Medges/s  (h2d 0.0005 s, d2h 0.0002 s, lo_build 0.0085 s)  ncc=1 ok
+run 3: 0.000218 s  19183.1 Medges/s  (h2d 0.0005 s, d2h 0.0002 s, lo_build 0.0086 s)  ncc=1 ok
+run 4: 0.000204 s  20504.9 Medges/s  (h2d 0.0005 s, d2h 0.0002 s, lo_build 0.0086 s)  ncc=1 ok
+run 5: 0.000215 s  19477.0 Medges/s  (h2d 0.0005 s, d2h 0.0002 s, lo_build 0.0085 s)  ncc=1 ok
+median: 0.000209 s  20046.5 Medges/s  ncc=1  all verified
+half CSR: 28854312 of 57708624 edges (50.0%), single-thread build 0.3081 s
+graph USA-road-d.USA: 23947347 nodes, 57708624 edges, avg deg 2.41, max deg 9
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.002438 s  (h2d 0.0075 s, d2h 0.0034 s, lo_build 0.1989 s)  ncc=1 ok
+run 1: 0.002411 s  23939.3 Medges/s  (h2d 0.0075 s, d2h 0.0034 s, lo_build 0.1986 s)  ncc=1 ok
+run 2: 0.002401 s  24035.0 Medges/s  (h2d 0.0075 s, d2h 0.0034 s, lo_build 0.2288 s)  ncc=1 ok
+run 3: 0.002408 s  23962.5 Medges/s  (h2d 0.0075 s, d2h 0.0034 s, lo_build 0.1993 s)  ncc=1 ok
+run 4: 0.002455 s  23502.2 Medges/s  (h2d 0.0075 s, d2h 0.0034 s, lo_build 0.2186 s)  ncc=1 ok
+run 5: 0.002528 s  22828.1 Medges/s  (h2d 0.0075 s, d2h 0.0034 s, lo_build 0.2423 s)  ncc=1 ok
+median: 0.002411 s  23939.3 Medges/s  ncc=1  all verified
+half CSR: 54054660 of 108109320 edges (50.0%), single-thread build 0.4139 s
+graph europe_osm: 50912018 nodes, 108109320 edges, avg deg 2.12, max deg 13
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.004052 s  (h2d 0.0148 s, d2h 0.0072 s, lo_build 0.2999 s)  ncc=1 ok
+run 1: 0.003986 s  27121.9 Medges/s  (h2d 0.0148 s, d2h 0.0072 s, lo_build 0.3080 s)  ncc=1 ok
+run 2: 0.003994 s  27064.6 Medges/s  (h2d 0.0148 s, d2h 0.0072 s, lo_build 0.3342 s)  ncc=1 ok
+run 3: 0.003995 s  27062.8 Medges/s  (h2d 0.0148 s, d2h 0.0072 s, lo_build 0.3560 s)  ncc=1 ok
+run 4: 0.004039 s  26768.9 Medges/s  (h2d 0.0148 s, d2h 0.0072 s, lo_build 0.3377 s)  ncc=1 ok
+run 5: 0.004025 s  26862.7 Medges/s  (h2d 0.0148 s, d2h 0.0072 s, lo_build 0.3006 s)  ncc=1 ok
+median: 0.003995 s  27062.8 Medges/s  ncc=1  all verified
+half CSR: 50331601 of 100663202 edges (50.0%), single-thread build 0.2881 s
+graph delaunay_n24: 16777216 nodes, 100663202 edges, avg deg 6.00, max deg 26
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.001712 s  (h2d 0.0095 s, d2h 0.0024 s, lo_build 0.1809 s)  ncc=1 ok
+run 1: 0.001709 s  58910.9 Medges/s  (h2d 0.0095 s, d2h 0.0024 s, lo_build 0.1933 s)  ncc=1 ok
+run 2: 0.001715 s  58686.7 Medges/s  (h2d 0.0095 s, d2h 0.0024 s, lo_build 0.2067 s)  ncc=1 ok
+run 3: 0.001686 s  59715.0 Medges/s  (h2d 0.0096 s, d2h 0.0024 s, lo_build 0.1837 s)  ncc=1 ok
+run 4: 0.001705 s  59055.8 Medges/s  (h2d 0.0095 s, d2h 0.0024 s, lo_build 0.1794 s)  ncc=1 ok
+run 5: 0.001699 s  59258.3 Medges/s  (h2d 0.0095 s, d2h 0.0024 s, lo_build 0.2455 s)  ncc=1 ok
+median: 0.001705 s  59055.8 Medges/s  ncc=1  all verified
+half CSR: 33554423 of 67108846 edges (50.0%), single-thread build 0.1364 s
+graph r4-2e23.sym: 8388608 nodes, 67108846 edges, avg deg 8.00, max deg 26
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000879 s  (h2d 0.0059 s, d2h 0.0012 s, lo_build 0.0888 s)  ncc=1 ok
+run 1: 0.000833 s  80532.7 Medges/s  (h2d 0.0059 s, d2h 0.0012 s, lo_build 0.0877 s)  ncc=1 ok
+run 2: 0.000826 s  81278.6 Medges/s  (h2d 0.0059 s, d2h 0.0012 s, lo_build 0.0868 s)  ncc=1 ok
+run 3: 0.000794 s  84470.6 Medges/s  (h2d 0.0059 s, d2h 0.0012 s, lo_build 0.0869 s)  ncc=1 ok
+run 4: 0.000839 s  80031.7 Medges/s  (h2d 0.0059 s, d2h 0.0012 s, lo_build 0.0869 s)  ncc=1 ok
+run 5: 0.000852 s  78769.2 Medges/s  (h2d 0.0059 s, d2h 0.0012 s, lo_build 0.0881 s)  ncc=1 ok
+median: 0.000833 s  80532.7 Medges/s  ncc=1  all verified
+half CSR: 32830407 of 65660814 edges (50.0%), single-thread build 0.0948 s
+graph rmat22.sym: 4194304 nodes, 65660814 edges, avg deg 15.65, max deg 3687
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.001072 s  (h2d 0.0053 s, d2h 0.0006 s, lo_build 0.0646 s)  ncc=428640 ok
+run 1: 0.001057 s  62097.9 Medges/s  (h2d 0.0052 s, d2h 0.0006 s, lo_build 0.0638 s)  ncc=428640 ok
+run 2: 0.001091 s  60210.1 Medges/s  (h2d 0.0053 s, d2h 0.0006 s, lo_build 0.0638 s)  ncc=428640 ok
+run 3: 0.001051 s  62485.5 Medges/s  (h2d 0.0053 s, d2h 0.0006 s, lo_build 0.0641 s)  ncc=428640 ok
+run 4: 0.001068 s  61502.3 Medges/s  (h2d 0.0053 s, d2h 0.0006 s, lo_build 0.0637 s)  ncc=428640 ok
+run 5: 0.001058 s  62067.8 Medges/s  (h2d 0.0053 s, d2h 0.0006 s, lo_build 0.0639 s)  ncc=428640 ok
+median: 0.001058 s  62067.8 Medges/s  ncc=428640  all verified
+half CSR: 91040932 of 182081864 edges (50.0%), single-thread build 0.1164 s
+graph kron_g500-logn21: 2097152 nodes, 182081864 edges, avg deg 86.82, max deg 213904
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.001670 s  (h2d 0.0132 s, d2h 0.0003 s, lo_build 0.0922 s)  ncc=553159 ok
+run 1: 0.001630 s  111694.6 Medges/s  (h2d 0.0131 s, d2h 0.0003 s, lo_build 0.0920 s)  ncc=553159 ok
+run 2: 0.001607 s  113338.7 Medges/s  (h2d 0.0132 s, d2h 0.0003 s, lo_build 0.0919 s)  ncc=553159 ok
+run 3: 0.001628 s  111874.7 Medges/s  (h2d 0.0215 s, d2h 0.0003 s, lo_build 0.0912 s)  ncc=553159 ok
+run 4: 0.001610 s  113070.7 Medges/s  (h2d 0.0132 s, d2h 0.0003 s, lo_build 0.1215 s)  ncc=553159 ok
+run 5: 0.001626 s  112004.6 Medges/s  (h2d 0.0132 s, d2h 0.0003 s, lo_build 0.0922 s)  ncc=553159 ok
+median: 0.001626 s  112004.6 Medges/s  ncc=553159  all verified
+half CSR: 42851237 of 85702474 edges (50.0%), single-thread build 0.1212 s
+graph soc-LiveJournal1: 4847571 nodes, 85702474 edges, avg deg 17.68, max deg 20333
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.001055 s  (h2d 0.0068 s, d2h 0.0007 s, lo_build 0.0899 s)  ncc=1876 ok
+run 1: 0.001048 s  81749.7 Medges/s  (h2d 0.0068 s, d2h 0.0007 s, lo_build 0.0898 s)  ncc=1876 ok
+run 2: 0.001047 s  81849.6 Medges/s  (h2d 0.0068 s, d2h 0.0007 s, lo_build 0.0900 s)  ncc=1876 ok
+run 3: 0.001047 s  81889.7 Medges/s  (h2d 0.0068 s, d2h 0.0007 s, lo_build 0.0898 s)  ncc=1876 ok
+run 4: 0.001049 s  81707.3 Medges/s  (h2d 0.0068 s, d2h 0.0007 s, lo_build 0.0898 s)  ncc=1876 ok
+run 5: 0.001045 s  82037.7 Medges/s  (h2d 0.0068 s, d2h 0.0007 s, lo_build 0.0897 s)  ncc=1876 ok
+median: 0.001047 s  81849.6 Medges/s  ncc=1876  all verified
+half CSR: 13591473 of 27182946 edges (50.0%), single-thread build 0.0272 s
+graph in-2004: 1382908 nodes, 27182946 edges, avg deg 19.66, max deg 21869
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000318 s  (h2d 0.0022 s, d2h 0.0002 s, lo_build 0.0184 s)  ncc=134 ok
+run 1: 0.000256 s  106316.3 Medges/s  (h2d 0.0021 s, d2h 0.0002 s, lo_build 0.0178 s)  ncc=134 ok
+run 2: 0.000254 s  106824.3 Medges/s  (h2d 0.0022 s, d2h 0.0002 s, lo_build 0.0178 s)  ncc=134 ok
+run 3: 0.000253 s  107269.5 Medges/s  (h2d 0.0021 s, d2h 0.0002 s, lo_build 0.0178 s)  ncc=134 ok
+run 4: 0.000254 s  107161.2 Medges/s  (h2d 0.0021 s, d2h 0.0002 s, lo_build 0.0178 s)  ncc=134 ok
+run 5: 0.000252 s  107882.5 Medges/s  (h2d 0.0021 s, d2h 0.0002 s, lo_build 0.0179 s)  ncc=134 ok
+median: 0.000254 s  107161.2 Medges/s  ncc=134  all verified
+half CSR: 261787258 of 523574516 edges (50.0%), single-thread build 0.4848 s
+graph uk-2002: 18520486 nodes, 523574516 edges, avg deg 28.27, max deg 194955
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.006169 s  (h2d 0.0395 s, d2h 0.0026 s, lo_build 0.3446 s)  ncc=38359 ok
+run 1: 0.006209 s  84319.6 Medges/s  (h2d 0.0395 s, d2h 0.0026 s, lo_build 0.4472 s)  ncc=38359 ok
+run 2: 0.006226 s  84092.9 Medges/s  (h2d 0.0395 s, d2h 0.0026 s, lo_build 0.4757 s)  ncc=38359 ok
+run 3: 0.006202 s  84416.6 Medges/s  (h2d 0.0395 s, d2h 0.0026 s, lo_build 0.4038 s)  ncc=38359 ok
+run 4: 0.006220 s  84175.1 Medges/s  (h2d 0.0395 s, d2h 0.0026 s, lo_build 0.4063 s)  ncc=38359 ok
+run 5: 0.006209 s  84323.0 Medges/s  (h2d 0.0395 s, d2h 0.0026 s, lo_build 0.4193 s)  ncc=38359 ok
+median: 0.006209 s  84319.6 Medges/s  ncc=38359  all verified
+half CSR: 16518947 of 33037894 edges (50.0%), single-thread build 0.0627 s
+graph cit-Patents: 3774768 nodes, 33037894 edges, avg deg 8.75, max deg 793
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000955 s  (h2d 0.0029 s, d2h 0.0005 s, lo_build 0.0469 s)  ncc=3627 ok
+run 1: 0.000844 s  39131.1 Medges/s  (h2d 0.0029 s, d2h 0.0005 s, lo_build 0.0471 s)  ncc=3627 ok
+run 2: 0.000920 s  35892.0 Medges/s  (h2d 0.0029 s, d2h 0.0005 s, lo_build 0.0471 s)  ncc=3627 ok
+run 3: 0.000898 s  36771.5 Medges/s  (h2d 0.0029 s, d2h 0.0005 s, lo_build 0.0471 s)  ncc=3627 ok
+run 4: 0.000930 s  35537.5 Medges/s  (h2d 0.0029 s, d2h 0.0005 s, lo_build 0.0473 s)  ncc=3627 ok
+run 5: 0.000923 s  35809.9 Medges/s  (h2d 0.0029 s, d2h 0.0005 s, lo_build 0.0471 s)  ncc=3627 ok
+median: 0.000920 s  35892.0 Medges/s  ncc=3627  all verified
+half CSR: 11095298 of 22190596 edges (50.0%), single-thread build 0.0335 s
+graph as-skitter: 1696415 nodes, 22190596 edges, avg deg 13.08, max deg 35455
+sampling: k=2 mode=dir
+gpu NVIDIA GeForce RTX 5090: 170 SMs, 1536 threads/SM, blocks=1020 x 256, T_LOW=16 T_HIGH=352, host graph pinned
+warmup: 0.000261 s  (h2d 0.0019 s, d2h 0.0003 s, lo_build 0.0245 s)  ncc=756 ok
+run 1: 0.000194 s  114167.9 Medges/s  (h2d 0.0018 s, d2h 0.0002 s, lo_build 0.0239 s)  ncc=756 ok
+run 2: 0.000198 s  111847.8 Medges/s  (h2d 0.0018 s, d2h 0.0002 s, lo_build 0.0239 s)  ncc=756 ok
+run 3: 0.000196 s  113272.8 Medges/s  (h2d 0.0018 s, d2h 0.0002 s, lo_build 0.0240 s)  ncc=756 ok
+run 4: 0.000198 s  112137.1 Medges/s  (h2d 0.0018 s, d2h 0.0002 s, lo_build 0.0240 s)  ncc=756 ok
+run 5: 0.000200 s  110917.5 Medges/s  (h2d 0.0018 s, d2h 0.0002 s, lo_build 0.0240 s)  ncc=756 ok
+median: 0.000198 s  112137.1 Medges/s  ncc=756  all verified

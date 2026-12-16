@@ -46,6 +46,8 @@ Connected Components Implementation for GPUs. HPDC 2018, pp. 92-104.
 #include <vector>
 #include <string>
 #include <algorithm>
+#include <chrono>
+#include <omp.h>
 #include <cuda_runtime.h>
 #include "ECLgraph.h"
 
@@ -129,16 +131,20 @@ static inline __device__ void hook(int vstat, int ostat, int* const __restrict__
    Plain ECL-CC: only u < v (each undirected edge once).
    Sampled (Afforest-style, same rule as the CPU side): positions [0,k) were already
    handled by init/sampling, vertices in the giant component are skipped, and an edge
-   to a giant-component vertex must be handled by the non-giant endpoint. */
-template <bool SAMPLE>
-static __device__ __forceinline__ bool take_edge(const int v, const int u, const int pos, const int k, const unsigned char* const __restrict__ gflag)
+   to a giant-component vertex must be handled by the non-giant endpoint.
+   HALF (lower-triangle CSR, only u < v is stored, every edge exactly once): a giant vertex
+   can no longer be skipped, because its edges to non-giant vertices exist only in its own
+   list. Rule: giant v -> process u iff u is not giant; other v -> pos >= k or u is giant. */
+template <bool SAMPLE, bool HALF>
+static __device__ __forceinline__ bool take_edge(const int v, const int u, const int pos, const int k, const unsigned char* const __restrict__ gflag, const bool gv)
 {
+  if (SAMPLE && HALF) return gv ? !gflag[u] : ((pos >= k) || gflag[u]);
   if (SAMPLE) return ((u < v) && (pos >= k)) || gflag[u];
   return v > u;
 }
 
 /* process low-degree vertices at thread granularity and fill worklists */
-template <bool SAMPLE>
+template <bool SAMPLE, bool HALF>
 static __global__ __launch_bounds__(ThreadsPerBlock, 2048 / ThreadsPerBlock)
 void compute1(const int nodes, const int* const __restrict__ nidx, const int* const __restrict__ nlist, int* const __restrict__ nstat, int* const __restrict__ wl,
               const int k, const unsigned char* const __restrict__ gflag)
@@ -148,7 +154,9 @@ void compute1(const int nodes, const int* const __restrict__ nidx, const int* co
   for (int v = from; v < nodes; v += incr) {
     // plain: a vertex whose init label is itself has no smaller neighbour -> nothing to do
     // sampled: skip giant-component vertices; others must be visited (edges to giant)
-    if (SAMPLE ? !gflag[v] : (v != nstat[v])) {
+    // half + sampled: every vertex with a non-empty lower list must be visited
+    if (SAMPLE ? (HALF || !gflag[v]) : (v != nstat[v])) {
+      const bool gv = (SAMPLE && HALF) ? (bool)gflag[v] : false;
       const int beg = nidx[v];
       const int end = nidx[v + 1];
       int deg = end - beg;
@@ -164,7 +172,7 @@ void compute1(const int nodes, const int* const __restrict__ nidx, const int* co
         int vstat = representative(v, nstat);
         for (int i = beg; i < end; i++) {
           const int nli = nlist[i];
-          if (take_edge<SAMPLE>(v, nli, i - beg, k, gflag)) {
+          if (take_edge<SAMPLE, HALF>(v, nli, i - beg, k, gflag, gv)) {
             int ostat = representative(nli, nstat);
             hook(vstat, ostat, nstat);
           }
@@ -175,7 +183,7 @@ void compute1(const int nodes, const int* const __restrict__ nidx, const int* co
 }
 
 /* process medium-degree vertices at warp granularity */
-template <bool SAMPLE>
+template <bool SAMPLE, bool HALF>
 static __global__ __launch_bounds__(ThreadsPerBlock, 2048 / ThreadsPerBlock)
 void compute2(const int nodes, const int* const __restrict__ nidx, const int* const __restrict__ nlist, int* const __restrict__ nstat, const int* const __restrict__ wl,
               const int k, const unsigned char* const __restrict__ gflag)
@@ -188,9 +196,10 @@ void compute2(const int nodes, const int* const __restrict__ nidx, const int* co
     const int v = wl[idx];
     int vstat = representative(v, nstat);
     const int beg = nidx[v];
+    const bool gv = (SAMPLE && HALF) ? (bool)gflag[v] : false;
     for (int i = beg + lane; i < nidx[v + 1]; i += warpsize) {
       const int nli = nlist[i];
-      if (take_edge<SAMPLE>(v, nli, i - beg, k, gflag)) {
+      if (take_edge<SAMPLE, HALF>(v, nli, i - beg, k, gflag, gv)) {
         int ostat = representative(nli, nstat);
         hook(vstat, ostat, nstat);
       }
@@ -201,7 +210,7 @@ void compute2(const int nodes, const int* const __restrict__ nidx, const int* co
 }
 
 /* process high-degree vertices at block granularity */
-template <bool SAMPLE>
+template <bool SAMPLE, bool HALF>
 static __global__ __launch_bounds__(ThreadsPerBlock, 2048 / ThreadsPerBlock)
 void compute3(const int nodes, const int* const __restrict__ nidx, const int* const __restrict__ nlist, int* const __restrict__ nstat, const int* const __restrict__ wl,
               const int k, const unsigned char* const __restrict__ gflag)
@@ -217,9 +226,10 @@ void compute3(const int nodes, const int* const __restrict__ nidx, const int* co
     __syncthreads();
     int vstat = representative(v, nstat);
     const int beg = nidx[v];
+    const bool gv = (SAMPLE && HALF) ? (bool)gflag[v] : false;
     for (int i = beg + threadIdx.x; i < nidx[v + 1]; i += ThreadsPerBlock) {
       const int nli = nlist[i];
-      if (take_edge<SAMPLE>(v, nli, i - beg, k, gflag)) {
+      if (take_edge<SAMPLE, HALF>(v, nli, i - beg, k, gflag, gv)) {
         int ostat = representative(nli, nstat);
         hook(vstat, ostat, nstat);
       }
@@ -315,6 +325,51 @@ static void make_samples(const int n, std::vector<int>& s)
   }
 }
 
+/* ---------------- lower-triangle (half) CSR ---------------- */
+
+/* Adjacency lists are sorted ascending (checked at load), so the neighbours u < v of each
+   vertex are a prefix of its list: count it with a binary search, prefix-sum, then copy
+   the prefixes. Returns the number of lower edges. Runs with omp_get_max_threads(). */
+static long long build_lower(const ECLgraph& g, int* const lo_idx, int* const lo_list)
+{
+  const int n = g.nodes;
+  const int T = omp_get_max_threads();
+  std::vector<long long> part(T + 1, 0);
+  #pragma omp parallel num_threads(T)
+  {
+    const int t = omp_get_thread_num();
+    const int a = (int)((long long)n * t / T), b = (int)((long long)n * (t + 1) / T);
+    long long sum = 0;
+    for (int v = a; v < b; v++) {
+      const int* beg = g.nlist + g.nindex[v];
+      const int* end = g.nlist + g.nindex[v + 1];
+      const int d = (int)(std::lower_bound(beg, end, v) - beg);
+      lo_idx[v + 1] = d;
+      sum += d;
+    }
+    part[t + 1] = sum;
+    #pragma omp barrier
+    #pragma omp single
+    { for (int i = 0; i < T; i++) part[i + 1] += part[i]; lo_idx[0] = 0; }
+    long long run = part[t];
+    for (int v = a; v < b; v++) { run += lo_idx[v + 1]; lo_idx[v + 1] = (int)run; }
+    #pragma omp barrier
+    for (int v = a; v < b; v++) {
+      const int d = lo_idx[v + 1] - lo_idx[v];
+      if (d) memcpy(lo_list + lo_idx[v], g.nlist + g.nindex[v], (size_t)d * sizeof(int));
+    }
+  }
+  return part[T];
+}
+
+static bool lists_sorted(const ECLgraph& g)
+{
+  for (int v = 0; v < g.nodes; v++)
+    for (int i = g.nindex[v] + 1; i < g.nindex[v + 1]; i++)
+      if (g.nlist[i] < g.nlist[i - 1]) return false;
+  return true;
+}
+
 /* ---------------- reference: serial union-find, labels = min vertex ID ---------------- */
 
 static int uf_find(std::vector<int>& p, int x)
@@ -377,7 +432,8 @@ static void usage(const char* p)
   fprintf(stderr,
     "USAGE: %s graph.egr [-n name] [-o out.csv] [-v variant] [-r runs] [-w warmups]\n"
     "          [-d device_label] [-c ref_cache.bin] [-p (pinned host graph)]\n"
-    "          [-k K (Afforest-style sampling of K edges/vertex, 0=off)] [-m dir|both]\n", p);
+    "          [-k K (Afforest-style sampling of K edges/vertex, 0=off)] [-m dir|both]\n"
+    "          [-H (transfer only the lower-triangle CSR; implies -p)] [-T build_threads (default 8; this cluster allows only 2 CPUs per GPU job)]\n", p);
   exit(1);
 }
 
@@ -390,6 +446,8 @@ int main(int argc, char* argv[])
   int runs = 5, warm = 1;
   bool pinned = false;
   int K = 0, both = 0;
+  bool half = false;
+  int bthreads = 8;
   for (int i = 2; i < argc; i++) {
     if (!strcmp(argv[i], "-n") && i + 1 < argc) name = argv[++i];
     else if (!strcmp(argv[i], "-o") && i + 1 < argc) out = argv[++i];
@@ -399,6 +457,8 @@ int main(int argc, char* argv[])
     else if (!strcmp(argv[i], "-d") && i + 1 < argc) devlabel = argv[++i];
     else if (!strcmp(argv[i], "-c") && i + 1 < argc) cache = argv[++i];
     else if (!strcmp(argv[i], "-p")) pinned = true;
+    else if (!strcmp(argv[i], "-H")) { half = true; pinned = true; }
+    else if (!strcmp(argv[i], "-T") && i + 1 < argc) bthreads = atoi(argv[++i]);
     else if (!strcmp(argv[i], "-k") && i + 1 < argc) K = atoi(argv[++i]);
     else if (!strcmp(argv[i], "-m") && i + 1 < argc) { ++i; both = !strcmp(argv[i], "both"); }
     else usage(argv[0]);
@@ -415,9 +475,23 @@ int main(int argc, char* argv[])
   int maxdeg = 0;
   for (int v = 0; v < g.nodes; v++) maxdeg = std::max(maxdeg, g.nindex[v + 1] - g.nindex[v]);
 
+  if (half && both) { fprintf(stderr, "-H supports only -m dir sampling (the lower CSR has no upward edges)\n"); exit(1); }
+  if (half && !lists_sorted(g)) { fprintf(stderr, "-H needs sorted adjacency lists\n"); exit(1); }
   int* h_nidx = g.nindex;
   int* h_nlist = g.nlist;
-  if (pinned) {
+  long long lo_edges = g.edges;
+  double lo_build_1t = 0.0;
+  if (half) {
+    // pinned destination buffers (allocation not timed); the build itself is timed every run
+    CK(cudaMallocHost(&h_nidx, (size_t)(g.nodes + 1) * sizeof(int)));
+    CK(cudaMallocHost(&h_nlist, (size_t)g.edges * sizeof(int)));
+    omp_set_num_threads(1);
+    auto t0 = std::chrono::steady_clock::now();
+    lo_edges = build_lower(g, h_nidx, h_nlist);
+    lo_build_1t = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
+    omp_set_num_threads(bthreads);
+    printf("half CSR: %lld of %d edges (%.1f%%), single-thread build %.4f s\n", lo_edges, g.edges, 100.0 * lo_edges / g.edges, lo_build_1t);
+  } else if (pinned) {
     CK(cudaMallocHost(&h_nidx, (size_t)(g.nodes + 1) * sizeof(int)));
     CK(cudaMallocHost(&h_nlist, (size_t)g.edges * sizeof(int)));
     memcpy(h_nidx, g.nindex, (size_t)(g.nodes + 1) * sizeof(int));
@@ -480,12 +554,15 @@ int main(int argc, char* argv[])
   }
 
   CK(cudaFuncSetCacheConfig(init, cudaFuncCachePreferL1));
-  CK(cudaFuncSetCacheConfig(compute1<false>, cudaFuncCachePreferL1));
-  CK(cudaFuncSetCacheConfig(compute2<false>, cudaFuncCachePreferL1));
-  CK(cudaFuncSetCacheConfig(compute3<false>, cudaFuncCachePreferL1));
-  CK(cudaFuncSetCacheConfig(compute1<true>, cudaFuncCachePreferL1));
-  CK(cudaFuncSetCacheConfig(compute2<true>, cudaFuncCachePreferL1));
-  CK(cudaFuncSetCacheConfig(compute3<true>, cudaFuncCachePreferL1));
+  CK(cudaFuncSetCacheConfig(compute1<false, false>, cudaFuncCachePreferL1));
+  CK(cudaFuncSetCacheConfig(compute2<false, false>, cudaFuncCachePreferL1));
+  CK(cudaFuncSetCacheConfig(compute3<false, false>, cudaFuncCachePreferL1));
+  CK(cudaFuncSetCacheConfig(compute1<true, false>, cudaFuncCachePreferL1));
+  CK(cudaFuncSetCacheConfig(compute2<true, false>, cudaFuncCachePreferL1));
+  CK(cudaFuncSetCacheConfig(compute3<true, false>, cudaFuncCachePreferL1));
+  CK(cudaFuncSetCacheConfig(compute1<true, true>, cudaFuncCachePreferL1));
+  CK(cudaFuncSetCacheConfig(compute2<true, true>, cudaFuncCachePreferL1));
+  CK(cudaFuncSetCacheConfig(compute3<true, true>, cudaFuncCachePreferL1));
   CK(cudaFuncSetCacheConfig(flatten, cudaFuncCachePreferL1));
 
   std::vector<int> ref;
@@ -496,10 +573,17 @@ int main(int argc, char* argv[])
   std::vector<double> times;
   bool all_ok = true;
   for (int r = -warm; r < runs; r++) {
+    // half: rebuild the lower CSR on the host every run (timed separately, bthreads threads)
+    double lo_build = 0.0;
+    if (half) {
+      auto t0 = std::chrono::steady_clock::now();
+      build_lower(g, h_nidx, h_nlist);
+      lo_build = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
+    }
     // H2D graph transfer (re-done every run so transfer_s is per run)
     timer.start();
     CK(cudaMemcpy(nidx_d, h_nidx, (size_t)(g.nodes + 1) * sizeof(int), cudaMemcpyHostToDevice));
-    CK(cudaMemcpy(nlist_d, h_nlist, (size_t)g.edges * sizeof(int), cudaMemcpyHostToDevice));
+    CK(cudaMemcpy(nlist_d, h_nlist, (size_t)lo_edges * sizeof(int), cudaMemcpyHostToDevice));
     const double h2d = timer.stop();
     // poison labels so a run cannot reuse the previous result
     CK(cudaMemset(nstat_d, 0xff, (size_t)g.nodes * sizeof(int)));
@@ -512,13 +596,20 @@ int main(int argc, char* argv[])
       flatten<<<blocks, ThreadsPerBlock>>>(g.nodes, nidx_d, nlist_d, nstat_d);
       find_giant<<<1, 1024>>>(nstat_d, samples_d);
       mark_giant<<<blocks, ThreadsPerBlock>>>(g.nodes, nstat_d, gflag_d);
-      compute1<true><<<blocks, ThreadsPerBlock>>>(g.nodes, nidx_d, nlist_d, nstat_d, wl_d, K, gflag_d);
-      compute2<true><<<blocks, ThreadsPerBlock>>>(g.nodes, nidx_d, nlist_d, nstat_d, wl_d, K, gflag_d);
-      compute3<true><<<blocks, ThreadsPerBlock>>>(g.nodes, nidx_d, nlist_d, nstat_d, wl_d, K, gflag_d);
+      if (half) {
+        compute1<true, true><<<blocks, ThreadsPerBlock>>>(g.nodes, nidx_d, nlist_d, nstat_d, wl_d, K, gflag_d);
+        compute2<true, true><<<blocks, ThreadsPerBlock>>>(g.nodes, nidx_d, nlist_d, nstat_d, wl_d, K, gflag_d);
+        compute3<true, true><<<blocks, ThreadsPerBlock>>>(g.nodes, nidx_d, nlist_d, nstat_d, wl_d, K, gflag_d);
+      } else {
+        compute1<true, false><<<blocks, ThreadsPerBlock>>>(g.nodes, nidx_d, nlist_d, nstat_d, wl_d, K, gflag_d);
+        compute2<true, false><<<blocks, ThreadsPerBlock>>>(g.nodes, nidx_d, nlist_d, nstat_d, wl_d, K, gflag_d);
+        compute3<true, false><<<blocks, ThreadsPerBlock>>>(g.nodes, nidx_d, nlist_d, nstat_d, wl_d, K, gflag_d);
+      }
     } else {
-      compute1<false><<<blocks, ThreadsPerBlock>>>(g.nodes, nidx_d, nlist_d, nstat_d, wl_d, 0, NULL);
-      compute2<false><<<blocks, ThreadsPerBlock>>>(g.nodes, nidx_d, nlist_d, nstat_d, wl_d, 0, NULL);
-      compute3<false><<<blocks, ThreadsPerBlock>>>(g.nodes, nidx_d, nlist_d, nstat_d, wl_d, 0, NULL);
+      // also used unchanged for the half CSR (every stored edge has u < v)
+      compute1<false, false><<<blocks, ThreadsPerBlock>>>(g.nodes, nidx_d, nlist_d, nstat_d, wl_d, 0, NULL);
+      compute2<false, false><<<blocks, ThreadsPerBlock>>>(g.nodes, nidx_d, nlist_d, nstat_d, wl_d, 0, NULL);
+      compute3<false, false><<<blocks, ThreadsPerBlock>>>(g.nodes, nidx_d, nlist_d, nstat_d, wl_d, 0, NULL);
     }
     flatten<<<blocks, ThreadsPerBlock>>>(g.nodes, nidx_d, nlist_d, nstat_d);
     const double t = timer.stop();
@@ -538,16 +629,18 @@ int main(int argc, char* argv[])
     if (!ok) all_ok = false;
 
     if (r < 0) {
-      printf("warmup: %.6f s  (h2d %.4f s, d2h %.4f s)  ncc=%d %s\n", t, h2d, d2h, ncc, ok ? "ok" : "MISMATCH");
+      printf("warmup: %.6f s  (h2d %.4f s, d2h %.4f s, lo_build %.4f s)  ncc=%d %s\n", t, h2d, d2h, lo_build, ncc, ok ? "ok" : "MISMATCH");
       continue;
     }
     times.push_back(t);
-    printf("run %d: %.6f s  %.1f Medges/s  (h2d %.4f s, d2h %.4f s)  ncc=%d %s\n",
-           r + 1, t, g.edges / t / 1e6, h2d, d2h, ncc, ok ? "ok" : "MISMATCH");
+    printf("run %d: %.6f s  %.1f Medges/s  (h2d %.4f s, d2h %.4f s, lo_build %.4f s)  ncc=%d %s\n",
+           r + 1, t, g.edges / t / 1e6, h2d, d2h, lo_build, ncc, ok ? "ok" : "MISMATCH");
     if (fo) {
-      fprintf(fo, "gpu,%s,ecl-cc,%s,%s,%d,%d,%d,%d,%.6f,%.6f,%d,%d,h2d=%.6f;d2h=%.6f;tlow=%d;thigh=%d;maxdeg=%d;k=%d%s%s%s\n",
+      char halfnote[160] = "";
+      if (half) snprintf(halfnote, sizeof(halfnote), ";half;lo_edges=%lld;lo_build=%.6f;lo_build_threads=%d;lo_build_1t=%.6f", lo_edges, lo_build, bthreads, lo_build_1t);
+      fprintf(fo, "gpu,%s,ecl-cc,%s,%s,%d,%d,%d,%d,%.6f,%.6f,%d,%d,h2d=%.6f;d2h=%.6f;tlow=%d;thigh=%d;maxdeg=%d;k=%d%s%s%s%s\n",
               devlabel.c_str(), variant.c_str(), name.c_str(), g.nodes, g.edges, ThreadsPerBlock, r + 1,
-              t, h2d + d2h, ncc, ok, h2d, d2h, T_LOW, T_HIGH, maxdeg, K, (K > 0) ? (both ? ";both" : ";dir") : "", pinned ? ";pinned" : "", ok ? "" : ";bad_labels");
+              t, h2d + d2h, ncc, ok, h2d, d2h, T_LOW, T_HIGH, maxdeg, K, (K > 0) ? (both ? ";both" : ";dir") : "", pinned ? ";pinned" : "", halfnote, ok ? "" : ";bad_labels");
     }
   }
   std::vector<double> s = times;

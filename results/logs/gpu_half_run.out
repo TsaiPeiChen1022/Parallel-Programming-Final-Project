@@ -1,0 +1,144 @@
+graph internet: 124651 nodes, 387240 edges, avg deg 3.11, max deg 151
+median: 0.000051 s  7525.7 Medges/s  ncc=1  all verified
+graph rmat16.sym: 65536 nodes, 967866 edges, avg deg 14.77, max deg 569
+median: 0.000078 s  12335.2 Medges/s  ncc=3900  all verified
+graph USA-road-d.NY: 264346 nodes, 730100 edges, avg deg 2.76, max deg 8
+median: 0.000040 s  18093.3 Medges/s  ncc=1  all verified
+graph citationCiteseer: 268495 nodes, 2313294 edges, avg deg 8.62, max deg 1318
+median: 0.000196 s  11789.0 Medges/s  ncc=1  all verified
+graph amazon0601: 403394 nodes, 4886816 edges, avg deg 12.11, max deg 2752
+median: 0.000725 s  6742.0 Medges/s  ncc=7  all verified
+graph coPapersDBLP: 540486 nodes, 30491458 edges, avg deg 56.41, max deg 3299
+median: 0.000359 s  84955.3 Medges/s  ncc=1  all verified
+graph internet: 124651 nodes, 387240 edges, avg deg 3.11, max deg 151
+median: 0.000059 s  6520.1 Medges/s  ncc=1  all verified
+graph rmat16.sym: 65536 nodes, 967866 edges, avg deg 14.77, max deg 569
+median: 0.000088 s  10982.5 Medges/s  ncc=3900  all verified
+graph USA-road-d.NY: 264346 nodes, 730100 edges, avg deg 2.76, max deg 8
+median: 0.000052 s  14066.4 Medges/s  ncc=1  all verified
+graph citationCiteseer: 268495 nodes, 2313294 edges, avg deg 8.62, max deg 1318
+median: 0.000181 s  12747.4 Medges/s  ncc=1  all verified
+graph amazon0601: 403394 nodes, 4886816 edges, avg deg 12.11, max deg 2752
+median: 0.000270 s  18079.0 Medges/s  ncc=7  all verified
+graph coPapersDBLP: 540486 nodes, 30491458 edges, avg deg 56.41, max deg 3299
+median: 0.000263 s  116145.5 Medges/s  ncc=1  all verified
+graph 2d-2e20.sym: 1048576 nodes, 4190208 edges, avg deg 4.00, max deg 4
+median: 0.000300 s  13956.9 Medges/s  ncc=1  all verified
+graph USA-road-d.USA: 23947347 nodes, 57708624 edges, avg deg 2.41, max deg 9
+median: 0.002121 s  27202.2 Medges/s  ncc=1  all verified
+graph europe_osm: 50912018 nodes, 108109320 edges, avg deg 2.12, max deg 13
+median: 0.004876 s  22171.1 Medges/s  ncc=1  all verified
+graph delaunay_n24: 16777216 nodes, 100663202 edges, avg deg 6.00, max deg 26
+median: 0.002443 s  41196.5 Medges/s  ncc=1  all verified
+graph r4-2e23.sym: 8388608 nodes, 67108846 edges, avg deg 8.00, max deg 26
+median: 0.001259 s  53282.6 Medges/s  ncc=1  all verified
+graph rmat22.sym: 4194304 nodes, 65660814 edges, avg deg 15.65, max deg 3687
+median: 0.001426 s  46061.5 Medges/s  ncc=428640  all verified
+graph kron_g500-logn21: 2097152 nodes, 182081864 edges, avg deg 86.82, max deg 213904
+median: 0.002259 s  80614.0 Medges/s  ncc=553159  all verified
+graph soc-LiveJournal1: 4847571 nodes, 85702474 edges, avg deg 17.68, max deg 20333
+median: 0.001640 s  52269.8 Medges/s  ncc=1876  all verified
+graph in-2004: 1382908 nodes, 27182946 edges, avg deg 19.66, max deg 21869
+median: 0.000415 s  65454.4 Medges/s  ncc=134  all verified
+graph uk-2002: 18520486 nodes, 523574516 edges, avg deg 28.27, max deg 194955
+median: 0.008518 s  61469.5 Medges/s  ncc=38359  all verified
+graph cit-Patents: 3774768 nodes, 33037894 edges, avg deg 8.75, max deg 793
+median: 0.001269 s  26034.1 Medges/s  ncc=3627  all verified
+graph as-skitter: 1696415 nodes, 22190596 edges, avg deg 13.08, max deg 35455
+median: 0.000381 s  58273.6 Medges/s  ncc=756  all verified
+graph 2d-2e20.sym: 1048576 nodes, 4190208 edges, avg deg 4.00, max deg 4
+median: 0.000200 s  20991.3 Medges/s  ncc=1  all verified
+graph USA-road-d.USA: 23947347 nodes, 57708624 edges, avg deg 2.41, max deg 9
+median: 0.002224 s  25952.6 Medges/s  ncc=1  all verified
+graph europe_osm: 50912018 nodes, 108109320 edges, avg deg 2.12, max deg 13
+median: 0.003752 s  28817.2 Medges/s  ncc=1  all verified
+graph delaunay_n24: 16777216 nodes, 100663202 edges, avg deg 6.00, max deg 26
+median: 0.001187 s  84797.3 Medges/s  ncc=1  all verified
+graph r4-2e23.sym: 8388608 nodes, 67108846 edges, avg deg 8.00, max deg 26
+median: 0.000606 s  110813.8 Medges/s  ncc=1  all verified
+graph rmat22.sym: 4194304 nodes, 65660814 edges, avg deg 15.65, max deg 3687
+median: 0.000378 s  173566.3 Medges/s  ncc=428640  all verified
+graph kron_g500-logn21: 2097152 nodes, 182081864 edges, avg deg 86.82, max deg 213904
+median: 0.000565 s  322492.5 Medges/s  ncc=553159  all verified
+graph soc-LiveJournal1: 4847571 nodes, 85702474 edges, avg deg 17.68, max deg 20333
+median: 0.000290 s  295411.7 Medges/s  ncc=1876  all verified
+graph in-2004: 1382908 nodes, 27182946 edges, avg deg 19.66, max deg 21869
+median: 0.000292 s  93061.7 Medges/s  ncc=134  all verified
+graph uk-2002: 18520486 nodes, 523574516 edges, avg deg 28.27, max deg 194955
+median: 0.003029 s  172852.6 Medges/s  ncc=38359  all verified
+graph cit-Patents: 3774768 nodes, 33037894 edges, avg deg 8.75, max deg 793
+median: 0.000932 s  35444.7 Medges/s  ncc=3627  all verified
+graph as-skitter: 1696415 nodes, 22190596 edges, avg deg 13.08, max deg 35455
+median: 0.000084 s  264476.0 Medges/s  ncc=756  all verified
+graph 2d-2e20.sym: 1048576 nodes, 4190208 edges, avg deg 4.00, max deg 4
+median: 0.000266 s  15723.3 Medges/s  ncc=1  all verified
+graph USA-road-d.USA: 23947347 nodes, 57708624 edges, avg deg 2.41, max deg 9
+median: 0.002173 s  26562.3 Medges/s  ncc=1  all verified
+graph europe_osm: 50912018 nodes, 108109320 edges, avg deg 2.12, max deg 13
+median: 0.003993 s  27075.4 Medges/s  ncc=1  all verified
+graph delaunay_n24: 16777216 nodes, 100663202 edges, avg deg 6.00, max deg 26
+median: 0.001199 s  83937.5 Medges/s  ncc=1  all verified
+graph r4-2e23.sym: 8388608 nodes, 67108846 edges, avg deg 8.00, max deg 26
+median: 0.000600 s  111818.3 Medges/s  ncc=1  all verified
+graph rmat22.sym: 4194304 nodes, 65660814 edges, avg deg 15.65, max deg 3687
+median: 0.000418 s  157017.2 Medges/s  ncc=428640  all verified
+graph kron_g500-logn21: 2097152 nodes, 182081864 edges, avg deg 86.82, max deg 213904
+median: 0.000576 s  316342.8 Medges/s  ncc=553159  all verified
+graph soc-LiveJournal1: 4847571 nodes, 85702474 edges, avg deg 17.68, max deg 20333
+median: 0.000348 s  246135.7 Medges/s  ncc=1876  all verified
+graph in-2004: 1382908 nodes, 27182946 edges, avg deg 19.66, max deg 21869
+median: 0.000265 s  102580.3 Medges/s  ncc=134  all verified
+graph uk-2002: 18520486 nodes, 523574516 edges, avg deg 28.27, max deg 194955
+median: 0.002202 s  237725.6 Medges/s  ncc=38359  all verified
+graph cit-Patents: 3774768 nodes, 33037894 edges, avg deg 8.75, max deg 793
+median: 0.000374 s  88378.2 Medges/s  ncc=3627  all verified
+graph as-skitter: 1696415 nodes, 22190596 edges, avg deg 13.08, max deg 35455
+median: 0.000084 s  263972.6 Medges/s  ncc=756  all verified
+graph 2d-2e20.sym: 1048576 nodes, 4190208 edges, avg deg 4.00, max deg 4
+median: 0.000322 s  12994.3 Medges/s  ncc=1  all verified
+graph USA-road-d.USA: 23947347 nodes, 57708624 edges, avg deg 2.41, max deg 9
+median: 0.001846 s  31256.8 Medges/s  ncc=1  all verified
+graph europe_osm: 50912018 nodes, 108109320 edges, avg deg 2.12, max deg 13
+median: 0.004210 s  25676.7 Medges/s  ncc=1  all verified
+graph delaunay_n24: 16777216 nodes, 100663202 edges, avg deg 6.00, max deg 26
+median: 0.002585 s  38947.7 Medges/s  ncc=1  all verified
+graph r4-2e23.sym: 8388608 nodes, 67108846 edges, avg deg 8.00, max deg 26
+median: 0.000905 s  74190.8 Medges/s  ncc=1  all verified
+graph rmat22.sym: 4194304 nodes, 65660814 edges, avg deg 15.65, max deg 3687
+median: 0.001057 s  62092.2 Medges/s  ncc=428640  all verified
+graph kron_g500-logn21: 2097152 nodes, 182081864 edges, avg deg 86.82, max deg 213904
+median: 0.001735 s  104928.4 Medges/s  ncc=553159  all verified
+graph soc-LiveJournal1: 4847571 nodes, 85702474 edges, avg deg 17.68, max deg 20333
+median: 0.001246 s  68790.0 Medges/s  ncc=1876  all verified
+graph in-2004: 1382908 nodes, 27182946 edges, avg deg 19.66, max deg 21869
+median: 0.000241 s  112721.2 Medges/s  ncc=134  all verified
+graph uk-2002: 18520486 nodes, 523574516 edges, avg deg 28.27, max deg 194955
+median: 0.006322 s  82819.3 Medges/s  ncc=38359  all verified
+graph cit-Patents: 3774768 nodes, 33037894 edges, avg deg 8.75, max deg 793
+median: 0.001058 s  31234.8 Medges/s  ncc=3627  all verified
+graph as-skitter: 1696415 nodes, 22190596 edges, avg deg 13.08, max deg 35455
+median: 0.000249 s  88984.5 Medges/s  ncc=756  all verified
+graph 2d-2e20.sym: 1048576 nodes, 4190208 edges, avg deg 4.00, max deg 4
+median: 0.000209 s  20046.5 Medges/s  ncc=1  all verified
+graph USA-road-d.USA: 23947347 nodes, 57708624 edges, avg deg 2.41, max deg 9
+median: 0.002411 s  23939.3 Medges/s  ncc=1  all verified
+graph europe_osm: 50912018 nodes, 108109320 edges, avg deg 2.12, max deg 13
+median: 0.003995 s  27062.8 Medges/s  ncc=1  all verified
+graph delaunay_n24: 16777216 nodes, 100663202 edges, avg deg 6.00, max deg 26
+median: 0.001705 s  59055.8 Medges/s  ncc=1  all verified
+graph r4-2e23.sym: 8388608 nodes, 67108846 edges, avg deg 8.00, max deg 26
+median: 0.000833 s  80532.7 Medges/s  ncc=1  all verified
+graph rmat22.sym: 4194304 nodes, 65660814 edges, avg deg 15.65, max deg 3687
+median: 0.001058 s  62067.8 Medges/s  ncc=428640  all verified
+graph kron_g500-logn21: 2097152 nodes, 182081864 edges, avg deg 86.82, max deg 213904
+median: 0.001626 s  112004.6 Medges/s  ncc=553159  all verified
+graph soc-LiveJournal1: 4847571 nodes, 85702474 edges, avg deg 17.68, max deg 20333
+median: 0.001047 s  81849.6 Medges/s  ncc=1876  all verified
+graph in-2004: 1382908 nodes, 27182946 edges, avg deg 19.66, max deg 21869
+median: 0.000254 s  107161.2 Medges/s  ncc=134  all verified
+graph uk-2002: 18520486 nodes, 523574516 edges, avg deg 28.27, max deg 194955
+median: 0.006209 s  84319.6 Medges/s  ncc=38359  all verified
+graph cit-Patents: 3774768 nodes, 33037894 edges, avg deg 8.75, max deg 793
+median: 0.000920 s  35892.0 Medges/s  ncc=3627  all verified
+graph as-skitter: 1696415 nodes, 22190596 edges, avg deg 13.08, max deg 35455
+median: 0.000198 s  112137.1 Medges/s  ncc=756  all verified
