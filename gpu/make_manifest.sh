@@ -1,5 +1,5 @@
 #!/bin/bash
-# Write results/graphs_manifest.csv: where each .egr came from, its size, header and md5.
+# Write results/gpu_graphs_manifest.csv: where each .egr came from, its size, header and md5.
 cd "$(dirname "$0")/.."
 ECL=https://userweb.cs.txstate.edu/~burtscher/research/ECLgraph
 SS=https://suitesparse-collection-website.herokuapp.com/MM

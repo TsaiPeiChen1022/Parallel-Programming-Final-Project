@@ -14,9 +14,10 @@ GRAPHS = ["2d-2e20.sym", "USA-road-d.USA", "europe_osm", "delaunay_n24", "r4-2e2
           "kron_g500-logn21", "soc-LiveJournal1", "in-2004", "uk-2002", "cit-Patents", "as-skitter"]
 
 # CPU 8-thread medians (ms) reported by the CPU session: original ECL-CC OpenMP / CPU-optimised / Afforest
+# (r4-2e23 / rmat22: CPU rerun on the ECL-site .egr files, same md5 as the GPU side; cpu_algos.csv names *-ecl)
 CPU_MS = {
     "USA-road-d.USA": (80.5, 82.4, 76.5), "europe_osm": (123.6, 110.0, 143.4), "delaunay_n24": (63.1, 51.3, 49.8),
-    "r4-2e23.sym": (72.5, 41.0, 81.0), "rmat22.sym": (25.4, 20.3, 20.7), "kron_g500-logn21": (34.5, 12.6, 15.3),
+    "r4-2e23.sym": (59.0, 31.6, 23.8), "rmat22.sym": (32.7, 24.2, 26.1), "kron_g500-logn21": (34.5, 12.6, 15.3),
     "soc-LiveJournal1": (34.2, 17.8, 17.0), "in-2004": (6.0, 5.3, 3.9), "uk-2002": (101.7, 90.6, 72.3),
     "cit-Patents": (24.7, 27.6, 29.6), "as-skitter": (8.4, 4.3, 3.0), "2d-2e20.sym": (2.7, 1.1, 1.3),
 }

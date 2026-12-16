@@ -40,8 +40,8 @@ CSV：`results/gpu_smallgraphs.csv`（6 張小圖的正確性檢查，baseline�
 | USA-road-d.USA | 1 | **2.135** | 2.234 | 2.182 | 1.00× | 76.5 | 35.8× |
 | europe_osm | 1 | 4.880 | **3.702** | 3.997 | 1.32× | 110.0 | 29.7× |
 | delaunay_n24 | 1 | 2.467 | **1.191** | **1.191** | 2.07× | 49.8 | 41.8× |
-| r4-2e23.sym | 1 | 1.265 | **0.595** | 0.605 | 2.13× | 41.0 | 68.9× |
-| rmat22.sym | 428640 | 1.427 | **0.379** | 0.418 | 3.77× | 20.3 | 53.6× |
+| r4-2e23.sym | 1 | 1.265 | **0.595** | 0.605 | 2.13× | 23.8 | 40.0× |
+| rmat22.sym | 428640 | 1.427 | **0.379** | 0.418 | 3.77× | 24.2 | 63.9× |
 | kron_g500-logn21 | 553159 | 2.210 | **0.586** | 0.619 | 3.77× | 12.6 | 21.5× |
 | soc-LiveJournal1 | 1876 | 1.631 | **0.293** | 0.362 | 5.57× | 17.0 | 58.0× |
 | in-2004 | 134 | 0.402 | 0.271 | **0.244** | 1.65× | 3.9 | 16.0× |
@@ -49,7 +49,7 @@ CSV：`results/gpu_smallgraphs.csv`（6 張小圖的正確性檢查，baseline�
 | cit-Patents | 3627 | 1.190 | 0.941 | **0.385** | 3.09× | 24.7 | 64.2× |
 | as-skitter | 756 | 0.386 | **0.086** | 0.088 | 4.49× | 3.0 | 34.9× |
 
-（注意：GPU 端的 r4-2e23 / rmat22 是 ECL 網站的版本（67,108,846 / 65,660,814 邊，ncc 1 / 428,640），CPU 端的這兩張是自己用 graphtool 產生的（67,108,830 / 65,243,340 邊，ncc 2,828 / 2,186,601），不是同一張圖。表中這兩列的「CPU 最佳」與比值要等 CPU 端在 ECL 版本上重跑後更新；其餘 10 張圖的 ncc 兩端一致。）
+（r4-2e23 / rmat22 用的是 ECL 網站的版本（67,108,846 / 65,660,814 邊，ncc 1 / 428,640）。CPU 端另外用自己的 graphtool 產生過同名的圖（不同圖），比較表中的 CPU 數字是 CPU 端在 ECL 版本上重跑的結果（`cpu_algos.csv` 的 `rmat22-ecl`、`r4-2e23-ecl`，md5 與 GPU 端相同）。12 張圖的 ncc 兩端全部一致。）
 
 觀察：
 - GPU baseline kernel 吞吐量 27 Gedges/s（road）到 82 Gedges/s（kron）。
@@ -75,9 +75,9 @@ CSV：`results/gpu_smallgraphs.csv`（6 張小圖的正確性檢查，baseline�
 | USA-road-d.USA | 33.9 | 11.5 | 95% | 17.0 ms | **4.49×** GPU 勝 |
 | europe_osm | 65.9 | 22.4 | 94% | 33.3 ms | **3.30×** |
 | delaunay_n24 | 48.5 | 16.6 | 95% | 20.1 ms | **2.47×** |
-| r4-2e23.sym* | 31.1 | 10.6 | 96% | 12.5 ms | 3.28×（*CPU 圖不同，待更新）|
+| r4-2e23.sym | 31.1 | 10.6 | 96% | 12.5 ms | **1.90×** |
 | cit-Patents | 14.7 | 5.2 | 93% | 6.3 ms | **3.95×** |
-| rmat22.sym* | 28.6 | 9.9 | 95% | 10.9 ms | 1.86×（*CPU 圖不同，待更新）|
+| rmat22.sym | 28.6 | 9.9 | 95% | 10.9 ms | **2.22×** |
 | soc-LiveJournal1 | 37.1 | 12.8 | 96% | 13.8 ms | **1.23×** |
 | 2d-2e20.sym | 1.6 | 0.75 | 86% | 1.2 ms | 0.93× CPU 勝 |
 | uk-2002 | 231.1 | 76.3 | 96% | 81.2 ms | 0.89× |
@@ -87,8 +87,8 @@ CSV：`results/gpu_smallgraphs.csv`（6 張小圖的正確性檢查，baseline�
 
 - 實測 H2D：pageable 約 9.4 GB/s、pinned 約 28.4 GB/s（uk-2002 的 2.17 GB）；pinned 讓傳輸快 3 倍。
 - 傳輸佔 GPU 總時間 86–97%，演算法本身只佔個位數百分比。road-USA 和 kron 的傳輸比例差不多（95% vs 97%），但結論相反：
-  - **判斷準則**：CSR 每條邊約 4 bytes，pinned PCIe 等於「約 7 Gedges/s 的傳輸吞吐量」。CPU 版本吞吐量低於這個值（road 0.75、europe 0.98、cit-Patents 1.34 Gedges/s：大直徑或局部性差、CPU 跑得慢）時，搬到 GPU 划算；CPU 已經很快（kron 14.4、as-skitter 7.4、uk-2002 7.2 Gedges/s：sampling 讓 CPU 幾乎不用碰大部分邊）時，光是 PCIe 就比 CPU 算完還久。
-  - 圖如果已經在 GPU 上（例如是 GPU pipeline 的一部分），kernel-only 比較 GPU 快 5–69×。
+  - **判斷準則**：CSR 每條邊約 4 bytes，pinned PCIe 等於「約 7 Gedges/s 的傳輸吞吐量」。CPU 版本吞吐量低於這個值（road 0.75、europe 0.98、cit-Patents 1.34、rmat22 2.71、r4 2.82 Gedges/s：大直徑或局部性差、CPU 跑得慢）時，搬到 GPU 划算；CPU 已經很快（kron 14.4、as-skitter 7.4、uk-2002 7.2 Gedges/s：sampling 讓 CPU 幾乎不用碰大部分邊）時，光是 PCIe 就比 CPU 算完還久。
+  - 圖如果已經在 GPU 上（例如是 GPU pipeline 的一部分），kernel-only 比較 GPU 快 5–64×。
 
 ## Reproduce
 
@@ -99,5 +99,5 @@ srun -p nvidia --gres=gpu:nvidia:1 gpu/run_all.sh     # baseline / sample / tran
 srun -p nvidia --gres=gpu:nvidia:1 gpu/run_opt.sh     # thresholds + sampling combined
 python3 gpu/summarize_gpu.py results > results/gpu_summary.md
 ```
-Graphs go in `graphs/<name>.egr` (not in git: uk-2002 is 2.1 GB, over GitHub's 100 MB per-file limit). `results/graphs_manifest.csv` lists each graph's source URL, size and md5 (`gpu/make_manifest.sh`); download/conversion logs are in `results/logs/graph_prep.log`. The original ECL-CC sources are kept untouched in `third_party/ecl-cc/` (with `license.html`). SuiteSparse conversion example:
+Graphs go in `graphs/<name>.egr` (not in git: uk-2002 is 2.1 GB, over GitHub's 100 MB per-file limit). `results/gpu_graphs_manifest.csv` lists each graph's source URL, size and md5 (`gpu/make_manifest.sh`); download/conversion logs are in `results/logs/graph_prep.log`. The original ECL-CC sources are kept untouched in `third_party/ecl-cc/` (with `license.html`). SuiteSparse conversion example:
 `curl -fsSL https://suitesparse-collection-website.herokuapp.com/MM/DIMACS10/road_usa.tar.gz | tar xzO road_usa/road_usa.mtx | gpu/bin/mtx2egr - graphs/USA-road-d.USA.egr`
