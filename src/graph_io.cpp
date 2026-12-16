@@ -4,6 +4,8 @@
 #include <cstdlib>
 #include <numeric>
 #include <random>
+#include <cstring>
+#include <sys/mman.h>
 #include <omp.h>
 #include "cc.h"
 
@@ -12,14 +14,37 @@ static void die(const char* msg, const char* arg) {
   exit(1);
 }
 
+bool g_hugepages = false;
+
+void* big_alloc(size_t bytes) {
+  bytes = std::max<size_t>(bytes, 1);
+  if (!g_hugepages) return malloc(bytes);
+  const size_t huge = 2u << 20;
+  void* p = nullptr;
+  if (posix_memalign(&p, huge, (bytes + huge - 1) / huge * huge)) return nullptr;
+  madvise(p, (bytes + huge - 1) / huge * huge, MADV_HUGEPAGE);  // before the first touch
+  return p;
+}
+
+long anon_huge_kb() {
+  FILE* f = fopen("/proc/self/smaps_rollup", "r");
+  if (!f) return -1;
+  char line[256];
+  long kb = -1;
+  while (fgets(line, sizeof line, f))
+    if (!strncmp(line, "AnonHugePages:", 14)) kb = atol(line + 14);
+  fclose(f);
+  return kb;
+}
+
 Graph read_egr(const char* path) {
   Graph g;
   FILE* f = fopen(path, "rb");
   if (!f) die("cannot open", path);
   if (fread(&g.nodes, 4, 1, f) != 1 || fread(&g.edges, 4, 1, f) != 1) die("bad header", path);
   if (g.nodes < 1 || g.edges < 0) die("bad sizes", path);
-  g.nindex = (int*)malloc(sizeof(int) * ((size_t)g.nodes + 1));
-  g.nlist = (int*)malloc(sizeof(int) * std::max<size_t>(1, (size_t)g.edges));
+  g.nindex = (int*)big_alloc(sizeof(int) * ((size_t)g.nodes + 1));
+  g.nlist = (int*)big_alloc(sizeof(int) * std::max<size_t>(1, (size_t)g.edges));
   if (!g.nindex || !g.nlist) die("out of memory", path);
   if (fread(g.nindex, 4, (size_t)g.nodes + 1, f) != (size_t)g.nodes + 1) die("short nindex", path);
   if (fread(g.nlist, 4, (size_t)g.edges, f) != (size_t)g.edges) die("short nlist", path);
@@ -84,8 +109,8 @@ Graph reorder_graph(const Graph& g, const std::string& how, unsigned seed) {
   Graph r;
   r.nodes = n;
   r.edges = g.edges;
-  r.nindex = (int*)malloc(sizeof(int) * ((size_t)n + 1));
-  r.nlist = (int*)malloc(sizeof(int) * std::max<size_t>(1, (size_t)g.edges));
+  r.nindex = (int*)big_alloc(sizeof(int) * ((size_t)n + 1));
+  r.nlist = (int*)big_alloc(sizeof(int) * std::max<size_t>(1, (size_t)g.edges));
   r.nindex[0] = 0;
   for (int v = 0; v < n; v++) {
     int old = order[v];

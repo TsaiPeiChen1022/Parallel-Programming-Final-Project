@@ -14,6 +14,9 @@
 #include <atomic>
 #include <cstdint>
 #include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <memory>
 #include <unordered_map>
 #include <vector>
 #include <omp.h>
@@ -297,7 +300,8 @@ void cc_ecl_opt(const Graph& g, int* nstat, const Params& p_in, Stats& st) {
   const int k = p.sample;
   const bool undirected = p.sample_undirected;
   const bool skip0 = p.skip_init_edge;
-  std::vector<uint8_t> giant;
+  std::vector<uint8_t> giant;  // 4 KB pages (default)
+  std::unique_ptr<uint8_t, decltype(&free)> giant_hp(nullptr, &free);  // --hugepages
   if (k > 0) {
     // position 0 is ECL-CC's init edge whenever it points to a smaller neighbor -> already linked
     const int s0 = (skip0 && !undirected) ? 1 : 0;
@@ -326,8 +330,15 @@ void cc_ecl_opt(const Graph& g, int* nstat, const Params& p_in, Stats& st) {
     }, nullptr);
     // most frequent root among 1024 random vertices (no full flatten needed for this)
     const int c = most_frequent_root(nstat, n);
-    giant.resize(n);
-    uint8_t* const gf = giant.data();
+    uint8_t* gf;
+    if (g_hugepages) {  // same serial zero-fill as vector::resize, only the page size differs
+      giant_hp.reset((uint8_t*)big_alloc(n));
+      gf = giant_hp.get();
+      memset(gf, 0, n);
+    } else {
+      giant.resize(n);
+      gf = giant.data();
+    }
     int64_t cnt = 0;
     #pragma omp parallel for schedule(static) reduction(+ : cnt)
     for (int v = 0; v < n; v++) {  // flatten + giant-component flag in one pass
@@ -340,7 +351,7 @@ void cc_ecl_opt(const Graph& g, int* nstat, const Params& p_in, Stats& st) {
     }
     st.skipped_frac = (double)cnt / n;
   }
-  const uint8_t* gflag = giant.empty() ? nullptr : giant.data();
+  const uint8_t* gflag = giant_hp ? giant_hp.get() : (giant.empty() ? nullptr : giant.data());
   t[2] = omp_get_wtime();
 
   // ---- main phase ----

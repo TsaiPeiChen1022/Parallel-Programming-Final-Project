@@ -7,6 +7,8 @@
 #include <map>
 #include <string>
 #include <vector>
+#include <fcntl.h>
+#include <unistd.h>
 #include <omp.h>
 #include "cc.h"
 
@@ -32,6 +34,10 @@ static void usage() {
           "                 --auto-skew 0 = previous rule without the direction choice)\n"
           "  --ratio X      hetero: big/little speed ratio (default: cpufreq ratio)\n"
           "  --reorder R    none|random|degree|bfs (applied before timing)\n"
+          "  --hugepages    back the graph and label arrays with 2 MB transparent huge pages\n"
+          "                 (madvise; variant gets +hp; note gets thp_kb=AnonHugePages)\n"
+          "  env CC_PERF_CTL/CC_PERF_ACK: fifos of `perf stat --control fifo:CTL,ACK -D -1`;\n"
+          "                 counting is enabled only around the timed (non-warm-up) runs\n"
           "  --trace        per-thread busy time of the main phase (in note column)\n"
           "  --time-limit S give up lp/sv after S seconds\n"
           "  -t N           threads for this configuration\n"
@@ -161,6 +167,7 @@ int main(int argc, char** argv) {
     else if (a == "-w") warm = atoi(next().c_str());
     else if (a == "--cfg") cfg_strings.push_back(next());
     else if (a == "--reorder") reorder = next();
+    else if (a == "--hugepages") g_hugepages = true;
     else if (a == "--name") name = next();
     else if (a == "--device") device = next();
     else if (a == "--header") header = true;
@@ -201,7 +208,24 @@ int main(int argc, char** argv) {
   }
   if (cfgs[0].algo == "stats") { print_stats(g, name); return 0; }
 
-  std::vector<int> ref, label(g.nodes, 0), canon(g.nodes);
+  std::vector<int> ref, canon(g.nodes);
+  int* const label = (int*)big_alloc(sizeof(int) * (size_t)g.nodes);  // nstat / parent array
+  memset(label, 0, sizeof(int) * (size_t)g.nodes);
+  const long thp_kb = anon_huge_kb();
+  fprintf(stderr, "# hugepages=%d AnonHugePages=%ld kB\n", (int)g_hugepages, thp_kb);
+
+  // optional perf stat control: count only inside the timed runs
+  int perf_ctl = -1, perf_ack = -1;
+  if (const char* pc = getenv("CC_PERF_CTL")) {
+    perf_ctl = open(pc, O_WRONLY);
+    if (const char* pa = getenv("CC_PERF_ACK")) perf_ack = open(pa, O_RDONLY);
+    if (perf_ctl < 0) { fprintf(stderr, "ERROR: cannot open CC_PERF_CTL %s\n", pc); return 1; }
+  }
+  auto perf_cmd = [&](const char* cmd) {
+    if (perf_ctl < 0) return;
+    if (write(perf_ctl, cmd, strlen(cmd)) < 0) perror("perf ctl");
+    if (perf_ack >= 0) { char b[16]; if (read(perf_ack, b, sizeof b) < 0) perror("perf ack"); }
+  };
   int ncc = -1;
   if (verify) {
     ref.resize(g.nodes);
@@ -221,7 +245,7 @@ int main(int argc, char** argv) {
     omp_set_num_threads(c.threads > 0 ? c.threads : default_threads);
     const int threads = it->second.second ? omp_get_max_threads() : 1;
     const Params& p = c.p;
-    const std::string variant = c.variant.empty() ? auto_variant(c, reorder) : c.variant;
+    const std::string variant = (c.variant.empty() ? auto_variant(c, reorder) : c.variant) + (g_hugepages ? "+hp" : "");
     if (p.sched == "hetero") {  // resolve weights before timing
       const auto& w = thread_weights(p.big_ratio);
       fprintf(stderr, "# hetero weights:");
@@ -231,9 +255,11 @@ int main(int argc, char** argv) {
     for (int r = -warm; r < runs; r++) {
       Stats st;
       if (p.trace) st.thread_busy.assign(threads, 0.0);
+      if (r >= 0) perf_cmd("enable\n");
       const double s = omp_get_wtime();
-      fn(g, label.data(), p, st);
+      fn(g, label, p, st);
       const double el = omp_get_wtime() - s;
+      if (r >= 0) perf_cmd("disable\n");
       if (r < 0) continue;
 
       int ok = -1;
@@ -255,6 +281,7 @@ int main(int argc, char** argv) {
       if (st.iterations) note += ";iters=" + std::to_string(st.iterations);
       if (st.skipped_frac > 0) { snprintf(buf, sizeof buf, ";skip=%.4f", st.skipped_frac); note += buf; }
       if (st.timed_out) note += ";timeout";
+      if (g_hugepages) note += ";thp_kb=" + std::to_string(thp_kb);
       if (!st.thread_busy.empty()) {
         note += ";busy=";
         for (size_t t = 0; t < st.thread_busy.size(); t++) {
@@ -272,6 +299,7 @@ int main(int argc, char** argv) {
       if (st.timed_out) break;  // no point repeating a run that hit the time limit
     }
   }
+  free(label);
   free_graph(g);
   return failures ? 2 : 0;
 }
