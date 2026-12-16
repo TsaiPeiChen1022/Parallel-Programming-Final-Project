@@ -1,0 +1,24 @@
+# Wed Dec 16 09:02:30 AM UTC 2026  nova-c06  exp=params  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 09:02:30 mixed8 T=8 2d-2e20 --cfg -a ecl-opt --sched dynamic --eb --heavy 64 --cfg -a ecl-opt --sched dynamic --eb --heavy 256 --cfg -a ecl-opt --sched dynamic --eb --heavy 1024 --cfg -a ecl-opt --sched dynamic --eb --heavy 4096 --cfg -a ecl-opt --sched dynamic --eb --heavy 16384 --cfg -a ecl-opt --sched dynamic --eb --heavy 65536 --cfg -a ecl-opt --sched dynamic --eb --heavy 262144 --cfg -a ecl-opt --sched dynamic --eb --heavy 1048576
+# 2d-2e20: 1048576 nodes, 4190208 edges, read 0.01s
+== 09:02:30 mixed8 T=8 2d-2e20 --cfg -a ecl-opt --sched dynamic --eb --cfg -a ecl-opt --sched dynamic --eb --sample 1 --cfg -a ecl-opt --sched dynamic --eb --sample 2 --cfg -a ecl-opt --sched dynamic --eb --sample 3 --cfg -a ecl-opt --sched dynamic --eb --sample 4 --cfg -a ecl-opt --sched dynamic --eb --sample 8 --cfg -a afforest --rounds 1 --cfg -a afforest --rounds 2 --cfg -a afforest --rounds 4
+# 2d-2e20: 1048576 nodes, 4190208 edges, read 0.00s
+# done Wed Dec 16 09:02:30 AM UTC 2026
+# Wed Dec 16 09:02:30 AM UTC 2026  nova-c06  exp=params  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 09:02:30 mixed8 T=8 USA-road-d.USA --cfg -a ecl-opt --sched dynamic --eb --heavy 64 --cfg -a ecl-opt --sched dynamic --eb --heavy 256 --cfg -a ecl-opt --sched dynamic --eb --heavy 1024 --cfg -a ecl-opt --sched dynamic --eb --heavy 4096 --cfg -a ecl-opt --sched dynamic --eb --heavy 16384 --cfg -a ecl-opt --sched dynamic --eb --heavy 65536 --cfg -a ecl-opt --sched dynamic --eb --heavy 262144 --cfg -a ecl-opt --sched dynamic --eb --heavy 1048576
+# USA-road-d.USA: 23947347 nodes, 57708624 edges, read 0.06s
+== 09:02:35 mixed8 T=8 USA-road-d.USA --cfg -a ecl-opt --sched dynamic --eb --cfg -a ecl-opt --sched dynamic --eb --sample 1 --cfg -a ecl-opt --sched dynamic --eb --sample 2 --cfg -a ecl-opt --sched dynamic --eb --sample 3 --cfg -a ecl-opt --sched dynamic --eb --sample 4 --cfg -a ecl-opt --sched dynamic --eb --sample 8 --cfg -a afforest --rounds 1 --cfg -a afforest --rounds 2 --cfg -a afforest --rounds 4
+# USA-road-d.USA: 23947347 nodes, 57708624 edges, read 0.06s
+# done Wed Dec 16 09:02:41 AM UTC 2026
+# Wed Dec 16 09:02:42 AM UTC 2026  nova-c06  exp=params  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 09:02:42 mixed8 T=8 europe_osm --cfg -a ecl-opt --sched dynamic --eb --heavy 64 --cfg -a ecl-opt --sched dynamic --eb --heavy 256 --cfg -a ecl-opt --sched dynamic --eb --heavy 1024 --cfg -a ecl-opt --sched dynamic --eb --heavy 4096 --cfg -a ecl-opt --sched dynamic --eb --heavy 16384 --cfg -a ecl-opt --sched dynamic --eb --heavy 65536 --cfg -a ecl-opt --sched dynamic --eb --heavy 262144 --cfg -a ecl-opt --sched dynamic --eb --heavy 1048576
+# europe_osm: 50912018 nodes, 108109320 edges, read 0.10s
+== 09:02:49 mixed8 T=8 europe_osm --cfg -a ecl-opt --sched dynamic --eb --cfg -a ecl-opt --sched dynamic --eb --sample 1 --cfg -a ecl-opt --sched dynamic --eb --sample 2 --cfg -a ecl-opt --sched dynamic --eb --sample 3 --cfg -a ecl-opt --sched dynamic --eb --sample 4 --cfg -a ecl-opt --sched dynamic --eb --sample 8 --cfg -a afforest --rounds 1 --cfg -a afforest --rounds 2 --cfg -a afforest --rounds 4
+# europe_osm: 50912018 nodes, 108109320 edges, read 0.10s
+# done Wed Dec 16 09:03:01 AM UTC 2026

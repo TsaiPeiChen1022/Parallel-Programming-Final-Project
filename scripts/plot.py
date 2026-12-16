@@ -105,7 +105,7 @@ if os.path.exists(st_path):
 ALG = [("uf:default", "Union-find (serial)"), ("bfs:default", "BFS (serial)"),
        ("lp:default", "Label propagation"), ("sv:default", "Shiloach-Vishkin"),
        ("afforest:r2", "Afforest"), ("ecl-cc:baseline", "ECL-CC (original)"),
-       ("ecl-opt:guided+eb+s2", "ECL-CC (ours)")]
+       ("ecl-opt:dynamic+auto", "ECL-CC (ours)")]
 ALG_COLOR = {k: SLOTS[i] for i, (k, _) in enumerate(ALG)}
 df = load("algos")
 if df is not None:
@@ -130,9 +130,49 @@ if df is not None:
     thr = thr.mask(to)
     fig, ax = plt.subplots(figsize=(13, 4.8))
     bars(ax, thr, keys, [ALG_COLOR[k] for k in keys], "throughput [Medges/s], log", log=True, labels=names)
-    ax.legend(ncol=4, loc="upper center", bbox_to_anchor=(0.5, 1.18))
-    ax.set_title("Connected components on all 8 cores (higher is better; missing bar = >60 s)", pad=40, loc="left")
+    ax.legend(ncol=4, loc="upper center", bbox_to_anchor=(0.5, 1.2))
+    ax.set_title("Connected components on all 8 cores (higher is better; missing bar = >60 s)", pad=58, loc="left")
     save(fig, "e1_algorithms_throughput.png")
+
+    # diverging heatmap: speedup over original ECL-CC, graphs grouped by structure
+    from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
+    GROUPS = [("mesh / road", ["2d-2e20", "grid-4k", "USA-road-d.USA", "europe_osm", "delaunay_n24", "path-16m"]),
+              ("random", ["r4-2e23", "er-2e23-d2", "rmat22", "kron_g500-logn21"]),
+              ("social / web / citation", ["soc-LiveJournal1", "in-2004", "uk-2002", "cit-Patents", "as-skitter",
+                                           "citationCiteseer", "amazon0601", "coPapersDBLP"])]
+    cols = ["lp:default", "sv:default", "afforest:r2", "ecl-opt:dynamic+auto"]
+    cnames = ["Label\npropagation", "Shiloach-\nVishkin", "Afforest", "ECL-CC\n(ours)"]
+    rows = [g for _, gs in GROUPS for g in gs if g in sp.index]
+    val = np.log2(pd.DataFrame({c: base / t[c] for c in cols}).loc[rows].astype(float))
+    val = val.mask(to.loc[rows, cols].values)
+    cmap = LinearSegmentedColormap.from_list("div", ["#c2521a", "#f4a36f", "#e9e9e9", "#7fb0ea", "#1b5fae"])
+    fig, ax = plt.subplots(figsize=(8.4, 10.5))
+    ax.imshow(val.values, cmap=cmap, norm=TwoSlopeNorm(vmin=-3, vcenter=0, vmax=2), aspect="auto")
+    for i, g in enumerate(rows):
+        for j, c in enumerate(cols):
+            v = val.iloc[i, j]
+            x = 2 ** v if not np.isnan(v) else 0
+            txt = ">60 s" if np.isnan(v) else (f"{x:.3f}x" if x < 0.01 else f"{x:.2f}x")
+            dark = (not np.isnan(v)) and (v > 1.35 or v < -2.2)
+            ax.text(j, i, txt, ha="center", va="center", fontsize=11, color="#ffffff" if dark else TEXT)
+    ax.set_xticks(range(len(cols)))
+    ax.set_xticklabels(cnames, fontsize=11)
+    ax.xaxis.tick_top()
+    ax.set_yticks(range(len(rows)))
+    ax.set_yticklabels([short(g) for g in rows], fontsize=11)
+    ax.grid(False)
+    for side in ["left", "bottom", "top", "right"]:
+        ax.spines[side].set_visible(False)
+    ax.tick_params(length=0)
+    y = -0.5
+    for name, gs in GROUPS:
+        k = len([g for g in gs if g in rows])
+        if y > -0.5:
+            ax.axhline(y, color="#ffffff", linewidth=4)
+        ax.text(len(cols) - 0.4, y + k / 2, name, rotation=270, va="center", ha="left", fontsize=11, color=TEXT2)
+        y += k
+    ax.set_title("Speedup over original ECL-CC, 8 threads\n(blue = faster, orange = slower)", loc="left", fontsize=12, pad=50)
+    save(fig, "e1_speedup_heatmap.png")
 
 # ---------------------------------------------------------------- E2 scaling
 df = load("scaling")
@@ -142,7 +182,7 @@ if df is not None:
     serial = m[(m.threads == 1) & (m.impl == "ecl-base") & (m.device == "mixed")].set_index("graph").time_s
     cols = 4
     rows = int(np.ceil(len(graphs) / cols))
-    fig, axs = plt.subplots(rows, cols, figsize=(14, 3.1 * rows), sharex=True)
+    fig, axs = plt.subplots(rows, cols, figsize=(14, 3.1 * rows), sharex=True, squeeze=False)
     lines = [("ecl-base", "mixed", "ECL-CC, big cores first", SLOTS[0]),
              ("ecl-opt", "mixed", "ours, big cores first", SLOTS[1]),
              ("ecl-base", "little", "ECL-CC, little cores only", SLOTS[2]),
@@ -174,9 +214,11 @@ if df is not None:
     m = med(df, ["graph", "label", "device"])
     SCH = [("ecl-base:default", "original (guided)"), ("ecl-opt:static", "static"),
            ("ecl-opt:dynamic-c64", "dynamic,64"), ("ecl-opt:dynamic-c1024", "dynamic,1024"),
+           ("ecl-opt:dynamic-c4096", "dynamic,4096"),
            ("ecl-opt:guided", "guided"), ("ecl-opt:hetero", "hetero-static"),
            ("ecl-opt:static+eb", "static + edge-bal."), ("ecl-opt:dynamic+eb", "dynamic + edge-bal."),
-           ("ecl-opt:hetero+eb", "hetero + edge-bal.")]
+           ("ecl-opt:hetero+eb", "hetero + edge-bal."), ("ecl-opt:guided+auto", "auto, guided"),
+           ("ecl-opt:dynamic+auto", "auto, dynamic (ours)"), ("ecl-opt:hetero+auto", "auto, hetero")]
     names = dict(SCH)
     for dev in ["mixed8", "big4", "little4"]:
         d = m[m.device == dev]
@@ -189,13 +231,12 @@ if df is not None:
                   + rel[keys].rename(columns=names).round(3).to_markdown() + "\n")
         if dev == "mixed8":
             fig, ax = plt.subplots(figsize=(13, 4.6))
-            sel = ["ecl-opt:static", "ecl-opt:dynamic-c1024", "ecl-opt:guided", "ecl-opt:hetero",
-                   "ecl-opt:dynamic+eb", "ecl-opt:hetero+eb"]
+            sel = ["ecl-opt:static", "ecl-opt:hetero", "ecl-opt:guided", "ecl-opt:dynamic-c1024"]
             sel = [k for k in sel if k in rel]
             bars(ax, rel, sel, SLOTS[:len(sel)], "time / original ECL-CC", labels=names)
             ax.axhline(1, color=TEXT2, linewidth=1)
-            ax.legend(ncol=3, loc="upper center", bbox_to_anchor=(0.5, 1.2))
-            ax.set_title("Loop schedule on 4 big + 4 little cores (lower is better)", pad=42, loc="left")
+            ax.legend(ncol=4, loc="upper center", bbox_to_anchor=(0.5, 1.13))
+            ax.set_title("Loop schedule on 4 big + 4 little cores (lower is better)", pad=40, loc="left")
             save(fig, "e3_schedules_mixed8.png")
     # per-thread busy time: imbalance picture for one graph
     tr = df[df.note.str.contains("busy=") & (df.device == "mixed8")].copy()
@@ -214,6 +255,9 @@ if df is not None:
                 ax.set_xticklabels([f"{'B' if i % 2 == 0 else 'L'}{i}" for i in range(len(b))], fontsize=8)
                 ax.grid(axis="x", visible=False)
             np.atleast_1d(axs)[0].set_ylabel("main-phase finish time [ms]")
+            from matplotlib.patches import Patch
+            fig.legend(handles=[Patch(color=SLOTS[0], label="Zen5 big core"), Patch(color=SLOTS[1], label="Zen5c little core")],
+                       ncol=2, loc="upper right", bbox_to_anchor=(1.0, 1.02))
             fig.suptitle(f"{short(g)}: per-thread finish time (B = Zen5 big core, L = Zen5c little core)",
                          x=0.01, ha="left", fontsize=11)
             fig.tight_layout()
@@ -246,23 +290,29 @@ df = load("ablation")
 if df is not None:
     m = med(df, ["graph", "label"])
     t = m.pivot(index="graph", columns="label", values="time_s").loc[order_graphs(m.graph)]
-    ABL = [("ecl-opt:guided", "our framework, same schedule"), ("ecl-opt:guided+eb", "+ edge-balanced"),
-           ("ecl-opt:guided+s2", "+ sampling"), ("ecl-opt:guided+eb+s2", "+ edge-bal. + sampling"),
-           ("ecl-opt:hetero+eb+s2", "hetero + edge-bal. + sampling"), ("afforest:r2", "Afforest")]
+    ABL = [("ecl-opt:guided-noskip0", "reimplemented (same as original)"),
+           ("ecl-opt:guided", "+ skip init edge"), ("ecl-opt:dynamic", "+ dynamic,1024"),
+           ("ecl-opt:dynamic+eb", "+ edge-balanced"), ("ecl-opt:dynamic+s2", "+ sampling"),
+           ("ecl-opt:dynamic+eb+s2", "+ edge-bal. + sampling"),
+           ("ecl-opt:dynamic+eb+s2u", "+ edge-bal. + undirected sampling"),
+           ("ecl-opt:dynamic+eb+s2c", "+ edge-bal. + sampling + compress"),
+           ("ecl-opt:dynamic+auto", "auto (ours)"), ("afforest:r2", "Afforest")]
+    CHART = ["ecl-opt:guided", "ecl-opt:dynamic", "ecl-opt:dynamic+eb+s2", "ecl-opt:dynamic+auto", "afforest:r2"]
     keys = [k for k, _ in ABL if k in t]
     names = dict(ABL)
     sp = pd.DataFrame({k: t["ecl-base:default"] / t[k] for k in keys})
-    fig, ax = plt.subplots(figsize=(13, 4.6))
-    bars(ax, sp, keys, SLOTS[:len(keys)], "speedup over original ECL-CC", labels=names)
+    fig, ax = plt.subplots(figsize=(17, 4.8))
+    ck = [k for k in CHART if k in sp]
+    bars(ax, sp, ck, [SLOTS[0], SLOTS[1], SLOTS[2], SLOTS[6], SLOTS[3]][:len(ck)], "speedup over original ECL-CC", labels=names)
     ax.axhline(1, color=TEXT2, linewidth=1)
-    ax.legend(ncol=3, loc="upper center", bbox_to_anchor=(0.5, 1.2))
-    ax.set_title("Optimization ablation, 8 threads (higher is better)", pad=42, loc="left")
+    ax.legend(ncol=5, loc="lower left", bbox_to_anchor=(0.0, 1.0), frameon=False)
+    ax.set_title("Optimization ablation, 8 threads (higher is better)", pad=36, loc="left")
     save(fig, "e4_ablation.png")
     gm = np.exp(np.log(sp).mean())
     md.append("## E4 ablation: speedup over original ECL-CC (8 threads)\n\n"
               + sp.rename(columns=names).round(2).to_markdown() + "\n\nGeometric mean:\n\n"
               + gm.rename(index=names).round(3).to_frame("geomean").to_markdown() + "\n")
-    ms = df[df.label == "ecl-opt:guided+eb+s2"].copy()
+    ms = df[df.label == "ecl-opt:dynamic+eb+s2"].copy()
     ms["skip"] = ms.note.str.extract(r"skip=([0-9.]+)")[0].astype(float)
     md.append("Fraction of vertices skipped by sampling (in the largest component after 2 rounds):\n\n"
               + ms.groupby("graph").skip.median().loc[order_graphs(ms.graph)].round(3).to_frame().to_markdown() + "\n")
@@ -273,20 +323,21 @@ if df is not None:
     df["ro"] = df.variant.str.extract(r"\+ro-(\w+)")[0].fillna("none")
     df["alg"] = df.impl + ":" + df.variant.str.replace(r"\+ro-\w+", "", regex=True)
     m = med(df, ["graph", "alg", "ro"])
-    algs = [("ecl-base:default", "ECL-CC (original)"), ("ecl-opt:guided+eb+s2", "ECL-CC (ours)"),
+    algs = [("ecl-base:default", "ECL-CC (original)"), ("ecl-opt:dynamic+auto", "ECL-CC (ours)"),
             ("afforest:r2", "Afforest"), ("uf:default", "Union-find (serial)")]
     ros = ["none", "bfs", "degree", "random"]
     graphs = order_graphs(m.graph)
-    fig, axs = plt.subplots(1, 3, figsize=(15, 4.4), sharey=True)
-    for ax, (a, lab) in zip(axs, algs[:3]):
+    fig, axs = plt.subplots(1, 3, figsize=(16, 4.6), sharey=True)
+    ros_shown = ["bfs", "degree", "random"]
+    for j, (ax, (a, lab)) in enumerate(zip(axs, algs[:3])):
         d = m[m.alg == a].pivot(index="graph", columns="ro", values="time_s").loc[graphs]
         rel = d.div(d["none"], axis=0)
-        bars(ax, rel, ros, [SLOTS[0], SLOTS[2], SLOTS[3], SLOTS[7]], "time / original order")
+        bars(ax, rel, ros_shown, [SLOTS[0], SLOTS[1], SLOTS[2]], "time / original order" if j == 0 else "",
+             labels={"bfs": "BFS order", "degree": "degree-sorted (high first)", "random": "random"})
         ax.axhline(1, color=TEXT2, linewidth=1)
         ax.set_title(lab, loc="left")
-    axs[0].legend(["original", "BFS order", "degree-sorted", "random"], ncol=4, loc="upper left")
-    fig.suptitle("Effect of vertex ordering (lower is better)", x=0.01, ha="left")
-    fig.tight_layout()
+    axs[1].legend(loc="upper right", frameon=False)
+    fig.suptitle("Effect of vertex ordering, 8 threads (lower is better; 1 = original order)", x=0.01, ha="left")
     save(fig, "e5_reorder.png")
     t = m.pivot_table(index=["graph", "alg"], columns="ro", values="time_s")
     md.append("## E5 vertex ordering: time [ms]\n\n" + (t[ros] * 1e3).round(1).to_markdown() + "\n")

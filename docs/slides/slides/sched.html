@@ -1,0 +1,7 @@
+<section id="sched" lang="zh-TW">
+<p class="eyebrow">RQ2 · 排程方式總比較（4 大核 + 4 小核）</p>
+<h2 class="t" style="margin-bottom:24px">dynamic,1024 在 12 張圖中 8 張最快，最多快 2.2 倍</h2>
+<img src="/_blob/eec4dfe75f3dcd596ddccdc3f760e1ac" alt="12 張圖上 static、hetero-static、guided、dynamic,1024 的時間（相對原版 ECL-CC）：static 1.03–1.83，hetero-static 0.96–1.73，guided 0.89–1.10，dynamic,1024 0.45–1.09" style="width:1664px;height:560px;object-fit:contain;background:#FFFFFF;border-radius:12px">
+<p class="cap">縱軸：時間 ÷ 原版 ECL-CC（越低越好）。2D 格網 0.45、LiveJournal 0.55、as-skitter 0.60；guided 在 road-USA、delaunay、in-2004、uk-2002 較快（差 2–8%）。完整 13 種排程 × 3 種核心組合見 results/summary.md。</p>
+<aside>這張是排程方式的總比較，縱軸是相對原版 ECL-CC 的時間。static 和 hetero 在 power-law 圖上慢到 1.5 到 1.8 倍；ECL-CC 原本用的 guided 大致持平；dynamic chunk 1024 在 12 張圖裡有 8 張最快，LiveJournal 只要原版的 55%，2D 格網只要 45%。guided 的問題是它一開始就把很大的區塊分出去，而工作量集中在高 ID 區段。另外 4 張圖 guided 略快 2 到 8%，都是道路、三角網格和網頁這種頂點編號局部性好的圖，uk-2002 差最多；我們推測是小區塊打散了相鄰頂點一起處理的 cache 好處。</aside>
+</section>

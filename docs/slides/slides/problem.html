@@ -1,0 +1,25 @@
+<section id="problem" lang="zh-TW">
+<p class="eyebrow">題目定義</p>
+<h2 class="t">Connected components：把圖切成互相連通的群組</h2>
+<div class="row" style="gap:64px;flex:1">
+<div class="col" style="width:640px;flex:none">
+<svg aria-label="範例圖：三個連通元件，分別以藍、橘、綠色標示" width="640" height="400" viewBox="0 0 640 400">
+<g stroke="#9AA5B8" stroke-width="4">
+<line x1="80" y1="90" x2="200" y2="60"/><line x1="80" y1="90" x2="130" y2="210"/><line x1="200" y1="60" x2="250" y2="180"/><line x1="130" y1="210" x2="250" y2="180"/><line x1="130" y1="210" x2="90" y2="320"/><line x1="250" y1="180" x2="230" y2="320"/>
+<line x1="380" y1="70" x2="500" y2="110"/><line x1="500" y1="110" x2="580" y2="50"/><line x1="500" y1="110" x2="560" y2="200"/>
+<line x1="380" y1="290" x2="490" y2="340"/><line x1="490" y1="340" x2="580" y2="280"/><line x1="380" y1="290" x2="580" y2="280"/>
+</g>
+<g fill="#257DE0" stroke="#FBFBF8" stroke-width="4"><circle cx="80" cy="90" r="22"/><circle cx="200" cy="60" r="22"/><circle cx="130" cy="210" r="22"/><circle cx="250" cy="180" r="22"/><circle cx="90" cy="320" r="22"/><circle cx="230" cy="320" r="22"/></g>
+<g fill="#F47230" stroke="#FBFBF8" stroke-width="4"><circle cx="380" cy="70" r="22"/><circle cx="500" cy="110" r="22"/><circle cx="580" cy="50" r="22"/><circle cx="560" cy="200" r="22"/></g>
+<g fill="#00A888" stroke="#FBFBF8" stroke-width="4"><circle cx="380" cy="290" r="22"/><circle cx="490" cy="340" r="22"/><circle cx="580" cy="280" r="22"/></g>
+</svg>
+<p class="body">輸出：每個頂點一個元件編號（本專題統一用元件內最小的頂點 ID）。社群偵測、影像分割、網路分析的前處理。</p>
+</div>
+<div class="col" style="flex:1">
+<div class="card stage" style="--i:0;flex:none"><p class="k">計算量只有 O(n + m)</p><h3>瓶頸在記憶體，不在運算</h3><p class="small">每條邊只看一兩次，存取位置由圖決定，cache 很難命中。</p></div>
+<div class="card stage" style="--i:1;flex:none"><p class="k">度數分佈</p><h3>負載不平衡</h3><p class="small">power-law 圖最大度數 21 萬，平均只有 87；道路圖全部 2–9。</p></div>
+<div class="card stage" style="--i:2;flex:none"><p class="k">直徑</p><h3>傳遞距離差四個數量級</h3><p class="small">Kronecker 圖直徑 7，歐洲道路圖 30,102：迭代式演算法輪數跟著爆增。</p></div>
+</div>
+</div>
+<aside>Connected components 就是把無向圖分成互相連通的群組，輸出每個點屬於哪一組。這個問題的計算量只有 O(n+m)，所以平行化的難處不在運算，而在三件事：第一，記憶體存取完全由圖決定、非常不規則；第二，度數分佈很不平均，像 Kronecker 圖最大度數二十一萬，平均才八十七，很容易負載不平衡；第三，不同圖的直徑可以差到四個數量級，從 7 到三萬，這會直接決定迭代式演算法要跑幾輪。這三點也是我們後面實驗的主軸。</aside>
+</section>

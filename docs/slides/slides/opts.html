@@ -1,0 +1,11 @@
+<section id="opts" lang="zh-TW">
+<p class="eyebrow">RQ3 · 我們的優化</p>
+<h2 class="t">四項優化，每一項都能單獨開關</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">
+<div class="card stage" style="--i:0"><p class="k">① skip init edge</p><h3>不重做 init 已連好的邊</h3><p class="small">位置 0 的鄰居若比 v 小，必定就是 init 連的那條；若比 v 大，本來就不歸 v 處理。所以 compute 從位置 1 開始。</p></div>
+<div class="card stage" style="--i:1"><p class="k">② dynamic,1024</p><h3>換掉 guided 排程</h3><p class="small">ECL-CC 只處理 v &gt; u 的邊，工作量隨頂點 ID 遞增；guided 一開始就發很大的塊，大塊剛好落在重的區段。</p></div>
+<div class="card stage" style="--i:2"><p class="k">③ edge-balanced + heavy split</p><h3>依「點 + 邊」切等量工作</h3><p class="small">度數超過門檻的點拆成多份，是 GPU 版 thread / warp / block 三層分工的 CPU 版本。</p></div>
+<div class="card stage" style="--i:3"><p class="k">④ directed sampling + auto</p><h3>把 Afforest 的取樣放進 ECL-CC</h3><p class="small">先處理每點前 2 條邊，找出最大元件後整個跳過。只在平均度數 ≥ 4 時開啟。</p></div>
+</div>
+<aside>根據前面的分析，我們做了四項優化，每一項都可以用參數單獨開關，方便做 ablation。第一，skip init edge：init 已經把 v 連到第一個比它小的鄰居，如果這個鄰居在位置 0，compute 就不用再處理它；我們證明了不管鄰接表有沒有排序，這都是對的。第二，把 guided 排程換成 dynamic 1024，原因是工作量隨頂點 ID 遞增。第三，edge-balanced：依點數加邊數切等量工作，並把高度數點拆開，相當於 GPU 版三層分工的 CPU 版。第四，把 Afforest 的取樣想法放進 ECL-CC，並且只在平均度數大於等於 4 的時候開啟。下一頁說明第四項為什麼是對的。</aside>
+</section>

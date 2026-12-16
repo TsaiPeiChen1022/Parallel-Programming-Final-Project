@@ -1,0 +1,16 @@
+<section id="ecl" class="alt" lang="zh-TW">
+<p class="eyebrow">Baseline · ECL-CC（Jaiganesh &amp; Burtscher, HPDC’18）</p>
+<h2 class="t">三個階段，靠 union-find 森林與 CAS</h2>
+<div class="row" style="align-items:stretch;gap:24px">
+<div class="card stage" style="--i:0"><p class="k">1 · init</p><h3>連到第一個比自己小的鄰居</h3><p class="small">nstat[v] = 第一個 u &lt; v 的鄰居。<br>不需 atomic，一次連起大量的邊。</p></div>
+<div style="display:flex;align-items:center"><x-icon name="Play" style="width:40px;height:40px;color:#257DE0"></x-icon></div>
+<div class="card stage" style="--i:1;flex:1.4"><p class="k">2 · compute</p><h3>每條 v &gt; u 的邊：找 root、CAS 掛樹</h3><p class="small">找 root 時順手做 pointer jumping（路徑上每點往上跳一層）。<br>兩個 root 不同 → CAS 把大的掛到小的下面；失敗就用新值重試。</p></div>
+<div style="display:flex;align-items:center"><x-icon name="Play" style="width:40px;height:40px;color:#257DE0"></x-icon></div>
+<div class="card stage" style="--i:2"><p class="k">3 · flatten</p><h3>每個點直接指向 root</h3><p class="small">root = 元件內最小 ID，就是輸出的元件編號。</p></div>
+</div>
+<div class="row" style="margin-top:48px;gap:32px">
+<div class="col" style="flex:1;gap:8px"><p class="k" style="font-family:'JetBrains Mono','Courier New',monospace;font-size:24px;font-weight:700;color:#257DE0;margin:0">OpenMP 版（CPU baseline）</p><p class="body">三個迴圈都是 <span class="mono">parallel for schedule(guided)</span>，以頂點為單位分工。</p></div>
+<div class="col" style="flex:1;gap:8px"><p class="k" style="font-family:'JetBrains Mono','Courier New',monospace;font-size:24px;font-weight:700;color:#257DE0;margin:0">CUDA 版（GPU baseline）</p><p class="body">依度數分三層：≤16 一個 thread、≤352 一個 warp、更大一個 block。</p></div>
+</div>
+<aside>我們的 baseline 是 ECL-CC，2018 年 HPDC 的論文，有 OpenMP 和 CUDA 兩個版本。它維護一個 union-find 森林：第一步 init，每個點直接指到第一個比它小的鄰居，這一步不用 atomic 就連起很多邊；第二步 compute，對每條 v 大於 u 的邊，找兩端的 root，找的過程順便做 pointer jumping 縮短路徑，如果 root 不同就用 compare-and-swap 把大的 root 掛到小的下面；最後 flatten，讓每個點直接指向 root。OpenMP 版三個迴圈都用 guided 排程，GPU 版則依度數分成 thread、warp、block 三層處理。記住「只處理 v 大於 u 的邊」這件事，後面負載不平衡的分析會用到。</aside>
+</section>

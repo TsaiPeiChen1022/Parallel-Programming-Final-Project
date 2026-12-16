@@ -1,0 +1,25 @@
+<section id="gpu" lang="zh-TW">
+<p class="eyebrow">GPU 對照 · 同一組圖、同一套計時規則</p>
+<h2 class="t" style="margin-bottom:28px">CPU 8 threads vs GPU ECL-CC <span style="color:var(--orange);font-size:36px">［待 GPU 組員填入］</span></h2>
+<div class="row" style="gap:48px;align-items:flex-start">
+<div style="flex:1">
+<table class="data">
+<tr><th>圖</th><th class="r">CPU 原版 (ms)</th><th class="r">CPU ours (ms)</th><th class="r">GPU ECL-CC (ms)</th><th class="r">GPU 優化 (ms)</th><th class="r">H2D 傳輸 (ms)</th></tr>
+<tr><td>USA-road</td><td class="r">80.5</td><td class="r">82.4</td><td class="r">—</td><td class="r">—</td><td class="r">—</td></tr>
+<tr><td>europe_osm</td><td class="r">123.6</td><td class="r">110.0</td><td class="r">—</td><td class="r">—</td><td class="r">—</td></tr>
+<tr><td>delaunay_n24</td><td class="r">63.1</td><td class="r">51.3</td><td class="r">—</td><td class="r">—</td><td class="r">—</td></tr>
+<tr><td>r4-2e23</td><td class="r">72.5</td><td class="r">41.0</td><td class="r">—</td><td class="r">—</td><td class="r">—</td></tr>
+<tr><td>rmat22</td><td class="r">25.4</td><td class="r">20.3</td><td class="r">—</td><td class="r">—</td><td class="r">—</td></tr>
+<tr><td>kron_g500-21</td><td class="r">34.5</td><td class="r">12.6</td><td class="r">—</td><td class="r">—</td><td class="r">—</td></tr>
+<tr><td>LiveJournal</td><td class="r">34.2</td><td class="r">17.8</td><td class="r">—</td><td class="r">—</td><td class="r">—</td></tr>
+<tr><td>uk-2002</td><td class="r">101.7</td><td class="r">90.6</td><td class="r">—</td><td class="r">—</td><td class="r">—</td></tr>
+<tr><td>cit-Patents</td><td class="r">24.7</td><td class="r">27.6</td><td class="r">—</td><td class="r">—</td><td class="r">—</td></tr>
+</table>
+</div>
+<div class="col" style="width:520px;flex:none;gap:20px">
+<div class="card" style="flex:none"><p class="k">要回答的問題</p><p class="small">GPU 在哪些圖上值得把資料搬過去？若把 H2D 傳輸算進去，CPU 8 threads 在哪些圖上仍然贏？</p></div>
+<div class="card" style="flex:none"><p class="ko">預期（待驗證）</p><p class="small">power-law 圖 GPU 的 warp/block 分級最有利；道路圖邊少、傳輸佔比高。</p></div>
+</div>
+</div>
+<aside>（這頁等 GPU 組員的數字進來後再錄。）GPU 的部分由另一位組員在有 NVIDIA GPU 的伺服器上，用同一組圖、同一套計時規則跑原版 ECL-CC 的 CUDA 版本和他的優化版本。計時一樣不含讀檔，主機到 GPU 的傳輸另外記錄。我們想回答的是：GPU 在哪些圖上值得把資料搬過去，以及把傳輸時間算進去之後，CPU 八個 thread 在哪些圖上仍然比較快。</aside>
+</section>

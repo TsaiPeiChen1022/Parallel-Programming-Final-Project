@@ -1,0 +1,15 @@
+# Wed Dec 16 09:06:01 AM UTC 2026  nova-c05  exp=reorder  commit=4abefbe
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 09:06:01 mixed8 T=8 rmat22 --reorder none --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest --cfg -a uf
+# rmat22: 4194304 nodes, 65243340 edges, read 0.05s
+== 09:06:03 mixed8 T=8 rmat22 --reorder random --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest --cfg -a uf
+# rmat22: 4194304 nodes, 65243340 edges, read 0.05s
+# reorder random: 0.32s
+== 09:06:05 mixed8 T=8 rmat22 --reorder degree --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest --cfg -a uf
+# rmat22: 4194304 nodes, 65243340 edges, read 0.05s
+# reorder degree: 0.43s
+== 09:06:07 mixed8 T=8 rmat22 --reorder bfs --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest --cfg -a uf
+# rmat22: 4194304 nodes, 65243340 edges, read 0.05s
+# reorder bfs: 0.51s
+# done Wed Dec 16 09:06:08 AM UTC 2026

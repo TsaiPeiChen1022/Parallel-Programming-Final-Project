@@ -1,0 +1,11 @@
+<section id="biglittle" class="alt" lang="zh-TW">
+<p class="eyebrow">RQ2 · 大核 vs 小核</p>
+<h2 class="t" style="margin-bottom:24px">均勻的圖上，小核慢 1.4 倍：依速度加權就能補平</h2>
+<img src="/_blob/0d55938258e956b061a6095463dd7cc5" alt="USA-road 上 8 個 thread 的完成時間：static 時大核約 41–49 ms、小核約 59–70 ms；hetero-static 縮小差距；dynamic,1024 全部約 58 ms" style="width:1664px;height:434px;object-fit:contain;background:#FFFFFF;border-radius:12px">
+<div class="row" style="margin-top:32px">
+<div class="card stage" style="--i:0"><p class="num">1.42×</p><p class="small">road-USA，static：小核平均完成時間 ÷ 大核（時脈比 1.45×）</p></div>
+<div class="card stage" style="--i:1"><p class="num">1.05×</p><p class="small">改用 hetero（大核分到 1.45 倍工作）後的差距</p></div>
+<div class="card stage" style="--i:2"><p class="num-o">−8%</p><p class="small">hetero 比 static 快（road-USA 95.7 → 88.3 ms），但 dynamic 只要 81.0 ms</p></div>
+</div>
+<aside>換一張度數均勻的道路圖來看大小核的影響。static 排程時大核大約 41 到 49 毫秒做完，小核要 59 到 70 毫秒，平均差 1.42 倍，跟兩種核心的時脈比 1.45 很接近，代表這個程式在小核上就是按時脈變慢。我們實作的 hetero 排程讓大核多分 1.45 倍的工作，差距就縮到 1.05 倍，整體快了 8%。不過 dynamic 排程不需要知道任何硬體資訊，自動就達到 81 毫秒，比 hetero 還快。結論是：在大小核 CPU 上，這類不規則程式用動態排程比靜態加權更穩健。</aside>
+</section>
