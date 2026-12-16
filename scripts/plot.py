@@ -109,6 +109,13 @@ ALG = [("uf:default", "Union-find (serial)"), ("bfs:default", "BFS (serial)"),
 ALG_COLOR = {k: SLOTS[i] for i, (k, _) in enumerate(ALG)}
 df = load("algos")
 if df is not None:
+    # ECL's own rmat22 / r4-2e23 files: only for the CPU/GPU comparison, kept out of the E1 figures
+    ecl = df[df.graph.str.endswith("-ecl")]
+    if len(ecl):
+        t = ecl[ecl.threads == 8].groupby(["graph", "impl", "variant"]).time_s.median().unstack(["impl", "variant"])
+        md.append("## ECL-site versions of rmat22 / r4-2e23 (CPU/GPU comparison), 8 threads: time [ms]\n\n"
+                  + (t * 1e3).round(1).to_markdown() + "\n")
+    df = df[~df.graph.str.endswith("-ecl")].copy()
     df.loc[df.impl == "ecl-base", "label"] = "ecl-cc:baseline"
     m = med(df, ["graph", "label"])
     t = m.pivot(index="graph", columns="label", values="time_s").loc[order_graphs(m.graph)]
