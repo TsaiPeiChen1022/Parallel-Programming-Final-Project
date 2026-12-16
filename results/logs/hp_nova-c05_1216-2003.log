@@ -1,0 +1,510 @@
+# Wed Dec 16 08:03:22 PM UTC 2026  nova-c05  exp=hp  commit=24d4dbd
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 20:03:22 mixed8 T=8 2d-2e20 --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest
+# 2d-2e20: 1048576 nodes, 4190208 edges, read 0.00s
+# hugepages=0 AnonHugePages=0 kB
+== 20:03:22 mixed8 T=8 2d-2e20 --hugepages --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest
+# 2d-2e20: 1048576 nodes, 4190208 edges, read 0.00s
+# hugepages=1 AnonHugePages=26624 kB
+== 20:03:22 mixed8 T=8 2d-2e20 --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest
+# 2d-2e20: 1048576 nodes, 4190208 edges, read 0.00s
+# hugepages=0 AnonHugePages=0 kB
+== 20:03:22 mixed8 T=8 2d-2e20 --hugepages --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest
+# 2d-2e20: 1048576 nodes, 4190208 edges, read 0.00s
+# hugepages=1 AnonHugePages=26624 kB
+== 20:03:22 perf hp=0 ro=none 2d-2e20 -a ecl-base
+Events disabled
+# 2d-2e20: 1048576 nodes, 4190208 edges, read 0.00s
+# hugepages=0 AnonHugePages=0 kB
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+cpu,mixed8,ecl-base,default,2d-2e20,1048576,4190208,8,1,0.002650,0,1,1,phases=0.00022/0.00226/0.00016/0.00000
+cpu,mixed8,ecl-base,default,2d-2e20,1048576,4190208,8,2,0.002592,0,1,1,phases=0.00019/0.00232/0.00009/0.00000
+cpu,mixed8,ecl-base,default,2d-2e20,1048576,4190208,8,3,0.002628,0,1,1,phases=0.00018/0.00233/0.00012/0.00000
+cpu,mixed8,ecl-base,default,2d-2e20,1048576,4190208,8,4,0.002523,0,1,1,phases=0.00019/0.00225/0.00009/0.00000
+cpu,mixed8,ecl-base,default,2d-2e20,1048576,4190208,8,5,0.002706,0,1,1,phases=0.00018/0.00239/0.00013/0.00000
+== 20:03:22 perf hp=0 ro=none 2d-2e20 -a ecl-opt --auto --sched dynamic
+Events disabled
+# 2d-2e20: 1048576 nodes, 4190208 edges, read 0.00s
+# hugepages=0 AnonHugePages=0 kB
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+cpu,mixed8,ecl-opt,dynamic+auto2,2d-2e20,1048576,4190208,8,1,0.001054,0,1,1,phases=0.00025/0.00000/0.00072/0.00008
+cpu,mixed8,ecl-opt,dynamic+auto2,2d-2e20,1048576,4190208,8,2,0.001048,0,1,1,phases=0.00025/0.00000/0.00072/0.00008
+cpu,mixed8,ecl-opt,dynamic+auto2,2d-2e20,1048576,4190208,8,3,0.001091,0,1,1,phases=0.00025/0.00000/0.00076/0.00008
+cpu,mixed8,ecl-opt,dynamic+auto2,2d-2e20,1048576,4190208,8,4,0.001119,0,1,1,phases=0.00025/0.00000/0.00078/0.00008
+cpu,mixed8,ecl-opt,dynamic+auto2,2d-2e20,1048576,4190208,8,5,0.001109,0,1,1,phases=0.00025/0.00000/0.00077/0.00008
+== 20:03:22 perf hp=0 ro=none 2d-2e20 -a afforest
+Events disabled
+# 2d-2e20: 1048576 nodes, 4190208 edges, read 0.00s
+# hugepages=0 AnonHugePages=0 kB
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+cpu,mixed8,afforest,r2,2d-2e20,1048576,4190208,8,1,0.001307,0,1,1,phases=0.00118/0.00005/0.00007/0.00000;skip=1.0000
+cpu,mixed8,afforest,r2,2d-2e20,1048576,4190208,8,2,0.001347,0,1,1,phases=0.00122/0.00006/0.00007/0.00000;skip=1.0000
+cpu,mixed8,afforest,r2,2d-2e20,1048576,4190208,8,3,0.001304,0,1,1,phases=0.00118/0.00006/0.00007/0.00000;skip=1.0000
+cpu,mixed8,afforest,r2,2d-2e20,1048576,4190208,8,4,0.001309,0,1,1,phases=0.00118/0.00006/0.00007/0.00000;skip=1.0000
+cpu,mixed8,afforest,r2,2d-2e20,1048576,4190208,8,5,0.001325,0,1,1,phases=0.00120/0.00006/0.00007/0.00000;skip=1.0000
+== 20:03:22 perf hp=1 ro=none 2d-2e20 -a ecl-base
+Events disabled
+# 2d-2e20: 1048576 nodes, 4190208 edges, read 0.00s
+# hugepages=1 AnonHugePages=26624 kB
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+cpu,mixed8,ecl-base,default+hp,2d-2e20,1048576,4190208,8,1,0.002742,0,1,1,phases=0.00020/0.00238/0.00016/0.00000;thp_kb=26624
+cpu,mixed8,ecl-base,default+hp,2d-2e20,1048576,4190208,8,2,0.002708,0,1,1,phases=0.00023/0.00235/0.00012/0.00000;thp_kb=26624
+cpu,mixed8,ecl-base,default+hp,2d-2e20,1048576,4190208,8,3,0.002633,0,1,1,phases=0.00023/0.00231/0.00009/0.00000;thp_kb=26624
+cpu,mixed8,ecl-base,default+hp,2d-2e20,1048576,4190208,8,4,0.002649,0,1,1,phases=0.00018/0.00231/0.00016/0.00000;thp_kb=26624
+cpu,mixed8,ecl-base,default+hp,2d-2e20,1048576,4190208,8,5,0.002625,0,1,1,phases=0.00020/0.00234/0.00009/0.00000;thp_kb=26624
+== 20:03:22 perf hp=1 ro=none 2d-2e20 -a ecl-opt --auto --sched dynamic
+Events disabled
+# 2d-2e20: 1048576 nodes, 4190208 edges, read 0.00s
+# hugepages=1 AnonHugePages=26624 kB
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+cpu,mixed8,ecl-opt,dynamic+auto2+hp,2d-2e20,1048576,4190208,8,1,0.001417,0,1,1,phases=0.00025/0.00000/0.00107/0.00009;thp_kb=26624
+cpu,mixed8,ecl-opt,dynamic+auto2+hp,2d-2e20,1048576,4190208,8,2,0.001198,0,1,1,phases=0.00029/0.00000/0.00083/0.00008;thp_kb=26624
+cpu,mixed8,ecl-opt,dynamic+auto2+hp,2d-2e20,1048576,4190208,8,3,0.001198,0,1,1,phases=0.00028/0.00000/0.00084/0.00008;thp_kb=26624
+cpu,mixed8,ecl-opt,dynamic+auto2+hp,2d-2e20,1048576,4190208,8,4,0.001098,0,1,1,phases=0.00027/0.00000/0.00074/0.00009;thp_kb=26624
+cpu,mixed8,ecl-opt,dynamic+auto2+hp,2d-2e20,1048576,4190208,8,5,0.001119,0,1,1,phases=0.00027/0.00000/0.00076/0.00009;thp_kb=26624
+== 20:03:22 perf hp=1 ro=none 2d-2e20 -a afforest
+Events disabled
+# 2d-2e20: 1048576 nodes, 4190208 edges, read 0.00s
+# hugepages=1 AnonHugePages=26624 kB
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+cpu,mixed8,afforest,r2+hp,2d-2e20,1048576,4190208,8,1,0.001366,0,1,1,phases=0.00123/0.00006/0.00007/0.00000;skip=1.0000;thp_kb=26624
+cpu,mixed8,afforest,r2+hp,2d-2e20,1048576,4190208,8,2,0.001339,0,1,1,phases=0.00121/0.00006/0.00007/0.00000;skip=1.0000;thp_kb=26624
+cpu,mixed8,afforest,r2+hp,2d-2e20,1048576,4190208,8,3,0.001328,0,1,1,phases=0.00120/0.00006/0.00007/0.00000;skip=1.0000;thp_kb=26624
+cpu,mixed8,afforest,r2+hp,2d-2e20,1048576,4190208,8,4,0.001340,0,1,1,phases=0.00121/0.00006/0.00007/0.00000;skip=1.0000;thp_kb=26624
+cpu,mixed8,afforest,r2+hp,2d-2e20,1048576,4190208,8,5,0.001324,0,1,1,phases=0.00120/0.00006/0.00007/0.00000;skip=1.0000;thp_kb=26624
+# done Wed Dec 16 08:03:22 PM UTC 2026
+# Wed Dec 16 08:03:22 PM UTC 2026  nova-c05  exp=hp  commit=24d4dbd
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 20:03:22 mixed8 T=8 USA-road-d.USA --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest
+# USA-road-d.USA: 23947347 nodes, 57708624 edges, read 0.05s
+# hugepages=0 AnonHugePages=0 kB
+== 20:03:24 mixed8 T=8 USA-road-d.USA --hugepages --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest
+# USA-road-d.USA: 23947347 nodes, 57708624 edges, read 0.02s
+# hugepages=1 AnonHugePages=415744 kB
+== 20:03:26 mixed8 T=8 USA-road-d.USA --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest
+# USA-road-d.USA: 23947347 nodes, 57708624 edges, read 0.05s
+# hugepages=0 AnonHugePages=0 kB
+== 20:03:29 mixed8 T=8 USA-road-d.USA --hugepages --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest
+# USA-road-d.USA: 23947347 nodes, 57708624 edges, read 0.02s
+# hugepages=1 AnonHugePages=415744 kB
+== 20:03:30 perf hp=0 ro=none USA-road-d.USA -a ecl-base
+Events disabled
+# USA-road-d.USA: 23947347 nodes, 57708624 edges, read 0.05s
+# hugepages=0 AnonHugePages=0 kB
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+cpu,mixed8,ecl-base,default,USA-road-d.USA,23947347,57708624,8,1,0.077500,0,1,1,phases=0.01210/0.05177/0.01363/0.00000
+cpu,mixed8,ecl-base,default,USA-road-d.USA,23947347,57708624,8,2,0.080596,0,1,1,phases=0.01464/0.05163/0.01433/0.00000
+cpu,mixed8,ecl-base,default,USA-road-d.USA,23947347,57708624,8,3,0.077857,0,1,1,phases=0.01369/0.05031/0.01386/0.00000
+cpu,mixed8,ecl-base,default,USA-road-d.USA,23947347,57708624,8,4,0.082242,0,1,1,phases=0.01518/0.05316/0.01390/0.00000
+cpu,mixed8,ecl-base,default,USA-road-d.USA,23947347,57708624,8,5,0.082074,0,1,1,phases=0.01565/0.05262/0.01380/0.00000
+== 20:03:32 perf hp=0 ro=none USA-road-d.USA -a ecl-opt --auto --sched dynamic
+Events disabled
+# USA-road-d.USA: 23947347 nodes, 57708624 edges, read 0.05s
+# hugepages=0 AnonHugePages=0 kB
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+cpu,mixed8,ecl-opt,dynamic+auto2,USA-road-d.USA,23947347,57708624,8,1,0.076322,0,1,1,phases=0.01348/0.00000/0.05464/0.00819
+cpu,mixed8,ecl-opt,dynamic+auto2,USA-road-d.USA,23947347,57708624,8,2,0.076624,0,1,1,phases=0.01384/0.00000/0.05463/0.00815
+cpu,mixed8,ecl-opt,dynamic+auto2,USA-road-d.USA,23947347,57708624,8,3,0.076744,0,1,1,phases=0.01389/0.00000/0.05480/0.00805
+cpu,mixed8,ecl-opt,dynamic+auto2,USA-road-d.USA,23947347,57708624,8,4,0.076772,0,1,1,phases=0.01390/0.00000/0.05478/0.00809
+cpu,mixed8,ecl-opt,dynamic+auto2,USA-road-d.USA,23947347,57708624,8,5,0.076798,0,1,1,phases=0.01376/0.00000/0.05491/0.00813
+== 20:03:33 perf hp=0 ro=none USA-road-d.USA -a afforest
+Events disabled
+# USA-road-d.USA: 23947347 nodes, 57708624 edges, read 0.05s
+# hugepages=0 AnonHugePages=0 kB
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+cpu,mixed8,afforest,r2,USA-road-d.USA,23947347,57708624,8,1,0.075035,0,1,1,phases=0.06554/0.00692/0.00257/0.00000;skip=0.9586
+cpu,mixed8,afforest,r2,USA-road-d.USA,23947347,57708624,8,2,0.074735,0,1,1,phases=0.06524/0.00693/0.00256/0.00000;skip=0.9586
+cpu,mixed8,afforest,r2,USA-road-d.USA,23947347,57708624,8,3,0.074631,0,1,1,phases=0.06510/0.00696/0.00258/0.00000;skip=0.9586
+cpu,mixed8,afforest,r2,USA-road-d.USA,23947347,57708624,8,4,0.074834,0,1,1,phases=0.06535/0.00691/0.00257/0.00000;skip=0.9586
+cpu,mixed8,afforest,r2,USA-road-d.USA,23947347,57708624,8,5,0.074770,0,1,1,phases=0.06526/0.00694/0.00257/0.00000;skip=0.9586
+== 20:03:34 perf hp=1 ro=none USA-road-d.USA -a ecl-base
+Events disabled
+# USA-road-d.USA: 23947347 nodes, 57708624 edges, read 0.02s
+# hugepages=1 AnonHugePages=415744 kB
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+cpu,mixed8,ecl-base,default+hp,USA-road-d.USA,23947347,57708624,8,1,0.074516,0,1,1,phases=0.01218/0.04888/0.01346/0.00000;thp_kb=415744
+cpu,mixed8,ecl-base,default+hp,USA-road-d.USA,23947347,57708624,8,2,0.079431,0,1,1,phases=0.01503/0.05074/0.01367/0.00000;thp_kb=415744
+cpu,mixed8,ecl-base,default+hp,USA-road-d.USA,23947347,57708624,8,3,0.078381,0,1,1,phases=0.01365/0.05128/0.01345/0.00000;thp_kb=415744
+cpu,mixed8,ecl-base,default+hp,USA-road-d.USA,23947347,57708624,8,4,0.080181,0,1,1,phases=0.01485/0.05114/0.01419/0.00000;thp_kb=415744
+cpu,mixed8,ecl-base,default+hp,USA-road-d.USA,23947347,57708624,8,5,0.081967,0,1,1,phases=0.01468/0.05319/0.01410/0.00000;thp_kb=415744
+== 20:03:35 perf hp=1 ro=none USA-road-d.USA -a ecl-opt --auto --sched dynamic
+Events disabled
+# USA-road-d.USA: 23947347 nodes, 57708624 edges, read 0.02s
+# hugepages=1 AnonHugePages=415744 kB
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+cpu,mixed8,ecl-opt,dynamic+auto2+hp,USA-road-d.USA,23947347,57708624,8,1,0.075413,0,1,1,phases=0.01272/0.00000/0.05464/0.00805;thp_kb=415744
+cpu,mixed8,ecl-opt,dynamic+auto2+hp,USA-road-d.USA,23947347,57708624,8,2,0.075859,0,1,1,phases=0.01342/0.00000/0.05441/0.00804;thp_kb=415744
+cpu,mixed8,ecl-opt,dynamic+auto2+hp,USA-road-d.USA,23947347,57708624,8,3,0.075905,0,1,1,phases=0.01343/0.00000/0.05449/0.00798;thp_kb=415744
+cpu,mixed8,ecl-opt,dynamic+auto2+hp,USA-road-d.USA,23947347,57708624,8,4,0.076121,0,1,1,phases=0.01336/0.00000/0.05475/0.00801;thp_kb=415744
+cpu,mixed8,ecl-opt,dynamic+auto2+hp,USA-road-d.USA,23947347,57708624,8,5,0.075820,0,1,1,phases=0.01307/0.00000/0.05479/0.00796;thp_kb=415744
+== 20:03:35 perf hp=1 ro=none USA-road-d.USA -a afforest
+Events disabled
+# USA-road-d.USA: 23947347 nodes, 57708624 edges, read 0.02s
+# hugepages=1 AnonHugePages=415744 kB
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+cpu,mixed8,afforest,r2+hp,USA-road-d.USA,23947347,57708624,8,1,0.073447,0,1,1,phases=0.06430/0.00660/0.00254/0.00000;skip=0.9586;thp_kb=415744
+cpu,mixed8,afforest,r2+hp,USA-road-d.USA,23947347,57708624,8,2,0.073718,0,1,1,phases=0.06451/0.00665/0.00255/0.00000;skip=0.9586;thp_kb=415744
+cpu,mixed8,afforest,r2+hp,USA-road-d.USA,23947347,57708624,8,3,0.073587,0,1,1,phases=0.06441/0.00665/0.00253/0.00000;skip=0.9586;thp_kb=415744
+cpu,mixed8,afforest,r2+hp,USA-road-d.USA,23947347,57708624,8,4,0.073644,0,1,1,phases=0.06446/0.00662/0.00256/0.00000;skip=0.9586;thp_kb=415744
+cpu,mixed8,afforest,r2+hp,USA-road-d.USA,23947347,57708624,8,5,0.073935,0,1,1,phases=0.06474/0.00662/0.00257/0.00000;skip=0.9586;thp_kb=415744
+== 20:03:36 perf hp=0 ro=bfs USA-road-d.USA -a ecl-base
+Events disabled
+# USA-road-d.USA: 23947347 nodes, 57708624 edges, read 0.05s
+# reorder bfs: 0.72s
+# hugepages=0 AnonHugePages=0 kB
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+cpu,mixed8,ecl-base,default+ro-bfs,USA-road-d.USA,23947347,57708624,8,1,0.040826,0,1,1,phases=0.00785/0.03037/0.00261/0.00000
+cpu,mixed8,ecl-base,default+ro-bfs,USA-road-d.USA,23947347,57708624,8,2,0.041417,0,1,1,phases=0.00770/0.03080/0.00292/0.00000
+cpu,mixed8,ecl-base,default+ro-bfs,USA-road-d.USA,23947347,57708624,8,3,0.041359,0,1,1,phases=0.00783/0.03059/0.00293/0.00000
+cpu,mixed8,ecl-base,default+ro-bfs,USA-road-d.USA,23947347,57708624,8,4,0.040871,0,1,1,phases=0.00784/0.03051/0.00252/0.00000
+cpu,mixed8,ecl-base,default+ro-bfs,USA-road-d.USA,23947347,57708624,8,5,0.040879,0,1,1,phases=0.00789/0.03030/0.00269/0.00000
+== 20:03:38 perf hp=0 ro=bfs USA-road-d.USA -a ecl-opt --auto --sched dynamic
+Events disabled
+# USA-road-d.USA: 23947347 nodes, 57708624 edges, read 0.05s
+# reorder bfs: 0.72s
+# hugepages=0 AnonHugePages=0 kB
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+cpu,mixed8,ecl-opt,dynamic+auto2+ro-bfs,USA-road-d.USA,23947347,57708624,8,1,0.049631,0,1,1,phases=0.00849/0.00000/0.03715/0.00398
+cpu,mixed8,ecl-opt,dynamic+auto2+ro-bfs,USA-road-d.USA,23947347,57708624,8,2,0.049817,0,1,1,phases=0.00866/0.00000/0.03719/0.00396
+cpu,mixed8,ecl-opt,dynamic+auto2+ro-bfs,USA-road-d.USA,23947347,57708624,8,3,0.050012,0,1,1,phases=0.00869/0.00000/0.03735/0.00398
+cpu,mixed8,ecl-opt,dynamic+auto2+ro-bfs,USA-road-d.USA,23947347,57708624,8,4,0.049868,0,1,1,phases=0.00865/0.00000/0.03718/0.00403
+cpu,mixed8,ecl-opt,dynamic+auto2+ro-bfs,USA-road-d.USA,23947347,57708624,8,5,0.050051,0,1,1,phases=0.00875/0.00000/0.03731/0.00399
+== 20:03:39 perf hp=0 ro=bfs USA-road-d.USA -a afforest
+Events disabled
+# USA-road-d.USA: 23947347 nodes, 57708624 edges, read 0.05s
+# reorder bfs: 0.71s
+# hugepages=0 AnonHugePages=0 kB
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+cpu,mixed8,afforest,r2+ro-bfs,USA-road-d.USA,23947347,57708624,8,1,0.034475,0,1,1,phases=0.03124/0.00163/0.00161/0.00000;skip=1.0000
+cpu,mixed8,afforest,r2+ro-bfs,USA-road-d.USA,23947347,57708624,8,2,0.034896,0,1,1,phases=0.03153/0.00170/0.00167/0.00000;skip=1.0000
+cpu,mixed8,afforest,r2+ro-bfs,USA-road-d.USA,23947347,57708624,8,3,0.034793,0,1,1,phases=0.03145/0.00165/0.00169/0.00000;skip=1.0000
+cpu,mixed8,afforest,r2+ro-bfs,USA-road-d.USA,23947347,57708624,8,4,0.034833,0,1,1,phases=0.03144/0.00173/0.00167/0.00000;skip=1.0000
+cpu,mixed8,afforest,r2+ro-bfs,USA-road-d.USA,23947347,57708624,8,5,0.034732,0,1,1,phases=0.03136/0.00170/0.00167/0.00000;skip=1.0000
+# done Wed Dec 16 08:03:41 PM UTC 2026
+# Wed Dec 16 08:03:41 PM UTC 2026  nova-c05  exp=hp  commit=24d4dbd
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 20:03:41 mixed8 T=8 europe_osm --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest
+# europe_osm: 50912018 nodes, 108109320 edges, read 0.10s
+# hugepages=0 AnonHugePages=0 kB
+== 20:03:44 mixed8 T=8 europe_osm --hugepages --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest
+# europe_osm: 50912018 nodes, 108109320 edges, read 0.04s
+# hugepages=1 AnonHugePages=825344 kB
+== 20:03:47 mixed8 T=8 europe_osm --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest
+# europe_osm: 50912018 nodes, 108109320 edges, read 0.10s
+# hugepages=0 AnonHugePages=0 kB
+== 20:03:51 mixed8 T=8 europe_osm --hugepages --cfg -a ecl-base --cfg -a ecl-opt --auto --sched dynamic --cfg -a afforest
+# europe_osm: 50912018 nodes, 108109320 edges, read 0.04s
+# hugepages=1 AnonHugePages=825344 kB
+== 20:03:54 perf hp=0 ro=none europe_osm -a ecl-base
+Events disabled
+# europe_osm: 50912018 nodes, 108109320 edges, read 0.10s
+# hugepages=0 AnonHugePages=0 kB
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+cpu,mixed8,ecl-base,default,europe_osm,50912018,108109320,8,1,0.123960,0,1,1,phases=0.01661/0.08129/0.02606/0.00000
+cpu,mixed8,ecl-base,default,europe_osm,50912018,108109320,8,2,0.123840,0,1,1,phases=0.01657/0.08205/0.02522/0.00000
+cpu,mixed8,ecl-base,default,europe_osm,50912018,108109320,8,3,0.122744,0,1,1,phases=0.01566/0.08144/0.02564/0.00000
+cpu,mixed8,ecl-base,default,europe_osm,50912018,108109320,8,4,0.124306,0,1,1,phases=0.01671/0.08184/0.02576/0.00000
+cpu,mixed8,ecl-base,default,europe_osm,50912018,108109320,8,5,0.122917,0,1,1,phases=0.01631/0.08105/0.02555/0.00000
+== 20:03:56 perf hp=0 ro=none europe_osm -a ecl-opt --auto --sched dynamic
+Events disabled
+# europe_osm: 50912018 nodes, 108109320 edges, read 0.10s
+# hugepages=0 AnonHugePages=0 kB
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+cpu,mixed8,ecl-opt,dynamic+auto2,europe_osm,50912018,108109320,8,1,0.106825,0,1,1,phases=0.01695/0.00000/0.07020/0.01967
+cpu,mixed8,ecl-opt,dynamic+auto2,europe_osm,50912018,108109320,8,2,0.107222,0,1,1,phases=0.01743/0.00000/0.07025/0.01954
+cpu,mixed8,ecl-opt,dynamic+auto2,europe_osm,50912018,108109320,8,3,0.107146,0,1,1,phases=0.01729/0.00000/0.07025/0.01961
+cpu,mixed8,ecl-opt,dynamic+auto2,europe_osm,50912018,108109320,8,4,0.107093,0,1,1,phases=0.01732/0.00000/0.07020/0.01957
+cpu,mixed8,ecl-opt,dynamic+auto2,europe_osm,50912018,108109320,8,5,0.107487,0,1,1,phases=0.01728/0.00000/0.07046/0.01974
+== 20:03:57 perf hp=0 ro=none europe_osm -a afforest
+Events disabled
+# europe_osm: 50912018 nodes, 108109320 edges, read 0.10s
+# hugepages=0 AnonHugePages=0 kB
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+cpu,mixed8,afforest,r2,europe_osm,50912018,108109320,8,1,0.142107,0,1,1,phases=0.13515/0.00334/0.00362/0.00000;skip=0.9999
+cpu,mixed8,afforest,r2,europe_osm,50912018,108109320,8,2,0.143139,0,1,1,phases=0.13620/0.00335/0.00359/0.00000;skip=0.9999
+cpu,mixed8,afforest,r2,europe_osm,50912018,108109320,8,3,0.143424,0,1,1,phases=0.13648/0.00336/0.00359/0.00000;skip=0.9999
+cpu,mixed8,afforest,r2,europe_osm,50912018,108109320,8,4,0.142920,0,1,1,phases=0.13597/0.00333/0.00362/0.00000;skip=0.9999
+cpu,mixed8,afforest,r2,europe_osm,50912018,108109320,8,5,0.143185,0,1,1,phases=0.13620/0.00336/0.00363/0.00000;skip=0.9999
+== 20:03:59 perf hp=1 ro=none europe_osm -a ecl-base
+Events disabled
+# europe_osm: 50912018 nodes, 108109320 edges, read 0.04s
+# hugepages=1 AnonHugePages=825344 kB
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+cpu,mixed8,ecl-base,default+hp,europe_osm,50912018,108109320,8,1,0.118486,0,1,1,phases=0.01642/0.07761/0.02446/0.00000;thp_kb=825344
+cpu,mixed8,ecl-base,default+hp,europe_osm,50912018,108109320,8,2,0.119232,0,1,1,phases=0.01587/0.07865/0.02471/0.00000;thp_kb=825344
+cpu,mixed8,ecl-base,default+hp,europe_osm,50912018,108109320,8,3,0.119271,0,1,1,phases=0.01627/0.07858/0.02443/0.00000;thp_kb=825344
+cpu,mixed8,ecl-base,default+hp,europe_osm,50912018,108109320,8,4,0.119602,0,1,1,phases=0.01576/0.07920/0.02464/0.00000;thp_kb=825344
+cpu,mixed8,ecl-base,default+hp,europe_osm,50912018,108109320,8,5,0.117223,0,1,1,phases=0.01648/0.07591/0.02483/0.00000;thp_kb=825344
+== 20:04:00 perf hp=1 ro=none europe_osm -a ecl-opt --auto --sched dynamic
+Events disabled
+# europe_osm: 50912018 nodes, 108109320 edges, read 0.04s
+# hugepages=1 AnonHugePages=825344 kB
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+cpu,mixed8,ecl-opt,dynamic+auto2+hp,europe_osm,50912018,108109320,8,1,0.101994,0,1,1,phases=0.01561/0.00000/0.06695/0.01943;thp_kb=825344
+cpu,mixed8,ecl-opt,dynamic+auto2+hp,europe_osm,50912018,108109320,8,2,0.102203,0,1,1,phases=0.01588/0.00000/0.06696/0.01936;thp_kb=825344
+cpu,mixed8,ecl-opt,dynamic+auto2+hp,europe_osm,50912018,108109320,8,3,0.102166,0,1,1,phases=0.01575/0.00000/0.06699/0.01942;thp_kb=825344
+cpu,mixed8,ecl-opt,dynamic+auto2+hp,europe_osm,50912018,108109320,8,4,0.102183,0,1,1,phases=0.01571/0.00000/0.06707/0.01940;thp_kb=825344
+cpu,mixed8,ecl-opt,dynamic+auto2+hp,europe_osm,50912018,108109320,8,5,0.102480,0,1,1,phases=0.01593/0.00000/0.06712/0.01943;thp_kb=825344
+== 20:04:02 perf hp=1 ro=none europe_osm -a afforest
+Events disabled
+# europe_osm: 50912018 nodes, 108109320 edges, read 0.04s
+# hugepages=1 AnonHugePages=825344 kB
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+cpu,mixed8,afforest,r2+hp,europe_osm,50912018,108109320,8,1,0.133627,0,1,1,phases=0.12682/0.00332/0.00348/0.00000;skip=0.9999;thp_kb=825344
+cpu,mixed8,afforest,r2+hp,europe_osm,50912018,108109320,8,2,0.134964,0,1,1,phases=0.12813/0.00334/0.00349/0.00000;skip=0.9999;thp_kb=825344
+cpu,mixed8,afforest,r2+hp,europe_osm,50912018,108109320,8,3,0.134881,0,1,1,phases=0.12804/0.00332/0.00353/0.00000;skip=0.9999;thp_kb=825344
+cpu,mixed8,afforest,r2+hp,europe_osm,50912018,108109320,8,4,0.134721,0,1,1,phases=0.12790/0.00333/0.00349/0.00000;skip=0.9999;thp_kb=825344
+cpu,mixed8,afforest,r2+hp,europe_osm,50912018,108109320,8,5,0.134365,0,1,1,phases=0.12754/0.00332/0.00351/0.00000;skip=0.9999;thp_kb=825344
+== 20:04:03 perf hp=0 ro=bfs europe_osm -a ecl-base
+Events disabled
+# europe_osm: 50912018 nodes, 108109320 edges, read 0.10s
+# reorder bfs: 1.62s
+# hugepages=0 AnonHugePages=0 kB
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+cpu,mixed8,ecl-base,default+ro-bfs,europe_osm,50912018,108109320,8,1,0.085418,0,1,1,phases=0.01560/0.06521/0.00461/0.00000
+cpu,mixed8,ecl-base,default+ro-bfs,europe_osm,50912018,108109320,8,2,0.090776,0,1,1,phases=0.01748/0.06832/0.00497/0.00000
+cpu,mixed8,ecl-base,default+ro-bfs,europe_osm,50912018,108109320,8,3,0.085841,0,1,1,phases=0.01568/0.06524/0.00492/0.00000
+cpu,mixed8,ecl-base,default+ro-bfs,europe_osm,50912018,108109320,8,4,0.087035,0,1,1,phases=0.01649/0.06574/0.00480/0.00000
+cpu,mixed8,ecl-base,default+ro-bfs,europe_osm,50912018,108109320,8,5,0.086705,0,1,1,phases=0.01567/0.06598/0.00506/0.00000
+== 20:04:06 perf hp=0 ro=bfs europe_osm -a ecl-opt --auto --sched dynamic
+Events disabled
+# europe_osm: 50912018 nodes, 108109320 edges, read 0.10s
+# reorder bfs: 1.61s
+# hugepages=0 AnonHugePages=0 kB
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+cpu,mixed8,ecl-opt,dynamic+auto2+ro-bfs,europe_osm,50912018,108109320,8,1,0.080036,0,1,1,phases=0.01692/0.00000/0.05578/0.00734
+cpu,mixed8,ecl-opt,dynamic+auto2+ro-bfs,europe_osm,50912018,108109320,8,2,0.080011,0,1,1,phases=0.01706/0.00000/0.05551/0.00744
+cpu,mixed8,ecl-opt,dynamic+auto2+ro-bfs,europe_osm,50912018,108109320,8,3,0.079763,0,1,1,phases=0.01710/0.00000/0.05525/0.00741
+cpu,mixed8,ecl-opt,dynamic+auto2+ro-bfs,europe_osm,50912018,108109320,8,4,0.079851,0,1,1,phases=0.01705/0.00000/0.05546/0.00734
+cpu,mixed8,ecl-opt,dynamic+auto2+ro-bfs,europe_osm,50912018,108109320,8,5,0.080380,0,1,1,phases=0.01728/0.00000/0.05570/0.00740
+== 20:04:09 perf hp=0 ro=bfs europe_osm -a afforest
+Events disabled
+# europe_osm: 50912018 nodes, 108109320 edges, read 0.10s
+# reorder bfs: 1.62s
+# hugepages=0 AnonHugePages=0 kB
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+Events enabled
+Events disabled
+cpu,mixed8,afforest,r2+ro-bfs,europe_osm,50912018,108109320,8,1,0.072418,0,1,1,phases=0.06536/0.00350/0.00356/0.00000;skip=1.0000
+cpu,mixed8,afforest,r2+ro-bfs,europe_osm,50912018,108109320,8,2,0.072736,0,1,1,phases=0.06574/0.00337/0.00362/0.00000;skip=1.0000
+cpu,mixed8,afforest,r2+ro-bfs,europe_osm,50912018,108109320,8,3,0.072563,0,1,1,phases=0.06552/0.00348/0.00357/0.00000;skip=1.0000
+cpu,mixed8,afforest,r2+ro-bfs,europe_osm,50912018,108109320,8,4,0.072574,0,1,1,phases=0.06543/0.00355/0.00360/0.00000;skip=1.0000
+cpu,mixed8,afforest,r2+ro-bfs,europe_osm,50912018,108109320,8,5,0.072835,0,1,1,phases=0.06583/0.00344/0.00356/0.00000;skip=1.0000
+# done Wed Dec 16 08:04:11 PM UTC 2026

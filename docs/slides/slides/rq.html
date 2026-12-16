@@ -1,8 +1,8 @@
 <section id="rq" lang="zh-TW">
 <p class="eyebrow">研究問題</p>
-<h2 class="t">三個問題，七組實驗</h2>
+<h2 class="t">三個問題，九組實驗</h2>
 <div class="rq stage" style="--i:0"><p class="tag">RQ1</p><div style="flex:1"><p class="q">圖的結構如何決定哪個平行演算法最快？</p><p class="small">18 張圖 × 7 種演算法（ECL-CC、Afforest、Shiloach-Vishkin、label propagation、serial union-find / BFS）；並測頂點重新編號的影響。</p></div></div>
 <div class="rq stage" style="--i:1"><p class="tag">RQ2</p><div style="flex:1"><p class="q">在 4 大核 + 4 小核的 CPU 上，排程如何影響負載平衡？</p><p class="small">13 種排程 × 只用大核 / 只用小核 / 大小核混用，紀錄每個 thread 的完成時間；依核心速度加權的 static 切分；strong scaling。</p></div></div>
-<div class="rq stage" style="--i:2;border-bottom:2px solid #D5DAE3"><p class="tag">RQ3</p><div style="flex:1"><p class="q">能否在 baseline 表現差的圖上加速，而且不拖慢其他圖？</p><p class="small">四項優化逐項加入的 ablation、參數敏感度（高度數門檻、取樣輪數）。</p></div></div>
-<aside>我們的研究問題有三個。RQ1：圖的結構怎麼決定哪個演算法最快，我們跑了 18 張圖、7 種演算法，另外也測了頂點重新編號的影響。RQ2：在課程叢集這種 4 大核加 4 小核的 CPU 上，排程方式怎麼影響負載平衡，我們紀錄每一個 thread 的完成時間來看不平衡發生在哪。RQ3：能不能在 baseline 表現差的圖上加速，而且不讓其他圖變慢，我們用 ablation 逐項量化。</aside>
+<div class="rq stage" style="--i:2;border-bottom:2px solid #D5DAE3"><p class="tag">RQ3</p><div style="flex:1"><p class="q">能否在 baseline 表現差的圖上加速，而且不拖慢其他圖？</p><p class="small">四項優化逐項加入的 ablation、參數敏感度（高度數門檻、取樣輪數）；硬體計數器分析（大頁面、cache、IPC）與由此找到的優化。</p></div></div>
+<aside>我們的研究問題有三個。RQ1：圖的結構怎麼決定哪個演算法最快，我們跑了 18 張圖、7 種演算法，另外也測了頂點重新編號的影響。RQ2：在課程叢集這種 4 大核加 4 小核的 CPU 上，排程方式怎麼影響負載平衡，我們紀錄每一個 thread 的完成時間來看不平衡發生在哪。RQ3：能不能在 baseline 表現差的圖上加速，而且不讓其他圖變慢，我們用 ablation 逐項量化，最後再用硬體計數器分析原因，並由此找到一個新的優化。</aside>
 </section>

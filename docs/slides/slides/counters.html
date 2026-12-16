@@ -1,0 +1,12 @@
+<section id="counters" lang="zh-TW" style="padding:72px 128px">
+<p class="eyebrow">E7 · 硬體計數器（perf stat，每顆 CPU 分開，只計計時的執行）</p>
+<h2 class="t" style="margin-bottom:20px;font-size:50px">大頁面讓 page walk 幾乎消失，時間只快 0–11%：瓶頸不在 TLB</h2>
+<img src="/_blob/79c3759887480eb3b4646f7b99b5e326" alt="左：12 張圖上原版 ECL-CC、ours、Afforest 使用 2 MB 大頁面相對 4 KB 頁的加速比，大多在 0.93 到 1.11 之間；右：ours 每條邊的 L2 DTLB miss，4 KB 頁 0.002 到 0.046，2 MB 頁幾乎為 0" style="width:1664px;height:480px;object-fit:contain;background:#FFFFFF;border-radius:12px">
+<div class="row" style="margin-top:24px;gap:24px">
+<div class="card stage" style="--i:0;padding:20px 24px;gap:6px"><p class="ko">Afforest 為何在網頁圖快</p><p class="small">每條邊指令 uk-2002 4.3 vs ours 7.3；DRAM fill 相近 → 做的事少，不是記憶體較好。</p></div>
+<div class="card stage" style="--i:1;padding:20px 24px;gap:6px"><p class="k">BFS 重排</p><p class="small">road-USA 原版：指令數不變，DRAM fill 0.017 → 0.010／邊，IPC 1.0 → 1.8。</p></div>
+<div class="card stage" style="--i:2;padding:20px 24px;gap:6px"><p class="ko">hub 排前面</p><p class="small">原版 kron 8 核只有約 1.5 核在跑：guided 的第一個 chunk。換成 dynamic：31 → 19 ms。</p></div>
+<div class="card stage" style="--i:3;padding:20px 24px;gap:6px"><p class="k">小核 IPC 較高</p><p class="small">小核 IPC 是大核的 1.12 倍，所以只慢約 1.25 倍，比時脈比 1.45 小。</p></div>
+</div>
+<aside>前面的結果告訴我們誰快，這一頁用硬體計數器看為什麼。我們用 perf stat 每顆 CPU 分開計數，而且由程式在每次計時的執行前後開關，只算演算法本身。先看大頁面：用 2 MB 的大頁面之後，我們的版本每條邊的 page walk 降到原本的十三分之一到五十二分之一，幾乎消失，可是時間只快了 0 到 11%，所以 TLB 不是 connected components 的主要瓶頸。第二，Afforest 在網頁圖上比我們快，原因是它每條邊執行的指令少了四到五成，記憶體存取其實差不多。第三，BFS 重排讓道路圖快一倍，是因為 cache miss 少了，指令數完全沒變，IPC 從 1.0 變成 1.8。第四，驗證了上一頁的推測：hub 排在前面時，八顆核心合計只有約 1.5 顆在跑，其他 thread 已經做完在睡覺，問題出在 guided 的第一個大 chunk；同樣的編號換成 dynamic 排程，反而從 31 毫秒變成 19 毫秒。最後一個意外的發現：小核的 IPC 比大核高約 12%，因為時脈低、等記憶體的 cycle 比較少，所以小核實際上只慢 1.25 倍左右。</aside>
+</section>

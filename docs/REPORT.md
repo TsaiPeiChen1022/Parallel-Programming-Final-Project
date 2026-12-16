@@ -51,6 +51,15 @@ OpenMP 版用 `schedule(guided)`；GPU 版依度數分三層（thread / warp / b
    需要抽樣的 14 張圖中，格網、三角網格、均勻隨機圖的偏斜度 ≤ 4.3，有向抽樣較快或相同（r4 差 0.1%）；power-law、網頁、引用、合著圖的偏斜度 ≥ 58.5，雙向抽樣全部較快（快 2–28%）。
    門檻 16 取在兩群之間（約為兩者的幾何平均），4.3–58.5 之間的任何值在這 18 張圖上都得到相同選擇。最大度數需要多掃一次 nindex（O(n)），計入計時。
 
+6. **Init 只看第一個鄰居（`--init-first`，E8；由 E7 的階段時間與計數器分析找到）**：ECL-CC 的 init 逐一掃鄰接表直到找到比 v 小的鄰居；
+   若 v 沒有較小的鄰居，整串鄰接表都白掃。鄰接表排序過時第一個鄰居就是最小的，只看它即可，結果與原本的 init 完全相同；
+   鄰接表沒排序也仍然正確（第一個鄰居 > v 時 v 暫時是 root，主迴圈會處理它所有較小的鄰居；位置 0 仍是 init 邊，skip init edge 照樣成立）。
+   每個點工作量固定，所以這個迴圈改用 static 排程（量到的加速包含「只看一個鄰居」與「static 排程」兩者）。
+7. **大頁面（`--hugepages`，E7）**：圖與 parent 陣列用 2 MB 對齊並 `madvise(MADV_HUGEPAGE)`。節點的 THP 設定是 `madvise`，不加這個時所有陣列都是 4 KB 頁（AnonHugePages = 0）。
+   這是系統層面的設定，對所有演算法都適用，所以不算進「我們的版本」，單獨報告。
+
+**最終版本** = `-a ecl-opt --auto --sched dynamic --init-first`（1–6）。E1–E6 是在加入第 6 項之前做的（variant `dynamic+auto2`），E8 在同一批量測中比較加入前後。
+
 試過但沒有幫助（保留在程式中、寫進報告當 negative result）：取樣前先壓縮 init 森林（`--compress-init`）；雙向取樣（`--sample-undirected`）在某些圖較好、某些較差。
 
 ## 5. 實驗設計
@@ -64,6 +73,8 @@ OpenMP 版用 `schedule(guided)`；GPU 版依度數分三層（thread / warp / b
 | E4 ablation | RQ3 | 逐項加入優化 |
 | E5 reorder | RQ1 | 原始 / BFS / degree / random 頂點編號 |
 | E6 params | RQ3 | heavy 門檻、取樣輪數 k |
+| E7 hp + perf | RQ1–3 | 12 張圖 × 3 演算法 × {4 KB, 2 MB 頁}；`perf stat` 硬體計數器（只計 5 次計時的執行） |
+| E8 init1 | RQ3 | 18 張圖：原版／ours（auto v2）／ours + init-first／Afforest／SV，同一批 |
 
 ## 6. 結果與討論
 
@@ -147,7 +158,7 @@ OpenMP 版用 `schedule(guided)`；GPU 版依度數分三層（thread / warp / b
 - **隨機編號**讓格網與道路圖慢 2–5 倍（Afforest europe 4.8×、ours 2d 4.1×），power-law 圖幾乎不變（rmat、kron 的編號原本就是亂的）→ 道路圖快是因為原始編號的局部性。
 - **BFS 編號**對道路圖幫助最大：road-USA 原版 86 → 43 ms、Afforest 78 → 35 ms、ours 82 → 52 ms。
 - **hub 排前面（度數排序、從最大度數點開始的 BFS）對不同演算法效果相反**：原版 ECL-CC 在 kron 由 34 ms 變成 85–94 ms（慢 2.5–2.8×）、rmat 慢 1.7–1.8×、in-2004（度數排序）慢 2.6×；ours 快 1.7–2.7 倍、Afforest 快 2.9–3.7 倍（ours kron 11 → 6–7 ms、rmat 18 → 7–8 ms；Afforest rmat 20.5 → 5.6 ms）。
-  推測：hub 的鄰接表很長，排在最前面時 guided 的第一個大 chunk 把它們整批給同一個 thread；而抽樣的前 2 條邊剛好都連到 hub，一下子就把大多數點連進最大元件。
+  原因（E7 驗證，見 6.7）：hub 排在最前面時，guided 的第一個（也是最大的）chunk 把 hub 整批給同一個 thread，其他 thread 很快做完就閒著；換成 dynamic 排程，同樣的重排反而讓我們的重寫版從 31 ms 變成 19 ms。抽樣則因為前 2 條邊剛好都連到 hub，一下子就把大多數點連進最大元件。
 - 結論：比較演算法時頂點編號本身就能造成近 3 倍差異，論文數據需要註明編號。
 
 ### 6.6 參數（E6）
@@ -156,10 +167,49 @@ OpenMP 版用 `schedule(guided)`；GPU 版依度數分三層（thread / warp / b
 - **抽樣輪數 k**：ours k = 2 在 12 張圖中大多最佳或接近；k = 1 時跳過 init 邊後實際沒有抽到新邊，kron 57.9 ms vs 12.1 ms。cit-Patents k = 3–4 較好（22 ms vs 28 ms）。Afforest r = 2 最佳（as-skitter、2d 例外 r = 1）。
 - **hetero 權重**（E3b）：最佳大小核權重 1.2–2.0，多數在 1.4–1.6，與時脈比 1.45 一致；但即使最佳權重，power-law 圖仍比 dynamic 慢。
 
+### 6.7 硬體計數器與大頁面（E7，`figures/e7_*.png`）
+
+方法：`perf stat -a -A`（每顆 CPU 分開）搭配 `--control` fifo，由 ccbench 在每次計時的執行前後開關計數，所以只算 5 次計時的執行、不含讀檔與驗證。
+事件：cycles、instructions、L2 DTLB miss（page walk）、L1D demand fill、DRAM demand fill（每次最多 5 個事件，避免多工取樣）。計數時用 `OMP_WAIT_POLICY=passive`，閒置的 thread 睡眠而不是空轉，計數才只反映實際工作。
+大頁面用 `--hugepages`，時間是兩輪交錯量測共 10 次的中位數。所有 720 筆計時紀錄 verified=1；原始資料 `results/cpu_hp.csv`、`results/cpu_perf.csv`，手動診斷紀錄 `results/logs/e7_kron_degree_diagnosis.txt`。
+
+- **大頁面：page walk 幾乎消失，時間只快 0–11%。** ours 每條邊的 L2 DTLB miss 降到原本的 1/13–1/52（europe 0.046 → 0.0009；三種演算法全部在 1/3.5–1/175 之間）。
+  時間的幾何平均加速：原版 1.005、ours 1.026、Afforest 1.045（最多 Afforest cit-Patents 1.11、europe 1.08；原版 0.93–1.08 之間，guided 的波動比效果大）。
+  → page walk 每條邊只有 0.002–0.09 次，**TLB 不是 CC 的主要瓶頸**。
+- **Afforest 在網頁圖上快，是因為做的事少，不是記憶體行為比較好。** 每條邊的指令數 ours ／ Afforest：uk-2002 7.3 ／ 4.3、in-2004 11.0 ／ 6.6、as-skitter 13.0 ／ 6.7、LiveJournal 9.4 ／ 5.3；
+  每條邊的 DRAM demand fill 兩者相近（uk-2002 0.0096 ／ 0.0118），IPC 反而是 ours 較高（uk-2002 1.53 ／ 0.94）。
+  各階段時間顯示 ours 在 uk-2002 上 init 就花了 25.8 ms（全部 78 ms 的 1/3），由此找到 E8 的優化。
+- **抽樣省下的是指令。** kron 上原版每條邊 13.7 個指令、ours 1.8 個（少 7.6 倍），時間快 3 倍；IPC 從 2.4 降到 0.9——剩下的工作多是隨機存取。
+- **BFS 重排讓道路圖快一倍，是因為 cache miss 少了。** road-USA 原版：指令數不變（每條邊 41.5 → 41.0），cycles 40.5 → 22.9，DRAM demand fill 0.017 → 0.0096，L1D demand fill 0.067 → 0.044，IPC 1.02 → 1.79。
+  Afforest 的 DRAM demand fill 降更多（0.036 → 0.0086），所以 BFS 重排後 Afforest 最快。
+- **hub 排前面讓原版變慢，是排程問題（驗證了 6.5 的推測）。** kron 度數排序後原版時間 34 → 86–151 ms（不同批與等待策略），但每條邊的 cycles 反而變少（5.8 → 3.7）。
+  `msr/mperf ÷ msr/tsc`（核心沒有 halt 的時間比例）顯示 8 顆核心合計只有約 1.5 顆在跑：拿到第一個大 chunk 的 thread 在做，其他的已經做完在睡。
+  控制實驗：我們的重寫版用 guided 時一樣是 33 → 81 ms，改成 dynamic 則是 31 → 19 ms（重排後反而更快），static 74 → 107 ms。拿到那個 chunk 的是哪顆核心每次不同，5 次時間在 94–151 ms 之間跳動。
+- **小核的 IPC 比大核高。** 8 threads 同時跑時，小核 IPC ÷ 大核 IPC 的中位數是 1.12（36 組中 0.95–1.41）；負載下實測時脈（cycles ÷ 非 halt 時間）約 4.8 GHz 對 3.4 GHz（約 1.4 倍）。
+  時脈較低時等記憶體所需的 cycle 數較少，所以小核實際只比大核慢約 1.4 ÷ 1.12 ≈ 1.25 倍，比時脈比 1.45 小——這也是依時脈加權（hetero）不準的原因之一。
+
+### 6.8 由分析找到的優化：init 只看第一個鄰居（E8，`figures/e8_init_first.png`）
+
+同一批量測（18 張圖、8 threads、5 次中位數，全部 verified=1，`results/cpu_init1.csv`）：
+
+| | 相對原版的幾何平均 | 18 張圖的範圍 | 最快的圖數（原版／ours／Afforest／SV） |
+|---|---:|---:|---|
+| ours（auto v2） | 1.64× | 1.07–2.89× | — |
+| **ours + init-first（最終版）** | **1.73×** | **1.15–3.38×** | 13 ／ Afforest 4 ／ SV 1 |
+| Afforest | 1.35× | 0.58–2.63× | |
+
+- init-first 本身：幾何平均再快 1.06 倍（0.98–1.17）；kron 1.17、cit-Patents 1.11、citationCiteseer 1.10、road-USA 1.09。init 階段 road-USA 13.8 → 7.8 ms、cit-Patents 4.7 → 2.9 ms、kron 3.8 → 2.2 ms。
+- **18 張圖全部比原版快至少 1.15 倍**；之前唯一持平的 road-USA 現在是 1.16×（70.0 ms，也快過 Afforest 的 76.5 ms）。
+- uk-2002 的 init 只從 25.8 降到 24.8 ms：它的 init 時間主要是每個點讀一條不同的 cache line（記憶體頻寬），不是白掃，所以 Afforest 在網頁圖上仍較快（Afforest 快的 4 張：as-skitter、in-2004、uk-2002、LiveJournal（差 2%））。
+- 預試（`results/logs/init1_pretest_nova-c05_1216.csv`，另一批）結果一致：1.65 → 1.76×、init-first 1.06×。
+- CPU 最快時間（原版／ours／Afforest 中最快）因此變成：road-USA 75.7 → 70.0、cit-Patents 20.2 → 17.7、kron 11.3 → 9.9 ms。
+
 ## 7. 結論
 
 1. **圖的結構決定演算法的選擇。** 直徑大（道路、格網、長路徑）時迭代式的 LP / SV 慢上百倍，只能用 union-find 類；度數高且有巨大元件時，抽樣能跳過 74–100% 的點；度數分布偏斜時，抽樣要兩個方向都抽。
 2. **大小核 CPU 上，最大的負載不平衡來自演算法本身。** ECL-CC 只處理 v > u 的邊，工作量隨 ID 遞增，static 下最慢／最快 thread 差 5.8–99 倍；依時脈加權（hetero）只能消除大小核造成的鋸齒（小核／大核 1.42–1.54 → 1.03–1.11）。不需要硬體資訊的 dynamic,1024 最穩；加入 4 顆小核可再快 1.5–1.8 倍，與依單核速度估算的 1.7 倍相當。
-3. **我們的 ECL-CC**（skip init edge + dynamic,1024 + 抽樣 + 依平均度數決定是否抽樣、依偏斜度決定方向）在 18 張圖上幾何平均 1.63–1.66×（兩批獨立實驗），高於 Afforest 的 1.37×；18 張圖中 11 張最快，只有 road-USA 與原版持平（0.98×）。
-4. **限制**：web 圖（uk-2002、in-2004）與 as-skitter 上 Afforest 較快；偏斜度門檻由同一批圖選出、沒有獨立驗證集；頂點編號可讓結果差近 3 倍；只測一種 CPU。
-5. **未來工作**：用更多圖驗證偏斜度門檻；研究 Afforest 在 web 圖上較快的原因；在其他大小核 CPU（例如 Intel P／E core）上驗證排程結論。
+3. **我們的 ECL-CC**（skip init edge + dynamic,1024 + 抽樣 + 依平均度數決定是否抽樣、依偏斜度決定方向）在 18 張圖上幾何平均 1.63–1.66×（兩批獨立實驗），高於 Afforest 的 1.37×。
+   再加上由計數器分析找到的 init-first，**最終版幾何平均 1.73×、18 張圖全部至少快 1.15 倍、13 張最快**（同一批 Afforest 1.35×）。
+4. **硬體計數器告訴我們「為什麼」**：大頁面讓 page walk 幾乎消失卻只快 0–11%（TLB 不是瓶頸）；Afforest 在網頁圖快是因為指令少 40–50%；BFS 重排讓 cache miss 變少；hub 排前面讓原版變慢是 guided 排程的問題，換成 dynamic 反而變快。
+5. **限制**：web 圖（uk-2002、in-2004）、LiveJournal 與 as-skitter 上 Afforest 仍較快；偏斜度門檻由同一批圖選出、沒有獨立驗證集；頂點編號可讓結果差近 3 倍；只測一種 CPU。
+6. **未來工作**：用更多圖驗證偏斜度門檻；減少 ours 在網頁圖上的指令數（例如讓 init 與抽樣合併成一次掃描）；在其他大小核 CPU（例如 Intel P／E core）上驗證排程結論。

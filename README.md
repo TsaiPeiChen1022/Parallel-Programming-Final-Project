@@ -49,13 +49,15 @@ Connected Components
 
 | 項目 | 結果 |
 |---|---|
-| 我們的版本 vs 原版 ECL-CC（18 張圖幾何平均） | **1.63×**（E1）／**1.66×**（消融那批）；Afforest 1.37× |
-| 18 張圖中最快 | ours 11 張、Afforest 6 張、SV 1 張；ours 唯一沒贏原版的是 road-USA（0.98×） |
+| 最終版 vs 原版 ECL-CC（18 張圖幾何平均） | **1.73×**，18 張圖全部至少快 1.15 倍（E8，同一批 Afforest 1.35×）；加入 init-first 之前 1.63×（E1）／1.66×（消融） |
+| 18 張圖中最快 | 最終版 13 張、Afforest 4 張（網頁圖、LiveJournal、as-skitter）、SV 1 張（E8） |
 | 直徑的影響 | label propagation 在 road-USA 比原版慢 333 倍，europe／path 超過 60 秒 |
 | 大小核負載不平衡 | static 下最慢／最快 thread 差 5.8–99 倍，主因是 ECL-CC 只處理 v > u 的邊；dynamic,1024 最穩 |
 | 加入 4 顆小核 | 4 大核 → 4 大 + 4 小，原版再快 1.46–1.76 倍（依單核速度估算 ≈ 1.71） |
 | 抽樣方向（auto v2） | 度數分布偏斜（max/avg ≥ 16）時雙向抽樣：cit-Patents 0.88× → 1.25× |
-| 頂點編號 | hub 排前面讓原版 kron 慢 2.5–2.8 倍，卻讓 ours 快 1.7–2.7 倍 |
+| 頂點編號 | hub 排前面讓原版 kron 慢 2.5–2.8 倍，卻讓 ours 快 1.7–2.7 倍；原因是 guided 的第一個大 chunk（E7 驗證） |
+| 硬體計數器（E7） | 大頁面讓 page walk 降到 1/13–1/52（ours），時間只快 0–11%（TLB 不是瓶頸）；Afforest 在網頁圖快是因為指令少 40–50%；BFS 重排讓 road-USA 的 IPC 1.0 → 1.8 |
+| init 只看第一個鄰居（E8） | 由 E7 分析找到：幾何平均再快 1.06 倍，road-USA 從持平變成 1.16× |
 
 ## 目錄
 
@@ -77,9 +79,9 @@ Connected Components
 | `results/summary.md` | 所有實驗的彙整表 |
 | `results/graph_stats.csv`, `results/graphs_manifest.csv` | 圖的結構統計（度數、直徑、元件數…）、圖檔清單 |
 | `results/v1/` | auto v1 規則時期的原始數據（E1、E2、E4、E5 已用 v2 重跑，舊數據保留） |
-| `results/logs/` | 每個 Slurm job 的 log、異常紀錄、demo 輸出 |
-| `figures/` | 圖表（`e1_*` 演算法比較、`e2_*` scaling、`e3_*` 排程、`e4_*` 消融、`e5_*` 頂點編號、`e6_*` 參數） |
-| `docs/REPORT.md` | CPU 端報告（題目、方法、6 組實驗的結果與討論、結論） |
+| `results/logs/` | 每個 Slurm job 的 log、異常紀錄、demo 輸出、E7 的手動診斷紀錄 |
+| `figures/` | 圖表（`e1_*` 演算法比較、`e2_*` scaling、`e3_*` 排程、`e4_*` 消融、`e5_*` 頂點編號、`e6_*` 參數、`e7_*` 大頁面與計數器、`e8_*` init-first） |
+| `docs/REPORT.md` | CPU 端報告（題目、方法、8 組實驗的結果與討論、結論） |
 | `docs/slides/` | 投影片原始檔（CPU 部分，1920×1080 HTML，每頁 `<aside>` 是講稿） |
 
 測試圖（.egr）太大不放 git（uk-2002 有 2.1 GB），以 `results/graphs_manifest.csv` 的 URL、大小與 md5 重建。
@@ -95,6 +97,8 @@ Connected Components
 | E4 ablation | RQ3 | 每項優化逐一加上去、auto v1 vs v2 | `cpu_ablation.csv` | `e4_ablation.png` |
 | E5 reorder | RQ1 | 原始／BFS／度數／隨機頂點編號 | `cpu_reorder.csv` | `e5_reorder.png` |
 | E6 params | RQ3 | heavy 門檻、抽樣輪數 k | `cpu_params.csv` | `e6_heavy_threshold.png` |
+| E7 hp | RQ1–3 | 4 KB vs 2 MB 頁；`perf stat` 硬體計數器（每顆 CPU、只計計時的執行） | `cpu_hp.csv`, `cpu_perf.csv` | `e7_hugepages.png`, `e7_counters.png` |
+| E8 init1 | RQ3 | init-first，與原版／ours／Afforest／SV 同一批 | `cpu_init1.csv` | `e8_init_first.png` |
 
 ## 優化版 ECL-CC（`-a ecl-opt`）的選項
 
@@ -107,12 +111,15 @@ Connected Components
 | `--sample K` | Afforest 式取樣：先只處理每個點的前 K 條邊、找出最大元件，主迴圈略過最大元件內的點。只取 ECL-CC 本來就會處理的邊（`v > 鄰居`），所以不增加工作量 |
 | `--sample-undirected` | 取樣時兩個方向都取（Afforest 原始做法） |
 | `--no-skip0` | 關閉「略過 init 已連結的第 0 條邊」 |
+| `--init-first` | init 只看第一個鄰居（排序過的鄰接表中最小的那個），O(1)／點、static 排程；結果與原 init 相同，未排序也正確 |
 | `--auto` | 依圖結構自動決定：平均度數 ≥ 4 才開取樣（k=2）與 edge-balancing；其中最大度數 ÷ 平均度數 ≥ 16（度數分布偏斜）時改為雙向抽樣 |
 | `--auto-skew X` | 上述偏斜度門檻（預設 16；0 = 舊規則 v1，只看平均度數、一律有向抽樣） |
 | `--trace` | 紀錄每個 thread 的完成時間（看負載不平衡） |
+| `--hugepages` | （ccbench 全域選項）圖與 parent 陣列使用 2 MB transparent huge pages（`madvise`），對所有演算法都適用 |
+| 環境變數 `CC_PERF_CTL`, `CC_PERF_ACK` | 搭配 `perf stat --control fifo:CTL,ACK -D -1`，只在計時的執行期間計數（見 `scripts/run_exp.sh hp`） |
 
 
-最終版本 = `-a ecl-opt --auto --sched dynamic`（CSV 中的 variant 名稱 `dynamic+auto2`）。
+最終版本 = `-a ecl-opt --auto --sched dynamic --init-first`（CSV 中的 variant `dynamic+auto2+i1`）。E1–E6 是加入 init-first 之前做的（`dynamic+auto2`），E8 在同一批中比較兩者。
 
 ## 在課程叢集上重現
 
@@ -120,7 +127,7 @@ Connected Components
 make                                   # bin/ccbench, bin/graphtool, bin/ecl-cc-orig
 # 測試圖放在運算節點本機磁碟（home 配額只有 4 GB）
 srun -p mixed -w nova-c05 -N1 -n1 -c8 --exclusive -t 10 scripts/get_graphs.sh all   # 可能要跑 2-3 次
-scripts/submit.sh algos nova-c05       # 其他實驗: scaling sched ratio ablation reorder params stats
+scripts/submit.sh algos nova-c05       # 其他實驗: scaling sched ratio ablation reorder params stats hp init1
 python3 scripts/plot.py                # -> figures/*.png, results/summary.md（需要 matplotlib、pandas、numpy）
 ```
 
@@ -128,7 +135,7 @@ python3 scripts/plot.py                # -> figures/*.png, results/summary.md（
 
 ```bash
 OMP_NUM_THREADS=8 OMP_PROC_BIND=close OMP_PLACES="{0},{2},{4},{6},{1},{3},{5},{7}" \
-  bin/ccbench -r 5 --cfg "-a ecl-base" --cfg "-a ecl-opt --auto --sched dynamic" --cfg "-a afforest" \
+  bin/ccbench -r 5 --cfg "-a ecl-base" --cfg "-a ecl-opt --auto --sched dynamic --init-first" --cfg "-a afforest" \
   /tmp/pp26s125_cc/graphs/soc-LiveJournal1.egr
 ```
 

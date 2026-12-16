@@ -1,0 +1,126 @@
+# Wed Dec 16 08:12:01 PM UTC 2026  nova-c05  exp=init1  commit=8f6e508
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 20:12:01 mixed8 T=8 2d-2e20 --time-limit 60 --cfg -a ecl-base --cfg -a afforest --cfg -a sv --cfg -a ecl-opt --auto --sched dynamic --cfg -a ecl-opt --auto --sched dynamic --init-first
+# 2d-2e20: 1048576 nodes, 4190208 edges, read 0.01s
+# hugepages=0 AnonHugePages=0 kB
+# done Wed Dec 16 08:12:01 PM UTC 2026
+# Wed Dec 16 08:12:01 PM UTC 2026  nova-c05  exp=init1  commit=8f6e508
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 20:12:01 mixed8 T=8 USA-road-d.USA --time-limit 60 --cfg -a ecl-base --cfg -a afforest --cfg -a sv --cfg -a ecl-opt --auto --sched dynamic --cfg -a ecl-opt --auto --sched dynamic --init-first
+# USA-road-d.USA: 23947347 nodes, 57708624 edges, read 0.05s
+# hugepages=0 AnonHugePages=0 kB
+# done Wed Dec 16 08:12:05 PM UTC 2026
+# Wed Dec 16 08:12:05 PM UTC 2026  nova-c05  exp=init1  commit=8f6e508
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 20:12:05 mixed8 T=8 europe_osm --time-limit 60 --cfg -a ecl-base --cfg -a afforest --cfg -a sv --cfg -a ecl-opt --auto --sched dynamic --cfg -a ecl-opt --auto --sched dynamic --init-first
+# europe_osm: 50912018 nodes, 108109320 edges, read 0.10s
+# hugepages=0 AnonHugePages=0 kB
+# done Wed Dec 16 08:12:12 PM UTC 2026
+# Wed Dec 16 08:12:12 PM UTC 2026  nova-c05  exp=init1  commit=8f6e508
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 20:12:12 mixed8 T=8 delaunay_n24 --time-limit 60 --cfg -a ecl-base --cfg -a afforest --cfg -a sv --cfg -a ecl-opt --auto --sched dynamic --cfg -a ecl-opt --auto --sched dynamic --init-first
+# delaunay_n24: 16777216 nodes, 100663202 edges, read 0.08s
+# hugepages=0 AnonHugePages=0 kB
+# done Wed Dec 16 08:12:16 PM UTC 2026
+# Wed Dec 16 08:12:16 PM UTC 2026  nova-c05  exp=init1  commit=8f6e508
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 20:12:16 mixed8 T=8 r4-2e23 --time-limit 60 --cfg -a ecl-base --cfg -a afforest --cfg -a sv --cfg -a ecl-opt --auto --sched dynamic --cfg -a ecl-opt --auto --sched dynamic --init-first
+# r4-2e23: 8388608 nodes, 67108830 edges, read 0.05s
+# hugepages=0 AnonHugePages=0 kB
+# done Wed Dec 16 08:12:20 PM UTC 2026
+# Wed Dec 16 08:12:20 PM UTC 2026  nova-c05  exp=init1  commit=8f6e508
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 20:12:20 mixed8 T=8 rmat22 --time-limit 60 --cfg -a ecl-base --cfg -a afforest --cfg -a sv --cfg -a ecl-opt --auto --sched dynamic --cfg -a ecl-opt --auto --sched dynamic --init-first
+# rmat22: 4194304 nodes, 65243340 edges, read 0.05s
+# hugepages=0 AnonHugePages=0 kB
+# done Wed Dec 16 08:12:22 PM UTC 2026
+# Wed Dec 16 08:12:22 PM UTC 2026  nova-c05  exp=init1  commit=8f6e508
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 20:12:22 mixed8 T=8 kron_g500-logn21 --time-limit 60 --cfg -a ecl-base --cfg -a afforest --cfg -a sv --cfg -a ecl-opt --auto --sched dynamic --cfg -a ecl-opt --auto --sched dynamic --init-first
+# kron_g500-logn21: 2097152 nodes, 182081864 edges, read 0.12s
+# hugepages=0 AnonHugePages=0 kB
+# done Wed Dec 16 08:12:23 PM UTC 2026
+# Wed Dec 16 08:12:24 PM UTC 2026  nova-c05  exp=init1  commit=8f6e508
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 20:12:24 mixed8 T=8 soc-LiveJournal1 --time-limit 60 --cfg -a ecl-base --cfg -a afforest --cfg -a sv --cfg -a ecl-opt --auto --sched dynamic --cfg -a ecl-opt --auto --sched dynamic --init-first
+# soc-LiveJournal1: 4847571 nodes, 85702474 edges, read 0.06s
+# hugepages=0 AnonHugePages=0 kB
+# done Wed Dec 16 08:12:25 PM UTC 2026
+# Wed Dec 16 08:12:25 PM UTC 2026  nova-c05  exp=init1  commit=8f6e508
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 20:12:25 mixed8 T=8 in-2004 --time-limit 60 --cfg -a ecl-base --cfg -a afforest --cfg -a sv --cfg -a ecl-opt --auto --sched dynamic --cfg -a ecl-opt --auto --sched dynamic --init-first
+# in-2004: 1382908 nodes, 27182946 edges, read 0.02s
+# hugepages=0 AnonHugePages=0 kB
+# done Wed Dec 16 08:12:26 PM UTC 2026
+# Wed Dec 16 08:12:26 PM UTC 2026  nova-c05  exp=init1  commit=8f6e508
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 20:12:26 mixed8 T=8 uk-2002 --time-limit 60 --cfg -a ecl-base --cfg -a afforest --cfg -a sv --cfg -a ecl-opt --auto --sched dynamic --cfg -a ecl-opt --auto --sched dynamic --init-first
+# uk-2002: 18520486 nodes, 523574516 edges, read 0.34s
+# hugepages=0 AnonHugePages=0 kB
+# done Wed Dec 16 08:12:32 PM UTC 2026
+# Wed Dec 16 08:12:32 PM UTC 2026  nova-c05  exp=init1  commit=8f6e508
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 20:12:32 mixed8 T=8 cit-Patents --time-limit 60 --cfg -a ecl-base --cfg -a afforest --cfg -a sv --cfg -a ecl-opt --auto --sched dynamic --cfg -a ecl-opt --auto --sched dynamic --init-first
+# cit-Patents: 3774768 nodes, 33037894 edges, read 0.03s
+# hugepages=0 AnonHugePages=0 kB
+# done Wed Dec 16 08:12:33 PM UTC 2026
+# Wed Dec 16 08:12:33 PM UTC 2026  nova-c05  exp=init1  commit=8f6e508
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 20:12:33 mixed8 T=8 as-skitter --time-limit 60 --cfg -a ecl-base --cfg -a afforest --cfg -a sv --cfg -a ecl-opt --auto --sched dynamic --cfg -a ecl-opt --auto --sched dynamic --init-first
+# as-skitter: 1696415 nodes, 22190596 edges, read 0.02s
+# hugepages=0 AnonHugePages=0 kB
+# done Wed Dec 16 08:12:34 PM UTC 2026
+# Wed Dec 16 08:12:34 PM UTC 2026  nova-c05  exp=init1  commit=8f6e508
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 20:12:34 mixed8 T=8 grid-4k --time-limit 60 --cfg -a ecl-base --cfg -a afforest --cfg -a sv --cfg -a ecl-opt --auto --sched dynamic --cfg -a ecl-opt --auto --sched dynamic --init-first
+# grid-4k: 16777216 nodes, 67092480 edges, read 0.06s
+# hugepages=0 AnonHugePages=0 kB
+# done Wed Dec 16 08:12:35 PM UTC 2026
+# Wed Dec 16 08:12:35 PM UTC 2026  nova-c05  exp=init1  commit=8f6e508
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 20:12:35 mixed8 T=8 path-16m --time-limit 60 --cfg -a ecl-base --cfg -a afforest --cfg -a sv --cfg -a ecl-opt --auto --sched dynamic --cfg -a ecl-opt --auto --sched dynamic --init-first
+# path-16m: 16777216 nodes, 33554430 edges, read 0.03s
+# hugepages=0 AnonHugePages=0 kB
+# done Wed Dec 16 08:12:43 PM UTC 2026
+# Wed Dec 16 08:12:43 PM UTC 2026  nova-c05  exp=init1  commit=8f6e508
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 20:12:43 mixed8 T=8 er-2e23-d2 --time-limit 60 --cfg -a ecl-base --cfg -a afforest --cfg -a sv --cfg -a ecl-opt --auto --sched dynamic --cfg -a ecl-opt --auto --sched dynamic --init-first
+# er-2e23-d2: 8388608 nodes, 16777212 edges, read 0.02s
+# hugepages=0 AnonHugePages=0 kB
+# done Wed Dec 16 08:12:46 PM UTC 2026
+# Wed Dec 16 08:12:46 PM UTC 2026  nova-c05  exp=init1  commit=8f6e508
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 20:12:46 mixed8 T=8 citationCiteseer --time-limit 60 --cfg -a ecl-base --cfg -a afforest --cfg -a sv --cfg -a ecl-opt --auto --sched dynamic --cfg -a ecl-opt --auto --sched dynamic --init-first
+# citationCiteseer: 268495 nodes, 2313294 edges, read 0.00s
+# hugepages=0 AnonHugePages=0 kB
+# done Wed Dec 16 08:12:47 PM UTC 2026
+# Wed Dec 16 08:12:47 PM UTC 2026  nova-c05  exp=init1  commit=8f6e508
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 20:12:47 mixed8 T=8 amazon0601 --time-limit 60 --cfg -a ecl-base --cfg -a afforest --cfg -a sv --cfg -a ecl-opt --auto --sched dynamic --cfg -a ecl-opt --auto --sched dynamic --init-first
+# amazon0601: 403394 nodes, 4886816 edges, read 0.01s
+# hugepages=0 AnonHugePages=0 kB
+# done Wed Dec 16 08:12:47 PM UTC 2026
+# Wed Dec 16 08:12:47 PM UTC 2026  nova-c05  exp=init1  commit=8f6e508
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+== 20:12:47 mixed8 T=8 coPapersDBLP --time-limit 60 --cfg -a ecl-base --cfg -a afforest --cfg -a sv --cfg -a ecl-opt --auto --sched dynamic --cfg -a ecl-opt --auto --sched dynamic --init-first
+# coPapersDBLP: 540486 nodes, 30491458 edges, read 0.02s
+# hugepages=0 AnonHugePages=0 kB
+# done Wed Dec 16 08:12:47 PM UTC 2026

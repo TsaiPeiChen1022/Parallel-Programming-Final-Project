@@ -464,5 +464,34 @@ if df is not None:
         q = q.pivot_table(index=["graph", "impl"], columns=["event", "reorder"], values="per_edge")
         md.append("## E7 vertex order vs. counters per edge (4 KB pages)\n\n" + q.round(4).to_markdown() + "\n")
 
+# ---------------------------------------------------------------- E8 init reads only the first neighbor
+df = load("init1")
+if df is not None:
+    m = med(df, ["graph", "label"])
+    t = m.pivot_table(index="graph", columns="label", values="time_s")
+    t = t.loc[order_graphs(t.index)]
+    base = t["ecl-base:default"]
+    series = [("ecl-opt:dynamic+auto2", "ours (auto v2)", SLOTS[1]),
+              ("ecl-opt:dynamic+auto2+i1", "ours + init-first (final)", SLOTS[2]),
+              ("afforest:r2", "Afforest", SLOTS[6])]
+    sp = pd.DataFrame({k: base / t[k] for k, _, _ in series})
+    fig, ax = plt.subplots(figsize=(15, 4.8))
+    bars(ax, sp, [k for k, _, _ in series], [c for _, _, c in series], "speedup over original ECL-CC",
+         labels={k: l for k, l, _ in series})
+    ax.axhline(1, color=TEXT2, linewidth=1)
+    ax.set_title("E8: init reads only the first neighbor (same batch, 8 threads, median of 5)", loc="left", pad=30)
+    ax.legend(ncol=3, loc="lower left", bbox_to_anchor=(0, 1.0), fontsize=10)
+    save(fig, "e8_init_first.png")
+    gm = lambda x: float(np.exp(np.log(x).mean()))
+    init = df.assign(init_ms=df.note.str.extract(r"phases=([\d.]+)/")[0].astype(float) * 1e3)
+    init = init[init.impl == "ecl-opt"].groupby(["graph", "variant"]).init_ms.median().unstack()
+    out = (t * 1e3).round(2)
+    out["init phase ours [ms]"] = init["dynamic+auto2"].round(2)
+    out["init phase +i1 [ms]"] = init["dynamic+auto2+i1"].round(2)
+    out["+i1 / ours"] = (t["ecl-opt:dynamic+auto2"] / t["ecl-opt:dynamic+auto2+i1"]).round(3)
+    md.append("## E8 init-first, 8 threads: time [ms]\n\n" + out.to_markdown() + "\n")
+    md.append("Geomean speedup over original: " + ", ".join(f"{l} {gm(sp[k]):.3f}" for k, l, _ in series)
+              + f"; +i1 vs ours {gm(t['ecl-opt:dynamic+auto2'] / t['ecl-opt:dynamic+auto2+i1']):.3f}\n")
+
 open(os.path.join(RES, "summary.md"), "w").write("\n".join(md))
 print("wrote", os.path.join(RES, "summary.md"))
