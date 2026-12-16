@@ -29,7 +29,7 @@ Note: the original `__launch_bounds__(256, 2048/256)` asks for 2048 threads/SM; 
 
 ## 結果（全部 12 張圖、所有版本、所有 5 次量測皆 verified=1；完整表格見 `results/gpu_summary.md`）
 
-CSV：`results/gpu_baseline.csv`、`gpu_sample.csv`（sample2-dir / sample2-both）、`gpu_transfer.csv`（pinned host memory）、`gpu_thresh.csv`（13 組門檻／block size）、`gpu_opt.csv`（門檻＋sampling 組合）。
+CSV：`results/gpu_smallgraphs.csv`（6 張小圖的正確性檢查，baseline／sample2-dir／sample2-both 共 18 組全部通過）、`results/gpu_baseline.csv`、`gpu_sample.csv`（sample2-dir / sample2-both）、`gpu_transfer.csv`（pinned host memory）、`gpu_thresh.csv`（13 組門檻／block size）、`gpu_opt.csv`（門檻＋sampling 組合）。
 同一個表內的數字都來自同一個 Slurm job（同一張 GPU）；不同 job 之間觀察到約 ±10% 的系統性差異，所以 speedup 只在同一 job 內比較。
 
 ### 1. Baseline 與 sampling（median ms，kernel only）
@@ -99,5 +99,5 @@ srun -p nvidia --gres=gpu:nvidia:1 gpu/run_all.sh     # baseline / sample / tran
 srun -p nvidia --gres=gpu:nvidia:1 gpu/run_opt.sh     # thresholds + sampling combined
 python3 gpu/summarize_gpu.py results > results/gpu_summary.md
 ```
-Graphs go in `graphs/<name>.egr` (not in git). SuiteSparse conversion example:
+Graphs go in `graphs/<name>.egr` (not in git: uk-2002 is 2.1 GB, over GitHub's 100 MB per-file limit). `results/graphs_manifest.csv` lists each graph's source URL, size and md5 (`gpu/make_manifest.sh`); download/conversion logs are in `results/logs/graph_prep.log`. The original ECL-CC sources are kept untouched in `third_party/ecl-cc/` (with `license.html`). SuiteSparse conversion example:
 `curl -fsSL https://suitesparse-collection-website.herokuapp.com/MM/DIMACS10/road_usa.tar.gz | tar xzO road_usa/road_usa.mtx | gpu/bin/mtx2egr - graphs/USA-road-d.USA.egr`

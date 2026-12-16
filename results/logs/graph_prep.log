@@ -1,0 +1,39 @@
+# Graph preparation log (2026-12-16, gpu4)
+## ECL site downloads (first attempt, sequential; stopped when the site slowed to ~0.2 MB/s)
+done internet 3596536
+done rmat16.sym 8005084
+done USA-road-d.NY 6898196
+done citationCiteseer 10327168
+done amazon0601 21160852
+
+[killed]
+## ECL-only graphs (2d-2e20, rmat22, r4-2e23), parallel download
+done 2d-2e20.sym 37715980
+done rmat22.sym 542063740
+done r4-2e23.sym 570425212
+
+[exited with code 0]
+## SuiteSparse .mtx -> .egr via gpu/bin/mtx2egr (nodes edges)
+1696415 22190596
+done as-skitter      1696415    22190596
+540486 30491458
+done coPapersDBLP       540486    30491458
+1382908 27182946
+done in-2004      1382908    27182946
+3774768 33037894
+done cit-Patents      3774768    33037894
+4847571 85702474
+done soc-LiveJournal1      4847571    85702474
+2097152 182081864
+done kron_g500-logn21      2097152   182081864
+16777216 100663202
+done delaunay_n24     16777216   100663202
+23947347 57708624
+done USA-road-d.USA     23947347    57708624
+50912018 108109320
+done europe_osm     50912018   108109320
+18520486 523574516
+done uk-2002     18520486   523574516
+
+[exited with code 0]
+## Converter validation: SNAP/amazon0601 converted output is byte-identical to ECL amazon0601.egr (cmp OK, 21,160,852 bytes)
