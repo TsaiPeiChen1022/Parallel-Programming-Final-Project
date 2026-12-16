@@ -34,27 +34,27 @@ CSV：`results/gpu_smallgraphs.csv`（6 張小圖的正確性檢查，baseline�
 
 ### 1. Baseline 與 sampling（median ms，kernel only）
 
-| graph | ncc | GPU ECL-CC | sample2-dir | sample2-both | 最佳 speedup | CPU 最佳 (8T) | GPU 最佳 vs CPU 最佳 |
+| graph | ncc | GPU ECL-CC | sample2-dir | sample2-both | 最佳 speedup | CPU 最佳 (8T, ms) | GPU 最佳 vs CPU 最佳 |
 |---|---|---|---|---|---|---|---|
-| 2d-2e20.sym | 1 | 0.289 | **0.206** | 0.251 | 1.40× | 1.1 | 5.3× |
-| USA-road-d.USA | 1 | **2.135** | 2.234 | 2.182 | 1.00× | 76.5 | 35.8× |
-| europe_osm | 1 | 4.880 | **3.702** | 3.997 | 1.32× | 110.0 | 29.7× |
-| delaunay_n24 | 1 | 2.467 | **1.191** | **1.191** | 2.07× | 49.8 | 41.8× |
-| r4-2e23.sym | 1 | 1.265 | **0.595** | 0.605 | 2.13× | 23.8 | 40.0× |
-| rmat22.sym | 428640 | 1.427 | **0.379** | 0.418 | 3.77× | 24.2 | 63.9× |
-| kron_g500-logn21 | 553159 | 2.210 | **0.586** | 0.619 | 3.77× | 12.6 | 21.5× |
+| 2d-2e20.sym | 1 | 0.289 | **0.206** | 0.251 | 1.40× | 1.16 | 5.6× |
+| USA-road-d.USA | 1 | **2.135** | 2.234 | 2.182 | 1.00× | 75.7 | 35.5× |
+| europe_osm | 1 | 4.880 | **3.702** | 3.997 | 1.32× | 110.2 | 29.8× |
+| delaunay_n24 | 1 | 2.467 | **1.191** | **1.191** | 2.07× | 49.6 | 41.6× |
+| r4-2e23.sym | 1 | 1.265 | **0.595** | 0.605 | 2.13× | 25.3 | 42.5× |
+| rmat22.sym | 428640 | 1.427 | **0.379** | 0.418 | 3.77× | 23.4 | 61.7× |
+| kron_g500-logn21 | 553159 | 2.210 | **0.586** | 0.619 | 3.77× | 11.3 | 19.3× |
 | soc-LiveJournal1 | 1876 | 1.631 | **0.293** | 0.362 | 5.57× | 17.0 | 58.0× |
 | in-2004 | 134 | 0.402 | 0.271 | **0.244** | 1.65× | 3.9 | 16.0× |
-| uk-2002 | 38359 | 8.528 | 3.039 | **2.219** | 3.84× | 72.3 | 32.6× |
-| cit-Patents | 3627 | 1.190 | 0.941 | **0.385** | 3.09× | 24.7 | 64.2× |
+| uk-2002 | 38359 | 8.528 | 3.039 | **2.219** | 3.84× | 72.5 | 32.7× |
+| cit-Patents | 3627 | 1.190 | 0.941 | **0.385** | 3.09× | 20.2 | 52.5× |
 | as-skitter | 756 | 0.386 | **0.086** | 0.088 | 4.49× | 3.0 | 34.9× |
 
-（r4-2e23 / rmat22 用的是 ECL 網站的版本（67,108,846 / 65,660,814 邊，ncc 1 / 428,640）。CPU 端另外用自己的 graphtool 產生過同名的圖（不同圖），比較表中的 CPU 數字是 CPU 端在 ECL 版本上重跑的結果（`cpu_algos.csv` 的 `rmat22-ecl`、`r4-2e23-ecl`，md5 與 GPU 端相同）。12 張圖的 ncc 兩端全部一致。）
+（r4-2e23 / rmat22 用的是 ECL 網站的版本（67,108,846 / 65,660,814 邊，ncc 1 / 428,640）。CPU 端另外用自己的 graphtool 產生過同名的圖（不同圖），比較表中的 CPU 數字是 CPU 端在 ECL 版本上重跑的結果（`cpu_algos.csv` 的 `rmat22-ecl`、`r4-2e23-ecl`，md5 與 GPU 端相同）。12 張圖的 ncc 兩端全部一致。CPU 數字是 CPU 端最終版（auto v2：sampling 時若 max/avg degree ≥ 16 就雙向抽樣；cpu-experiments `12c377a`）的 8 執行緒 median，取 original／ours v2／Afforest 三者最快者。）
 
 觀察：
 - GPU baseline kernel 吞吐量 27 Gedges/s（road）到 82 Gedges/s（kron）。
 - Sampling 在 GPU 上效果比 CPU 更明顯：power-law／社群／web 圖 3.1–5.6×，均勻度數的 delaunay／r4 約 2×。道路圖（平均度數 2.4）幾乎每條邊都在前 k=2 個位置，沒有可略過的工作，所以約 1.0×，和 CPU 的 auto 規則（avg deg < 4 不 sampling）一致。
-- 雙向 sampling（both）在 uk-2002（3.04→2.22 ms）和 cit-Patents（0.94→0.39 ms，2.4×）明顯較好，和 CPU 端的發現一致（cit-Patents、web 圖）；在 LiveJournal、rmat22、kron、2d 格網則 dir 稍好。
+- 雙向 sampling（both）在 uk-2002（3.04→2.22 ms）和 cit-Patents（0.94→0.39 ms，2.4×）明顯較好，和 CPU 端的發現一致（cit-Patents、web 圖）；在 LiveJournal、rmat22、kron、2d 格網則 dir 稍好。若在 GPU 上套用 CPU 端 auto v2 的方向規則（max/avg degree ≥ 16 才雙向），web 圖與 cit-Patents 會選對；LiveJournal／rmat22／kron 會選到 both，比 GPU 上最佳的 dir 慢 24% / 10% / 6%。GPU 和 CPU 上最佳的抽樣方向門檻不完全相同（推測是 GPU 上雙向抽樣多出的 hook／atomic 競爭較貴，未另外驗證）。
 
 ### 2. 三層工作分配門檻敏感度（`gpu_thresh.csv`，未 sampling）
 
@@ -72,23 +72,23 @@ CSV：`results/gpu_smallgraphs.csv`（6 張小圖的正確性檢查，baseline�
 
 | graph | H2D pageable (ms) | H2D pinned (ms) | 傳輸佔 GPU 總時間 (pageable) | GPU 端到端 (pinned H2D + 最佳 kernel + D2H) | vs CPU 最佳 |
 |---|---|---|---|---|---|
-| USA-road-d.USA | 33.9 | 11.5 | 95% | 17.0 ms | **4.49×** GPU 勝 |
-| europe_osm | 65.9 | 22.4 | 94% | 33.3 ms | **3.30×** |
-| delaunay_n24 | 48.5 | 16.6 | 95% | 20.1 ms | **2.47×** |
-| r4-2e23.sym | 31.1 | 10.6 | 96% | 12.5 ms | **1.90×** |
-| cit-Patents | 14.7 | 5.2 | 93% | 6.3 ms | **3.95×** |
-| rmat22.sym | 28.6 | 9.9 | 95% | 10.9 ms | **2.22×** |
+| USA-road-d.USA | 33.9 | 11.5 | 95% | 17.0 ms | **4.44×** GPU 勝 |
+| europe_osm | 65.9 | 22.4 | 94% | 33.3 ms | **3.31×** |
+| delaunay_n24 | 48.5 | 16.6 | 95% | 20.1 ms | **2.46×** |
+| r4-2e23.sym | 31.1 | 10.6 | 96% | 12.5 ms | **2.02×** |
+| cit-Patents | 14.7 | 5.2 | 93% | 6.3 ms | **3.23×** |
+| rmat22.sym | 28.6 | 9.9 | 95% | 10.9 ms | **2.15×** |
 | soc-LiveJournal1 | 37.1 | 12.8 | 96% | 13.8 ms | **1.23×** |
-| 2d-2e20.sym | 1.6 | 0.75 | 86% | 1.2 ms | 0.93× CPU 勝 |
+| 2d-2e20.sym | 1.6 | 0.75 | 86% | 1.2 ms | 0.98× CPU 勝 |
 | uk-2002 | 231.1 | 76.3 | 96% | 81.2 ms | 0.89× |
 | in-2004 | 11.0 | 4.0 | 97% | 4.5 ms | 0.86× |
 | as-skitter | 9.2 | 3.4 | 96% | 3.8 ms | 0.79× |
-| kron_g500-logn21 | 76.4 | 25.9 | 97% | 26.8 ms | 0.47× |
+| kron_g500-logn21 | 76.4 | 25.9 | 97% | 26.8 ms | 0.42× |
 
 - 實測 H2D：pageable 約 9.4 GB/s、pinned 約 28.4 GB/s（uk-2002 的 2.17 GB）；pinned 讓傳輸快 3 倍。
-- 傳輸佔 GPU 總時間 86–97%，演算法本身只佔個位數百分比。road-USA 和 kron 的傳輸比例差不多（95% vs 97%），但結論相反：
-  - **判斷準則**：CSR 每條邊約 4 bytes，pinned PCIe 等於「約 7 Gedges/s 的傳輸吞吐量」。CPU 版本吞吐量低於這個值（road 0.75、europe 0.98、cit-Patents 1.34、rmat22 2.71、r4 2.82 Gedges/s：大直徑或局部性差、CPU 跑得慢）時，搬到 GPU 划算；CPU 已經很快（kron 14.4、as-skitter 7.4、uk-2002 7.2 Gedges/s：sampling 讓 CPU 幾乎不用碰大部分邊）時，光是 PCIe 就比 CPU 算完還久。
-  - 圖如果已經在 GPU 上（例如是 GPU pipeline 的一部分），kernel-only 比較 GPU 快 5–64×。
+- 傳輸佔 GPU 總時間 86–97%，演算法本身只佔個位數百分比。端到端 GPU 勝 7 張、CPU 勝 5 張。road-USA 和 kron 的傳輸比例差不多（95% vs 97%），但結論相反：
+  - **判斷準則**：CSR 每條邊約 4 bytes，pinned PCIe 等於「約 7 Gedges/s 的傳輸吞吐量」。CPU 版本吞吐量低於這個值（road 0.76、europe 0.98、cit-Patents 1.64、r4 2.65、rmat22 2.81 Gedges/s：大直徑或局部性差、CPU 跑得慢）時，搬到 GPU 划算；CPU 已經很快（kron 16.1、as-skitter 7.4、uk-2002 7.2 Gedges/s：sampling 讓 CPU 幾乎不用碰大部分邊）時，光是 PCIe 就比 CPU 算完還久。
+  - 圖如果已經在 GPU 上（例如是 GPU pipeline 的一部分），kernel-only 比較 GPU 快 6–62×（對 CPU 最佳）。
 
 ## Reproduce
 

@@ -13,13 +13,14 @@ from collections import defaultdict
 GRAPHS = ["2d-2e20.sym", "USA-road-d.USA", "europe_osm", "delaunay_n24", "r4-2e23.sym", "rmat22.sym",
           "kron_g500-logn21", "soc-LiveJournal1", "in-2004", "uk-2002", "cit-Patents", "as-skitter"]
 
-# CPU 8-thread medians (ms) reported by the CPU session: original ECL-CC OpenMP / CPU-optimised / Afforest
+# CPU 8-thread medians (ms) from the CPU side's final version (auto v2, cpu-experiments 12c377a):
+# original ECL-CC OpenMP / CPU-optimised (ecl-opt --auto v2) / Afforest
 # (r4-2e23 / rmat22: CPU rerun on the ECL-site .egr files, same md5 as the GPU side; cpu_algos.csv names *-ecl)
 CPU_MS = {
-    "USA-road-d.USA": (80.5, 82.4, 76.5), "europe_osm": (123.6, 110.0, 143.4), "delaunay_n24": (63.1, 51.3, 49.8),
-    "r4-2e23.sym": (59.0, 31.6, 23.8), "rmat22.sym": (32.7, 24.2, 26.1), "kron_g500-logn21": (34.5, 12.6, 15.3),
-    "soc-LiveJournal1": (34.2, 17.8, 17.0), "in-2004": (6.0, 5.3, 3.9), "uk-2002": (101.7, 90.6, 72.3),
-    "cit-Patents": (24.7, 27.6, 29.6), "as-skitter": (8.4, 4.3, 3.0), "2d-2e20.sym": (2.7, 1.1, 1.3),
+    "USA-road-d.USA": (81.6, 82.9, 75.7), "europe_osm": (127.1, 110.2, 145.9), "delaunay_n24": (62.9, 52.1, 49.6),
+    "r4-2e23.sym": (60.9, 33.3, 25.3), "rmat22.sym": (31.9, 23.4, 26.5), "kron_g500-logn21": (33.9, 11.3, 14.9),
+    "soc-LiveJournal1": (37.9, 17.1, 17.0), "in-2004": (6.1, 4.7, 3.9), "uk-2002": (98.2, 78.1, 72.5),
+    "cit-Patents": (25.2, 20.2, 29.0), "as-skitter": (8.6, 4.2, 3.0), "2d-2e20.sym": (2.6, 1.16, 1.2),
 }
 
 
@@ -60,6 +61,9 @@ def main():
     data = {}
     for p in sorted(glob.glob(os.path.join(rdir, "gpu_*.csv"))):
         name = os.path.basename(p)[:-4]
+        with open(p) as f:
+            if "variant" not in f.readline().split(","):
+                continue  # not a results CSV (e.g. gpu_graphs_manifest.csv)
         data[name] = load(p)
 
     out = []
