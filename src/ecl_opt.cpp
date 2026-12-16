@@ -1,5 +1,5 @@
 // Optimized ECL-CC for CPUs. Builds on the ECL-CC algorithm (Jaiganesh & Burtscher,
-// HPDC'18; see third_party/ECL-CC_11.cpp for the original and its license) and adds,
+// HPDC'18; see third_party/ecl-cc/ECL-CC_11.cpp for the original and its license) and adds,
 // each switchable from the command line so they can be measured one by one:
 //
 //  1. schedule:  static | dynamic | guided | hetero
