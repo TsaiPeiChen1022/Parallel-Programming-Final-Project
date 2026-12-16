@@ -45,13 +45,14 @@ GPU 端（ECL-CC CUDA）在另一台 server 進行，數據格式見 [docs/COLLA
 | `src/others.cpp` | 對照組：Afforest、label propagation、Shiloach-Vishkin、serial union-find / BFS |
 | `src/main.cpp` | `ccbench` benchmark driver（輸出 CSV，每次執行都和 serial union-find 比對驗證） |
 | `src/graphtool.cpp` | MatrixMarket / edge list → `.egr` 轉檔、合成圖產生器（grid / ER / R-MAT / path） |
+| `gpu/` | GPU（RTX 5090）ECL-CC benchmark、抽樣與門檻實驗、轉檔與執行腳本（說明見 `docs/GPU_NOTES.md`） |
 | `third_party/` | 原始 ECL-CC 程式（OpenMP、CUDA）與授權 |
 | `scripts/get_graphs.sh` | 下載並轉換測試圖 |
 | `scripts/run_exp.sh`, `scripts/submit.sh` | 實驗腳本（每個 Slurm job ≤ 10 分鐘） |
 | `scripts/plot.py` | 從 `results/*.csv` 產生圖表與 `results/summary.md` |
-| `results/` | 原始實驗數據（CSV）、log、彙整表 |
+| `results/` | 原始實驗數據（CPU：`cpu_*.csv`；GPU：`gpu_*.csv`）、log、彙整表、圖檔清單（`graphs_manifest.csv`、`gpu_graphs_manifest.csv`：大小、md5、來源） |
 | `figures/` | 圖表 |
-| `docs/` | 協作說明、報告草稿 |
+| `docs/` | 報告（`REPORT.md`）、GPU 分析（`GPU_NOTES.md`）、協作說明、投影片原始檔（`slides/`） |
 
 ## 優化版 ECL-CC（`-a ecl-opt`）的選項
 
