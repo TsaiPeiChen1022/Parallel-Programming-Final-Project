@@ -1,0 +1,319 @@
+#!/usr/bin/env python3
+"""Turns results/*.csv into figures (figures/*.png) and summary tables (results/summary.md).
+
+Every timing is the median of the timed runs of one configuration.
+usage: python scripts/plot.py [results_dir] [figures_dir]
+"""
+import glob
+import os
+import sys
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+RES = sys.argv[1] if len(sys.argv) > 1 else "results"
+FIG = sys.argv[2] if len(sys.argv) > 2 else "figures"
+os.makedirs(FIG, exist_ok=True)
+
+# ---- style: reference palette (light), fixed slot per entity, recessive axes ----
+SLOTS = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
+TEXT, TEXT2, GRID = "#191919", "#666666", "#e6e6e6"
+plt.rcParams.update({
+    "font.size": 11, "axes.edgecolor": "#bbbbbb", "axes.labelcolor": TEXT, "text.color": TEXT,
+    "xtick.color": TEXT2, "ytick.color": TEXT2, "axes.grid": True, "grid.color": GRID,
+    "grid.linewidth": 0.8, "axes.axisbelow": True, "axes.spines.top": False,
+    "axes.spines.right": False, "legend.frameon": False, "figure.dpi": 150,
+    "savefig.bbox": "tight", "lines.linewidth": 2,
+})
+
+GRAPH_ORDER = ["2d-2e20", "grid-4k", "USA-road-d.USA", "europe_osm", "delaunay_n24", "r4-2e23",
+               "er-2e23-d2", "rmat22", "kron_g500-logn21", "soc-LiveJournal1", "in-2004", "uk-2002",
+               "cit-Patents", "as-skitter", "citationCiteseer", "amazon0601", "coPapersDBLP", "path-16m"]
+SHORT = {"USA-road-d.USA": "road-USA", "europe_osm": "europe-osm", "delaunay_n24": "delaunay",
+         "kron_g500-logn21": "kron21", "soc-LiveJournal1": "LiveJournal", "cit-Patents": "patents",
+         "citationCiteseer": "citeseer", "coPapersDBLP": "coPapersDBLP", "er-2e23-d2": "er-sparse"}
+
+
+def short(g):
+    return SHORT.get(g, g)
+
+
+def order_graphs(gs):
+    gs = list(dict.fromkeys(gs))
+    return [g for g in GRAPH_ORDER if g in gs] + sorted(g for g in gs if g not in GRAPH_ORDER)
+
+
+def load(exp):
+    files = glob.glob(os.path.join(RES, f"*_{exp}.csv"))
+    if not files:
+        return None
+    df = pd.concat([pd.read_csv(f) for f in files], ignore_index=True)
+    bad = df[(df.verified == 0) & ~df.note.astype(str).str.contains("timeout")]
+    if len(bad):
+        print(f"WARNING {exp}: {len(bad)} unverified rows", bad[["impl", "variant", "graph"]].drop_duplicates().values)
+    df["timeout"] = df.note.astype(str).str.contains("timeout")
+    df["label"] = df.impl + ":" + df.variant
+    return df
+
+
+def med(df, keys):
+    g = df.groupby(keys, as_index=False).agg(time_s=("time_s", "median"), edges=("edges", "first"),
+                                             timeout=("timeout", "max"), n=("time_s", "size"))
+    g["meps"] = g.edges / g.time_s / 1e6
+    return g
+
+
+def bars(ax, table, series, colors, ylabel, log=False, labels=None):
+    """grouped bars: table index = graphs, columns = series"""
+    graphs = list(table.index)
+    k = len(series)
+    width = 0.8 / k
+    x = np.arange(len(graphs))
+    for i, s in enumerate(series):
+        if s not in table:
+            continue
+        ax.bar(x + (i - (k - 1) / 2) * width, table[s].values, width * 0.9, color=colors[i],
+               label=(labels or {}).get(s, s), linewidth=0)
+    ax.set_xticks(x)
+    ax.set_xticklabels([short(g) for g in graphs], rotation=35, ha="right")
+    ax.set_ylabel(ylabel)
+    if log:
+        ax.set_yscale("log")
+    ax.grid(axis="x", visible=False)
+
+
+def save(fig, name):
+    path = os.path.join(FIG, name)
+    fig.savefig(path)
+    plt.close(fig)
+    print("wrote", path)
+
+
+md = ["# Result summary (median of timed runs)\n"]
+
+# ---------------------------------------------------------------- graph stats
+st_path = os.path.join(RES, "graph_stats.csv")
+if os.path.exists(st_path):
+    st = pd.read_csv(st_path).drop_duplicates("graph").set_index("graph")
+    st = st.loc[order_graphs(st.index)]
+    md.append("## Graphs\n\n" + st.to_markdown() + "\n")
+
+# ---------------------------------------------------------------- E1 algorithms
+ALG = [("uf:default", "Union-find (serial)"), ("bfs:default", "BFS (serial)"),
+       ("lp:default", "Label propagation"), ("sv:default", "Shiloach-Vishkin"),
+       ("afforest:r2", "Afforest"), ("ecl-cc:baseline", "ECL-CC (original)"),
+       ("ecl-opt:guided+eb+s2", "ECL-CC (ours)")]
+ALG_COLOR = {k: SLOTS[i] for i, (k, _) in enumerate(ALG)}
+df = load("algos")
+if df is not None:
+    df.loc[df.impl == "ecl-base", "label"] = "ecl-cc:baseline"
+    m = med(df, ["graph", "label"])
+    t = m.pivot(index="graph", columns="label", values="time_s").loc[order_graphs(m.graph)]
+    to = m.pivot(index="graph", columns="label", values="timeout").loc[t.index].fillna(False).astype(bool)
+    keys = [k for k, _ in ALG if k in t]
+    names = dict(ALG)
+    tt = t[keys].copy()
+    md.append("## E1 algorithms, 8 threads: time [ms] (`>` = hit the 60 s limit)\n")
+    show = tt.copy().map(lambda v: f"{v*1e3:.1f}")
+    for k in keys:
+        show.loc[to[k], k] = ">60000"
+    show.columns = [names[k] for k in keys]
+    md.append(show.to_markdown() + "\n")
+    base = t["ecl-cc:baseline"]
+    sp = pd.DataFrame({names[k]: base / t[k] for k in keys})
+    md.append("Speedup over original ECL-CC (8 threads):\n\n" + sp.map(lambda v: f"{v:.2f}").to_markdown() + "\n")
+    # throughput chart
+    thr = (m.pivot(index="graph", columns="label", values="meps").loc[t.index])
+    thr = thr.mask(to)
+    fig, ax = plt.subplots(figsize=(13, 4.8))
+    bars(ax, thr, keys, [ALG_COLOR[k] for k in keys], "throughput [Medges/s], log", log=True, labels=names)
+    ax.legend(ncol=4, loc="upper center", bbox_to_anchor=(0.5, 1.18))
+    ax.set_title("Connected components on all 8 cores (higher is better; missing bar = >60 s)", pad=40, loc="left")
+    save(fig, "e1_algorithms_throughput.png")
+
+# ---------------------------------------------------------------- E2 scaling
+df = load("scaling")
+if df is not None:
+    m = med(df, ["graph", "impl", "variant", "device", "threads"])
+    graphs = order_graphs(m.graph)
+    serial = m[(m.threads == 1) & (m.impl == "ecl-base") & (m.device == "mixed")].set_index("graph").time_s
+    cols = 4
+    rows = int(np.ceil(len(graphs) / cols))
+    fig, axs = plt.subplots(rows, cols, figsize=(14, 3.1 * rows), sharex=True)
+    lines = [("ecl-base", "mixed", "ECL-CC, big cores first", SLOTS[0]),
+             ("ecl-opt", "mixed", "ours, big cores first", SLOTS[1]),
+             ("ecl-base", "little", "ECL-CC, little cores only", SLOTS[2]),
+             ("afforest", "mixed", "Afforest, big cores first", SLOTS[6])]
+    for ax, g in zip(axs.flat, graphs):
+        for impl, dev, lab, c in lines:
+            s = m[(m.graph == g) & (m.impl == impl) & (m.device == dev)].sort_values("threads")
+            if len(s):
+                ax.plot(s.threads, serial[g] / s.time_s, marker="o", markersize=4, color=c, label=lab)
+        ax.axvspan(4.5, 8.5, color="#f4f4f4", zorder=0)
+        ax.set_title(short(g), fontsize=10, loc="left")
+        ax.set_xticks([1, 2, 4, 6, 8])
+    for ax in axs.flat[len(graphs):]:
+        ax.axis("off")
+    for ax in axs[:, 0]:
+        ax.set_ylabel("speedup vs ECL-CC 1T")
+    for ax in axs[-1]:
+        ax.set_xlabel("threads (shaded: little cores added)")
+    axs.flat[0].legend(fontsize=8, loc="upper left")
+    fig.suptitle("Strong scaling: threads 1-4 run on Zen5 big cores, 5-8 add Zen5c little cores", x=0.01, ha="left")
+    fig.tight_layout()
+    save(fig, "e2_scaling.png")
+    t = m[m.impl == "ecl-base"].pivot_table(index="graph", columns=["device", "threads"], values="time_s")
+    md.append("## E2 scaling (ECL-CC original), time [ms]\n\n" + (t * 1e3).round(1).loc[order_graphs(t.index)].to_markdown() + "\n")
+
+# ---------------------------------------------------------------- E3 scheduling
+df = load("sched")
+if df is not None:
+    m = med(df, ["graph", "label", "device"])
+    SCH = [("ecl-base:default", "original (guided)"), ("ecl-opt:static", "static"),
+           ("ecl-opt:dynamic-c64", "dynamic,64"), ("ecl-opt:dynamic-c1024", "dynamic,1024"),
+           ("ecl-opt:guided", "guided"), ("ecl-opt:hetero", "hetero-static"),
+           ("ecl-opt:static+eb", "static + edge-bal."), ("ecl-opt:dynamic+eb", "dynamic + edge-bal."),
+           ("ecl-opt:hetero+eb", "hetero + edge-bal.")]
+    names = dict(SCH)
+    for dev in ["mixed8", "big4", "little4"]:
+        d = m[m.device == dev]
+        if not len(d):
+            continue
+        t = d.pivot(index="graph", columns="label", values="time_s").loc[order_graphs(d.graph)]
+        rel = t.div(t["ecl-base:default"], axis=0)
+        keys = [k for k, _ in SCH if k in rel]
+        md.append(f"## E3 scheduling on {dev}: time relative to original ECL-CC (lower is better)\n\n"
+                  + rel[keys].rename(columns=names).round(3).to_markdown() + "\n")
+        if dev == "mixed8":
+            fig, ax = plt.subplots(figsize=(13, 4.6))
+            sel = ["ecl-opt:static", "ecl-opt:dynamic-c1024", "ecl-opt:guided", "ecl-opt:hetero",
+                   "ecl-opt:dynamic+eb", "ecl-opt:hetero+eb"]
+            sel = [k for k in sel if k in rel]
+            bars(ax, rel, sel, SLOTS[:len(sel)], "time / original ECL-CC", labels=names)
+            ax.axhline(1, color=TEXT2, linewidth=1)
+            ax.legend(ncol=3, loc="upper center", bbox_to_anchor=(0.5, 1.2))
+            ax.set_title("Loop schedule on 4 big + 4 little cores (lower is better)", pad=42, loc="left")
+            save(fig, "e3_schedules_mixed8.png")
+    # per-thread busy time: imbalance picture for one graph
+    tr = df[df.note.str.contains("busy=") & (df.device == "mixed8")].copy()
+    if len(tr):
+        tr["busy"] = tr.note.str.extract(r"busy=([0-9./]+)")[0].str.split("/").apply(lambda v: [float(x) for x in v])
+        pick = [k for k in ["ecl-opt:static", "ecl-opt:hetero", "ecl-opt:dynamic-c1024", "ecl-opt:hetero+eb"] if k in set(tr.label)]
+        for g in [x for x in ["USA-road-d.USA", "soc-LiveJournal1", "kron_g500-logn21", "uk-2002"] if x in set(tr.graph)]:
+            fig, axs = plt.subplots(1, len(pick), figsize=(3.2 * len(pick), 3.2), sharey=True)
+            for ax, k in zip(np.atleast_1d(axs), pick):
+                rows = tr[(tr.graph == g) & (tr.label == k)]
+                b = np.median(np.array(rows.busy.tolist()), axis=0) * 1e3
+                cols = [SLOTS[0] if i % 2 == 0 else SLOTS[1] for i in range(len(b))]
+                ax.bar(range(len(b)), b, color=cols, width=0.8, linewidth=0)
+                ax.set_title(names.get(k, k), fontsize=10, loc="left")
+                ax.set_xticks(range(len(b)))
+                ax.set_xticklabels([f"{'B' if i % 2 == 0 else 'L'}{i}" for i in range(len(b))], fontsize=8)
+                ax.grid(axis="x", visible=False)
+            np.atleast_1d(axs)[0].set_ylabel("main-phase finish time [ms]")
+            fig.suptitle(f"{short(g)}: per-thread finish time (B = Zen5 big core, L = Zen5c little core)",
+                         x=0.01, ha="left", fontsize=11)
+            fig.tight_layout()
+            save(fig, f"e3_thread_busy_{short(g)}.png")
+
+# ---------------------------------------------------------------- E3b ratio sweep
+df = load("ratio")
+if df is not None:
+    m = med(df, ["graph", "variant"])
+    m["eb"] = m.variant.str.contains("eb")
+    m["ratio"] = m.variant.str.extract(r"-r([0-9.]+)")[0].astype(float)
+    graphs = order_graphs(m.graph)
+    fig, ax = plt.subplots(figsize=(8, 4.4))
+    for i, g in enumerate(graphs[:8]):
+        s = m[(m.graph == g) & m.eb].sort_values("ratio")
+        r1 = s[s.ratio == 1.0].time_s.values[0]
+        ax.plot(s.ratio, s.time_s / r1, marker="o", markersize=4, color=SLOTS[i], label=short(g))
+    ax.axvline(5.09 / 3.51, color=TEXT2, linewidth=1, linestyle="--")
+    ax.text(5.09 / 3.51 + 0.02, ax.get_ylim()[1], "clock ratio 1.45", color=TEXT2, va="top", fontsize=9)
+    ax.set_xlabel("weight of a big core relative to a little core")
+    ax.set_ylabel("time / time at ratio 1.0")
+    ax.legend(ncol=2, fontsize=8)
+    ax.set_title("hetero + edge-balanced static schedule: choosing the big/little weight", loc="left")
+    save(fig, "e3b_ratio_sweep.png")
+    best = m[m.eb].loc[m[m.eb].groupby("graph").time_s.idxmin()][["graph", "ratio"]]
+    md.append("## E3b best big/little weight (hetero+eb)\n\n" + best.to_markdown(index=False) + "\n")
+
+# ---------------------------------------------------------------- E4 ablation
+df = load("ablation")
+if df is not None:
+    m = med(df, ["graph", "label"])
+    t = m.pivot(index="graph", columns="label", values="time_s").loc[order_graphs(m.graph)]
+    ABL = [("ecl-opt:guided", "our framework, same schedule"), ("ecl-opt:guided+eb", "+ edge-balanced"),
+           ("ecl-opt:guided+s2", "+ sampling"), ("ecl-opt:guided+eb+s2", "+ edge-bal. + sampling"),
+           ("ecl-opt:hetero+eb+s2", "hetero + edge-bal. + sampling"), ("afforest:r2", "Afforest")]
+    keys = [k for k, _ in ABL if k in t]
+    names = dict(ABL)
+    sp = pd.DataFrame({k: t["ecl-base:default"] / t[k] for k in keys})
+    fig, ax = plt.subplots(figsize=(13, 4.6))
+    bars(ax, sp, keys, SLOTS[:len(keys)], "speedup over original ECL-CC", labels=names)
+    ax.axhline(1, color=TEXT2, linewidth=1)
+    ax.legend(ncol=3, loc="upper center", bbox_to_anchor=(0.5, 1.2))
+    ax.set_title("Optimization ablation, 8 threads (higher is better)", pad=42, loc="left")
+    save(fig, "e4_ablation.png")
+    gm = np.exp(np.log(sp).mean())
+    md.append("## E4 ablation: speedup over original ECL-CC (8 threads)\n\n"
+              + sp.rename(columns=names).round(2).to_markdown() + "\n\nGeometric mean:\n\n"
+              + gm.rename(index=names).round(3).to_frame("geomean").to_markdown() + "\n")
+    ms = df[df.label == "ecl-opt:guided+eb+s2"].copy()
+    ms["skip"] = ms.note.str.extract(r"skip=([0-9.]+)")[0].astype(float)
+    md.append("Fraction of vertices skipped by sampling (in the largest component after 2 rounds):\n\n"
+              + ms.groupby("graph").skip.median().loc[order_graphs(ms.graph)].round(3).to_frame().to_markdown() + "\n")
+
+# ---------------------------------------------------------------- E5 reorder
+df = load("reorder")
+if df is not None:
+    df["ro"] = df.variant.str.extract(r"\+ro-(\w+)")[0].fillna("none")
+    df["alg"] = df.impl + ":" + df.variant.str.replace(r"\+ro-\w+", "", regex=True)
+    m = med(df, ["graph", "alg", "ro"])
+    algs = [("ecl-base:default", "ECL-CC (original)"), ("ecl-opt:guided+eb+s2", "ECL-CC (ours)"),
+            ("afforest:r2", "Afforest"), ("uf:default", "Union-find (serial)")]
+    ros = ["none", "bfs", "degree", "random"]
+    graphs = order_graphs(m.graph)
+    fig, axs = plt.subplots(1, 3, figsize=(15, 4.4), sharey=True)
+    for ax, (a, lab) in zip(axs, algs[:3]):
+        d = m[m.alg == a].pivot(index="graph", columns="ro", values="time_s").loc[graphs]
+        rel = d.div(d["none"], axis=0)
+        bars(ax, rel, ros, [SLOTS[0], SLOTS[2], SLOTS[3], SLOTS[7]], "time / original order")
+        ax.axhline(1, color=TEXT2, linewidth=1)
+        ax.set_title(lab, loc="left")
+    axs[0].legend(["original", "BFS order", "degree-sorted", "random"], ncol=4, loc="upper left")
+    fig.suptitle("Effect of vertex ordering (lower is better)", x=0.01, ha="left")
+    fig.tight_layout()
+    save(fig, "e5_reorder.png")
+    t = m.pivot_table(index=["graph", "alg"], columns="ro", values="time_s")
+    md.append("## E5 vertex ordering: time [ms]\n\n" + (t[ros] * 1e3).round(1).to_markdown() + "\n")
+
+# ---------------------------------------------------------------- E6 params
+df = load("params")
+if df is not None:
+    h = df[df.variant.str.contains(r"-h\d+")].copy()
+    if len(h):
+        h["heavy"] = h.variant.str.extract(r"-h(\d+)")[0].astype(int)
+        m = med(h, ["graph", "heavy"])
+        fig, ax = plt.subplots(figsize=(7.5, 4.2))
+        for i, g in enumerate(order_graphs(m.graph)):
+            s = m[m.graph == g].sort_values("heavy")
+            ax.plot(s.heavy, s.time_s / s.time_s.min(), marker="o", markersize=4, color=SLOTS[i % 8], label=short(g))
+        ax.set_xscale("log", base=2)
+        ax.set_xlabel("heavy-vertex threshold (degree)")
+        ax.set_ylabel("time / best")
+        ax.legend(ncol=2, fontsize=8)
+        ax.set_title("Edge-balanced: threshold for splitting high-degree vertices", loc="left")
+        save(fig, "e6_heavy_threshold.png")
+    s = df[df.variant.str.contains(r"\+s\d+$") | (df.impl == "afforest")].copy()
+    if len(s):
+        s["k"] = np.where(s.impl == "afforest", s.variant.str.extract(r"r(\d+)")[0], s.variant.str.extract(r"\+s(\d+)")[0]).astype(int)
+        m = med(s, ["graph", "impl", "k"])
+        t = m.pivot_table(index="graph", columns=["impl", "k"], values="time_s")
+        md.append("## E6 sampling rounds k: time [ms]\n\n" + (t * 1e3).round(1).loc[order_graphs(t.index)].to_markdown() + "\n")
+
+open(os.path.join(RES, "summary.md"), "w").write("\n".join(md))
+print("wrote", os.path.join(RES, "summary.md"))

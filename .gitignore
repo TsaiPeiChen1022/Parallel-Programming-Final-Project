@@ -1,0 +1,4 @@
+bin/
+*.egr
+*.egr.part
+__pycache__/
