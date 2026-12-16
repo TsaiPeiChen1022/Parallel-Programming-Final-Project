@@ -9,6 +9,8 @@
 <tr><td>europe_osm</td><td class="r">110.0</td><td class="r">0.98</td><td class="r">4.88</td><td class="r">3.70</td><td class="r">22.4</td><td class="r"><b>3.3×</b></td></tr>
 <tr><td>cit-Patents</td><td class="r">24.7</td><td class="r">1.34</td><td class="r">1.19</td><td class="r">0.39</td><td class="r">5.2</td><td class="r"><b>4.0×</b></td></tr>
 <tr><td>delaunay_n24</td><td class="r">49.8</td><td class="r">2.02</td><td class="r">2.47</td><td class="r">1.19</td><td class="r">16.6</td><td class="r"><b>2.5×</b></td></tr>
+<tr><td>rmat22 *</td><td class="r">24.2</td><td class="r">2.71</td><td class="r">1.43</td><td class="r">0.38</td><td class="r">9.9</td><td class="r"><b>2.2×</b></td></tr>
+<tr><td>r4-2e23 *</td><td class="r">23.8</td><td class="r">2.82</td><td class="r">1.27</td><td class="r">0.60</td><td class="r">10.6</td><td class="r"><b>1.9×</b></td></tr>
 <tr><td>2d-2e20</td><td class="r">1.1</td><td class="r">3.81</td><td class="r">0.29</td><td class="r">0.21</td><td class="r">0.75</td><td class="r" style="color:var(--orange)">0.93×</td></tr>
 <tr><td>LiveJournal</td><td class="r">17.0</td><td class="r">5.04</td><td class="r">1.63</td><td class="r">0.29</td><td class="r">12.8</td><td class="r"><b>1.2×</b></td></tr>
 <tr><td>in-2004</td><td class="r">3.9</td><td class="r">6.97</td><td class="r">0.40</td><td class="r">0.24</td><td class="r">4.0</td><td class="r" style="color:var(--orange)">0.86×</td></tr>
@@ -16,7 +18,7 @@
 <tr><td>as-skitter</td><td class="r">3.0</td><td class="r">7.40</td><td class="r">0.39</td><td class="r">0.09</td><td class="r">3.4</td><td class="r" style="color:var(--orange)">0.79×</td></tr>
 <tr><td>kron_g500-21</td><td class="r">12.6</td><td class="r">14.45</td><td class="r">2.21</td><td class="r">0.59</td><td class="r">25.9</td><td class="r" style="color:var(--orange)">0.47×</td></tr>
 </table>
-<p class="cap">kernel 比較：GPU 優化 vs CPU ours，21–72 倍（2d 小圖 5 倍）。CPU 最快 = 原版 / ours / Afforest 三者最快者。GPU 優化 = 同一套 k=2 抽樣（有向或雙向取較快者）。H2D 用 pinned memory（約 28 GB/s）；端到端 = H2D + kernel + D2H。rmat22、r4-2e23 兩端用的圖不同，補測中。</p>
+<p class="cap">kernel 比較：GPU 優化 vs CPU ours，21–72 倍（2d 小圖 5 倍）。CPU 最快 = 原版 / ours / Afforest 三者最快者。GPU 優化 = 同一套 k=2 抽樣（有向或雙向取較快者）。H2D 用 pinned memory（約 28 GB/s）；端到端 = H2D + kernel + D2H。* rmat22、r4-2e23 為 ECL 網站版本（與前面 CPU 實驗自行產生的版本不同），兩端在同一張圖上測。</p>
 </div>
 <div class="col" style="width:440px;flex:none;gap:20px">
 <div class="card stage" style="--i:0;flex:none;padding:22px 26px;gap:6px"><p class="k">分界線</p><p class="small">pinned H2D ≈ <b>7 G 條邊/s</b>（int32 CSR）。CPU 處理速度低於這個值，搬到 GPU 才划算；2d 太小，固定開銷吃掉優勢。</p></div>

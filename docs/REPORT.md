@@ -154,6 +154,8 @@ OpenMP 版用 `schedule(guided)`；GPU 版依度數分三層（thread / warp / b
 | europe_osm | 110.0 | 0.98 | 4.880 | 3.702 | 22.4 | 3.3× |
 | cit-Patents | 24.7 | 1.34 | 1.190 | 0.385 | 5.2 | 4.0× |
 | delaunay_n24 | 49.8 | 2.02 | 2.467 | 1.191 | 16.6 | 2.5× |
+| rmat22（ECL 版）| 24.2 | 2.71 | 1.427 | 0.379 | 9.9 | 2.2× |
+| r4-2e23（ECL 版）| 23.8 | 2.82 | 1.265 | 0.595 | 10.6 | 1.9× |
 | 2d-2e20 | 1.1 | 3.81 | 0.289 | 0.206 | 0.75 | 0.93× |
 | LiveJournal | 17.0 | 5.04 | 1.631 | 0.293 | 12.8 | 1.2× |
 | in-2004 | 3.9 | 6.97 | 0.402 | 0.244 | 4.0 | 0.86× |
@@ -165,7 +167,7 @@ OpenMP 版用 `schedule(guided)`；GPU 版依度數分三層（thread / warp / b
 - **抽樣在 GPU 上同樣有效**（同一套 k=2、1024 樣本、gflag 快照）：power-law／web 圖 3.1–5.6×、delaunay／r4 約 2×、道路圖 1.0×；雙向抽樣在 uk-2002、cit-Patents 較好，與 CPU 觀察一致。
 - **門檻（thread／warp／block 分級）**：無抽樣時 T_LOW=32–64 讓 power-law 圖快 12–22%，拿掉 block 層讓 kron 慢 2.4×；但與抽樣不疊加（±5%），因為 hub 都在最大元件內已被跳過。
 - **傳輸是瓶頸**：H2D＋D2H 佔 GPU 總時間 86–97%。pinned H2D ≈ 28 GB/s ≈ 7 G 條邊/s（int32 CSR）→ **CPU 吞吐量低於約 7 G 邊/s 時搬到 GPU 才划算**；2d 太小（固定開銷）為例外，in-2004（6.97）在分界線上。
-- rmat22、r4-2e23：GPU 端使用 ECL 網站的版本，CPU 端為自行產生的版本（邊數與元件數不同），對照補測中。
+- rmat22、r4-2e23：GPU 端使用 ECL 網站的版本（md5 見 `results/graphs_manifest.csv`），與 CPU 其他實驗自行產生的版本不同（ECL rmat22：65,660,814 邊、428,640 個元件；ECL r4-2e23：67,108,846 邊、連通）。上表這兩列的 CPU 數字是在 ECL 版本上補測的（`results/cpu_algos.csv` 的 `rmat22-ecl`、`r4-2e23-ecl`）：rmat22 原版 32.7 / ours 24.2 / Afforest 26.1 ms；r4-2e23 原版 59.0 / ours 31.6 / Afforest 23.8 ms。
 
 ## 7. 結論
 
