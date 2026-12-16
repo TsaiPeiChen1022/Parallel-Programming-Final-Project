@@ -174,7 +174,7 @@ OpenMP 版用 `schedule(guided)`；GPU 版依度數分三層（thread / warp / b
 
 - **kernel**：GPU 優化版比 CPU ours 快 19–62 倍（2d 小圖 6 倍）；若改和 CPU 三者中最快者比，為 6–62 倍（`docs/GPU_NOTES.md` 採此基準，但該文件中的 CPU 數字是 auto v1 時期的，見下）。
 - **抽樣在 GPU 上同樣有效**（同一套 k=2、1024 樣本、gflag 快照）：power-law／web 圖 3.1–5.6×、delaunay／r4 約 2×、道路圖 1.0×；雙向抽樣在 uk-2002、cit-Patents 較好，與 CPU 觀察一致。
-- **抽樣方向的最佳門檻 CPU 與 GPU 不同**（GPU 組員的觀察，見  §1）：把 v2 規則（偏斜度 ≥ 16 → 雙向）套到 GPU 上，web 圖與 cit-Patents 選對了，但 LiveJournal、rmat22、kron 會選雙向，在 GPU 上比有向慢 24%／10%／6%（CPU 上這三張雙向較快）。推測雙向多出的 hook／atomic 在 GPU 上較貴，尚未驗證。也就是說，依結構選擇的規則需要依硬體各自校準。
+- **抽樣方向的最佳門檻 CPU 與 GPU 不同**（GPU 組員的觀察，見 `docs/GPU_NOTES.md` §1）：把 v2 規則（偏斜度 ≥ 16 → 雙向）套到 GPU 上，web 圖與 cit-Patents 選對了，但 LiveJournal、rmat22、kron 會選雙向，在 GPU 上比有向慢 24%／10%／6%（CPU 上這三張雙向較快）。推測雙向多出的 hook／atomic 在 GPU 上較貴，尚未驗證。也就是說，依結構選擇的規則需要依硬體各自校準。
 - **門檻（thread／warp／block 分級）**：無抽樣時 T_LOW=32–64 讓 power-law 圖快 12–22%，拿掉 block 層讓 kron 慢 2.4×；但與抽樣不疊加（±5%），因為 hub 都在最大元件內已被跳過。
 - **傳輸是瓶頸**：H2D＋D2H 佔 GPU 總時間 86–97%。pinned H2D ≈ 28 GB/s ≈ 7 G 條邊/s（int32 CSR）→ **CPU 吞吐量低於約 7 G 邊/s 時搬到 GPU 才划算**：12 張圖中 GPU 端到端贏 7 張、CPU 贏 5 張。例外是 2d（太小，固定開銷）與 in-2004（6.98，就在分界線上）。
 - rmat22、r4-2e23：GPU 端使用 ECL 網站的版本（md5 見 `results/graphs_manifest.csv`），與 CPU 其他實驗自行產生的版本不同（ECL rmat22：65,660,814 邊、428,640 個元件；ECL r4-2e23：67,108,846 邊、連通）。上表這兩列的 CPU 數字是在 ECL 版本上量的（`results/cpu_algos.csv` 的 `rmat22-ecl`、`r4-2e23-ecl`）。
