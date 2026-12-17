@@ -12,6 +12,7 @@ import os
 import sys
 
 import matplotlib
+import matplotlib.ticker
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -206,7 +207,8 @@ for ax, key, line, title, pi in [(axs[0], "ef", 7.0, "Full CSR: predicted break-
                                  (axs[1], "ea", 13.5, "Half CSR stored: predicted break-even ~13-14 G edges/s", 1)]:
     ax.axhline(1, color=TEXT2, linewidth=1)
     ax.axvline(line, color=SLOTS[7], linewidth=1.2, linestyle="--")
-    ax.text(line * 1.04, 0.06, f"{line:g} G edges/s", color=SLOTS[7], fontsize=9)
+    ax.text(line * 1.04, 0.27, f"{line:g} G edges/s", color=SLOTS[7], fontsize=9)
+    lab_pts = []
     for csvname, mk, lab in [("half", "o", "12 original graphs (rule derived here)"), ("newg", "s", "11 new graphs (predicted beforehand)")]:
         for g, r in pts[csvname].items():
             x, y = r["edges"] / r["cpu"] / 1e6, r["cpu"] / r[key]
@@ -214,14 +216,24 @@ for ax, key, line, title, pi in [(axs[0], "ef", 7.0, "Full CSR: predicted break-
             c = SLOTS[7] if miss else (SLOTS[0] if csvname == "half" else SLOTS[2])
             ax.scatter(x, y, s=60, marker=mk, color=c if csvname == "newg" else "white", edgecolors=c, linewidths=1.6,
                        zorder=3, label=lab if g == next(iter(pts[csvname])) else None)
-            ax.annotate(short(g) + (" (miss)" if miss else ""), (x, y), xytext=(5, 4), textcoords="offset points",
-                        fontsize=8, color=SLOTS[7] if miss else TEXT2)
+            if csvname == "newg" or g in ("USA-road-d.USA", "kron_g500-logn21"):  # label the new graphs; originals are in gpu_half.png
+                lab_pts.append((x, y, short(g) + (" (miss)" if miss else ""), miss, csvname == "newg"))
+    # alternate label sides along y so neighbouring labels do not overlap
+    # hand-placed labels where the alternation still collides (half-CSR panel, middle cluster)
+    manual = {(1, "rgg_n_2_23_s0"): (-8, 7, "right"), (1, "wiki-Talk"): (-8, -13, "right"),
+              (1, "coAuthorsDBLP"): (8, -13, "left"), (1, "cage15"): (8, 6, "left")}
+    for i, (x, y, t, miss, new) in enumerate(sorted(lab_pts, key=lambda p: p[1])):
+        right = i % 2 == 0
+        dx, dy, ha = manual.get((pi, t), (7 if right else -7, -3, "left" if right else "right"))
+        ax.annotate(t, (x, y), xytext=(dx, dy), textcoords="offset points", ha=ha,
+                    fontsize=8.5, color=SLOTS[7] if miss else (TEXT if new else TEXT2))
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_xlim(0.5, 30)
-    ax.set_ylim(0.05, 10)
+    ax.set_ylim(0.25, 8)
     ax.set_xticks([0.5, 1, 2, 5, 10, 20], ["0.5", "1", "2", "5", "10", "20"])
-    ax.set_yticks([0.1, 0.2, 0.5, 1, 2, 5, 10], ["0.1", "0.2", "0.5", "1", "2", "5", "10"])
+    ax.set_yticks([0.3, 0.5, 1, 2, 5], ["0.3", "0.5", "1", "2", "5"])
+    ax.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     ax.set_xlabel("CPU best throughput [G edges/s] (8 threads, final version)")
     ax.set_title(title, loc="left", pad=28)
     ax.legend(ncol=2, loc="lower left", bbox_to_anchor=(0, 1.0), fontsize=9.5)
