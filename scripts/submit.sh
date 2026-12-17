@@ -11,7 +11,7 @@ EXTRA="grid-4k path-16m er-2e23-d2 citationCiteseer amazon0601 coPapersDBLP"
 if [[ $# -gt 0 ]]; then LIST="$*"
 else
   case $EXP in
-    algos|ablation|stats) LIST="$MAIN $EXTRA" ;;
+    algos|ablation|stats|init1) LIST="$MAIN $EXTRA" ;;
     reorder) LIST="USA-road-d.USA europe_osm delaunay_n24 2d-2e20 soc-LiveJournal1 kron_g500-logn21 in-2004 rmat22" ;;
     *) LIST="$MAIN" ;;
   esac

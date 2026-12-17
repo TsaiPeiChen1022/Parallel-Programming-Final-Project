@@ -21,6 +21,7 @@ struct Params {
   int sample = 0;                // ecl-opt: sampling rounds (Afforest-style), 0 = off
   bool skip_init_edge = true;     // ecl-opt: do not re-process ECL-CC's init edge
   bool auto_mode = false;         // ecl-opt: pick sampling/edge-balancing from the average degree
+  bool init_first = false;       // ecl-opt: init looks only at the first neighbor (O(1) per vertex)
   bool compress_init = false;     // ecl-opt: compress the init forest before sampling
   bool sample_undirected = false; // ecl-opt: sample first k edges in both directions (Afforest-like)
   double auto_skew = 16.0;        // ecl-opt --auto: max/avg degree >= this -> undirected sampling (<= 0: off, v1 rule)
@@ -52,6 +53,13 @@ void cc_sv(const Graph&, int*, const Params&, Stats&);             // Shiloach-V
 
 // Thread -> relative speed weight (1.0 for the slowest core type); filled once before timing.
 const std::vector<double>& thread_weights(double big_ratio);
+
+// Large arrays (graph_io.cpp). With --hugepages, big_alloc returns 2 MB-aligned memory marked
+// madvise(MADV_HUGEPAGE) so that transparent huge pages back it (the node's THP mode is "madvise").
+// Memory from big_alloc is released with free().
+extern bool g_hugepages;
+void* big_alloc(size_t bytes);
+long anon_huge_kb();  // AnonHugePages of this process (from /proc/self/smaps_rollup), -1 if unknown
 
 // Graph utilities (graph_io.cpp)
 Graph read_egr(const char* path);

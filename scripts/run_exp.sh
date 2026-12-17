@@ -144,6 +144,57 @@ case "$EXP" in
         --cfg "-a afforest --rounds 1" --cfg "-a afforest --rounds 2" --cfg "-a afforest --rounds 4"
     done ;;
 
+  # E7: transparent huge pages (2 MB) vs. 4 KB pages, and hardware counters (perf stat).
+  #   cpu_hp.csv   : timings, 3 algorithms x {4 KB, huge pages}, two alternating rounds
+  #   cpu_perf.csv : per-CPU counters summed over the 5 timed runs (warm-up excluded), one algorithm per process
+  hp)
+    ALGS=("-a ecl-base" "-a ecl-opt --auto --sched dynamic" "-a afforest")
+    EV="${PERF_EVENTS:-cycles,instructions,ls_l1_d_tlb_miss.all_l2_miss,ls_dmnd_fills_from_sys.all,ls_dmnd_fills_from_sys.dram_io_all}"
+    PCSV="$RES/cpu_perf.csv"
+    [[ -s "$PCSV" ]] || echo "graph,impl,variant,hp,reorder,cpu,event,count,enabled_pct,runs" > "$PCSV"
+    FIFO_DIR=$(mktemp -d)
+    perfrun() {  # perfrun <graph> <hp 0|1> <reorder> <algo args...>
+      local g=$1 hp=$2 ro=$3; shift 3
+      [[ -s "$G/$g.egr" ]] || return
+      local ctl=$FIFO_DIR/ctl ack=$FIFO_DIR/ack pf=$FIFO_DIR/perf.txt
+      rm -f $ctl $ack; mkfifo $ctl $ack
+      local extra=(); [[ $hp == 1 ]] && extra+=(--hugepages); [[ $ro != none ]] && extra+=(--reorder "$ro")
+      echo "== $(date +%T) perf hp=$hp ro=$ro $g $*" >> "$LOG"
+      local rows
+      # passive waiting: idle threads sleep instead of spinning, so counters reflect real work only
+      rows=$(OMP_WAIT_POLICY=passive OMP_PLACES="$PL_MIXED" OMP_NUM_THREADS=8 CC_DEVICE=mixed8 CC_PERF_CTL=$ctl CC_PERF_ACK=$ack \
+        perf stat -a -A -C 0-7 -x, -o $pf -e "$EV" -D -1 --control fifo:$ctl,$ack -- \
+        "$BIN" -r "$RUNS" -w 1 "${extra[@]}" "$@" "$G/$g.egr" 2>> "$LOG")
+      echo "$rows" >> "$LOG"
+      local impl variant
+      impl=$(echo "$rows" | head -1 | cut -d, -f3); variant=$(echo "$rows" | head -1 | cut -d, -f4)
+      grep -v '^#' $pf | awk -F, -v g="$g" -v i="$impl" -v v="$variant" -v hp=$hp -v ro=$ro -v r="$RUNS" \
+        'NF>=6 && $1 ~ /^CPU/ {sub("CPU","",$1); print g","i","v","hp","ro","$1","$4","$2","$6","r}' >> "$PCSV"
+    }
+    for g in ${GRAPHS:-$MAIN}; do
+      for round in 1 2; do
+        for hp in 0 1; do
+          cfgs=(); for a in "${ALGS[@]}"; do cfgs+=(--cfg "$a"); done
+          if [[ $hp == 1 ]]; then run mixed8 "$PL_MIXED" 8 "$g" --hugepages "${cfgs[@]}"
+          else run mixed8 "$PL_MIXED" 8 "$g" "${cfgs[@]}"; fi
+        done
+      done
+      for hp in 0 1; do for a in "${ALGS[@]}"; do perfrun "$g" $hp none $a; done; done
+      case $g in  # E5 follow-up: why does the vertex order matter so much?
+        USA-road-d.USA|europe_osm) for a in "${ALGS[@]}"; do perfrun "$g" 0 bfs $a; done ;;
+        kron_g500-logn21|in-2004)  for a in "${ALGS[@]}"; do perfrun "$g" 0 degree $a; done ;;
+      esac
+    done
+    rm -rf "$FIFO_DIR" ;;
+
+  # E8: init looks only at the first neighbor (found with the E7 phase/counter analysis), same batch
+  init1)
+    for g in ${GRAPHS:-$ALL}; do
+      run mixed8 "$PL_MIXED" 8 "$g" --time-limit 60 \
+        --cfg "-a ecl-base" --cfg "-a afforest" --cfg "-a sv" \
+        --cfg "-a ecl-opt --auto --sched dynamic" --cfg "-a ecl-opt --auto --sched dynamic --init-first"
+    done ;;
+
   stats)
     for g in ${GRAPHS:-$ALL}; do
       OMP_NUM_THREADS=8 "$BIN" -a stats "$G/$g.egr" 2>>"$LOG" | tail -n +$([[ -s "$RES/graph_stats.csv" ]] && echo 2 || echo 1) >> "$RES/graph_stats.csv"

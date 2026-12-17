@@ -1,0 +1,13 @@
+<section id="initfirst" class="alt" lang="zh-TW" style="padding:72px 128px">
+<p class="eyebrow">E8 · 由分析找到的優化：init 只看第一個鄰居（同一批量測，18 張圖）</p>
+<h2 class="t" style="margin-bottom:20px;font-size:50px">最終版：幾何平均 1.73×，18 張圖全部至少快 1.15×</h2>
+<img src="/_blob/f76d4941927275554bbbf772c4c4796b" alt="18 張圖上 ours（auto v2）、ours 加 init-first、Afforest 相對原版 ECL-CC 的加速比長條圖；加 init-first 後最低是 europe-osm 的 1.15 倍，最高是 kron21 的 3.38 倍" style="width:1664px;height:500px;object-fit:contain;background:#FFFFFF;border-radius:12px">
+<table class="data" style="margin-top:20px;font-size:22px">
+<tr><th>vs 原版 ECL-CC</th><th class="r">幾何平均</th><th class="r">18 張圖範圍</th><th class="r">init 階段 road-USA</th><th class="r">kron21</th><th class="r">uk-2002</th><th class="r">最快的圖數</th></tr>
+<tr><td>ours（auto v2）</td><td class="r">1.64</td><td class="r">1.07–2.89</td><td class="r">13.8 ms</td><td class="r">3.8 ms</td><td class="r">25.8 ms</td><td class="r">—</td></tr>
+<tr class="hl"><td><b>ours + init-first（最終版）</b></td><td class="r"><b>1.73</b></td><td class="r"><b>1.15–3.38</b></td><td class="r">7.8 ms</td><td class="r">2.2 ms</td><td class="r">24.8 ms</td><td class="r"><b>13</b></td></tr>
+<tr><td>Afforest</td><td class="r">1.35</td><td class="r">0.58–2.63</td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r">4</td></tr>
+</table>
+<p class="cap">ECL-CC 的 init 逐一掃鄰接表找比 v 小的鄰居，沒有時整串白掃；鄰接表排序過時第一個鄰居就是最小的，只看它即可，結果完全相同。uk-2002 只少 1 ms：瓶頸是記憶體，網頁圖上 Afforest 仍較快。</p>
+<aside>計數器分析還幫我們找到一個新的優化。把 uk-2002 的時間拆開來看，光是初始化就花了 26 毫秒，佔全部的三分之一。ECL-CC 的初始化會一個一個掃鄰接表，找第一個比自己小的鄰居；如果沒有比自己小的鄰居，整串鄰接表都白掃了。可是鄰接表是排序過的，第一個鄰居就是最小的，所以只看它就夠了，結果和原本完全一樣；就算沒排序也還是正確，因為主迴圈會處理其他的邊。這樣每個點的工作量固定，我們也把這個迴圈改成 static 排程。在同一批量測裡，它讓我們的版本再快 6%，道路圖的初始化從 13.8 毫秒降到 7.8 毫秒。最終版在 18 張圖上幾何平均比原版快 1.73 倍，而且每一張圖都至少快 1.15 倍，之前唯一持平的美國道路圖現在也贏過原版和 Afforest。18 張圖裡我們最快的有 13 張，Afforest 4 張，都是網頁和社群類的圖；uk-2002 的初始化只少了 1 毫秒，因為那裡的瓶頸是記憶體，不是白掃。</aside>
+</section>

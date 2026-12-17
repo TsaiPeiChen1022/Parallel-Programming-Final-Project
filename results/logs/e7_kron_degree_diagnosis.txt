@@ -1,0 +1,45 @@
+# E7 follow-up (2026-12-16, nova-c05, commit 24d4dbd): why does degree ordering make the original
+# ECL-CC ~3x slower on kron_g500-logn21?  Hand-run on the node; commands and output verbatim.
+# env: OMP_PROC_BIND=close OMP_PLACES="{0},{2},{4},{6},{1},{3},{5},{7}" OMP_NUM_THREADS=8
+
+## 1) schedule vs. algorithm: our reimplementation with different loop schedules, original / degree order
+## bin/ccbench -r 5 -w 1 --reorder {none,degree} --cfg "-a ecl-base" --cfg "-a ecl-opt --sched guided --no-skip0"
+##   --cfg "-a ecl-opt --sched guided" --cfg "-a ecl-opt --sched dynamic" --cfg "-a ecl-opt --sched static"
+##   --cfg "-a ecl-opt --sched dynamic --sample 2" --cfg "-a ecl-opt --auto --sched dynamic"  kron_g500-logn21.egr
+## columns: order impl variant fastest-of-5[ms] verified
+none ecl-base default 33.397 1
+none ecl-opt dynamic 31.346 1
+none ecl-opt dynamic+auto2 11.322 1
+none ecl-opt dynamic+s2 12.107 1
+none ecl-opt guided 33.234 1
+none ecl-opt guided-noskip0 33.271 1
+none ecl-opt static 73.94 1
+degree ecl-base default+ro-degree 85.809 1
+degree ecl-opt dynamic+auto2+ro-degree 5.482 1
+degree ecl-opt dynamic+ro-degree 19.314 1
+degree ecl-opt dynamic+s2+ro-degree 5.455 1
+degree ecl-opt guided-noskip0+ro-degree 84.748 1
+degree ecl-opt guided+ro-degree 81.174 1
+degree ecl-opt static+ro-degree 106.725 1
+# -> guided (and static) are slow on the degree order, dynamic is faster than on the original order:
+#    the cause is the loop schedule (guided's first, largest chunk holds the hubs), not the algorithm.
+
+## 2) fraction of time each CPU is not halted (C0), counted only inside the 5 timed runs of -a ecl-base:
+## perf stat -a -A -C 0-7 -e cycles,msr/mperf/,msr/tsc/ -D -1 --control fifo:... (CC_PERF_CTL/CC_PERF_ACK)
+## printed: mperf/tsc for CPU0..CPU7 (CPU 0,2,4,6 = Zen5 big, 1,3,5,7 = Zen5c little)
+## none passive
+0.99 0.93 0.93 0.93 0.93 0.93 0.93 0.95
+## none active
+0.90 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+## degree passive
+0.08 0.04 0.05 0.10 0.06 0.29 0.55 0.33
+## degree active   (active waiting = spinning, so all CPUs look busy)
+0.96 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+# -> with passive waiting, on the degree order only ~1.5 CPUs are running in total: one thread works on
+#    the large first chunk while the others have finished and sleep. Which thread gets that chunk changes
+#    from run to run (here mostly little cores 3/5/7); the 5 run times vary 94-151 ms (results/logs/hp_*.log).
+
+## 3) whole-process perf stat (incl. graph reorder, so only the ratios matter), -r 3 -w 1 -a ecl-base:
+## passive none  : cycles:u 5.39e9  instructions:u 1.40e10  context-switches 529
+## passive degree: cycles:u 2.78e10 instructions:u 3.05e10  context-switches 1042   (reorder itself is costly)
+## active  degree: cycles:u 4.95e10 instructions:u 3.28e10  (spinning adds ~2.2e10 cycles)
