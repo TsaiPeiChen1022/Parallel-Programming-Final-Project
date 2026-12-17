@@ -187,6 +187,31 @@ def main():
             mark = lambda m, p, e: f"{m} ({c / e:.2f}x)" + ("" if m == p else " MISS")
             out.append(f"| {g} | {r['edges']:,} | {c:.2f} | {r['edges'] / c / 1e6:.2f} | {kf / ef * 100:.0f}% | {kname} | {pf} | {mark(mf, pf, ef)} | {pa} | {mark(ma, pa, ea)} |")
         out.append(f"\nPredictions right: full CSR {hit[0]}/{len(rows)}, half CSR stored {hit[1]}/{len(rows)}.")
+    zc = data.get("gpu_zc")
+    if zc:
+        out.append("\n## Zero-copy (G2): nlist in mapped host memory, read by the kernels over PCIe (one job; median ms)\n")
+        out.append("E2E = H2D (pinned: nindex+nlist; zero-copy: nindex only, 0 for zc-idx) + best kernel + D2H. Kernel time of zero-copy variants includes reading the edges over PCIe; GPU L2 flushed before each zero-copy run.\n")
+        out.append("| graph | E2E pinned full | E2E pinned half (a) | zc kernel (ecl-cc / dir / both) | zc-idx kernel | zc H2D (nindex) | E2E zc full | zc-half kernel (plain / dir) | E2E zc half | zc full / pinned full | zc half / pinned half | best of all vs CPU best |")
+        out.append("|---|---|---|---|---|---|---|---|---|---|---|---|")
+        cpu_all = dict(CPU_MS, **CPU_NEWG_MS)
+        for g in GRAPHS + NEWG:
+            ent = {v: zc.get((v, g)) for v in ("full-pinned", "full-sample2-dir-pinned", "full-sample2-both-pinned", "half", "half-sample2-dir",
+                                                "zc", "zc-sample2-dir", "zc-sample2-both", "zc-idx", "zc-half", "zc-half-sample2-dir")}
+            if not all(e and e["t"] for e in ent.values()):
+                continue
+            m = lambda v, key="t": med(ent[v][key]) * 1e3
+            d2h = m("full-pinned", "d2h")
+            ef = m("full-pinned", "h2d") + min(m(v) for v in ("full-pinned", "full-sample2-dir-pinned", "full-sample2-both-pinned")) + d2h
+            ea = m("half", "h2d") + min(m("half"), m("half-sample2-dir")) + m("half", "d2h")
+            kz = [m("zc"), m("zc-sample2-dir"), m("zc-sample2-both")]
+            ezf = m("zc", "h2d") + min(kz) + m("zc", "d2h")
+            ezi = m("zc-idx", "h2d") + m("zc-idx") + m("zc-idx", "d2h")
+            khz = [m("zc-half"), m("zc-half-sample2-dir")]
+            ezh = m("zc-half", "h2d") + min(khz) + m("zc-half", "d2h")
+            c = min(cpu_all.get(g, (float("nan"),)))
+            best = min(ef, ea, ezf, ezi, ezh)
+            ok = all(e["ok"] for e in ent.values())
+            out.append(f"| {g}{'' if ok else ' (VERIFY FAIL)'} | {ef:.2f} | {ea:.2f} | {kz[0]:.2f} / {kz[1]:.2f} / {kz[2]:.2f} | {m('zc-idx'):.2f} (E2E {ezi:.2f}) | {m('zc', 'h2d'):.2f} | {ezf:.2f} | {khz[0]:.2f} / {khz[1]:.2f} | {ezh:.2f} | {ezf / ef:.2f} | {ezh / ea:.2f} | {c / best:.2f}x |")
     print("\n".join(out))
 
 

@@ -286,6 +286,12 @@ GPU 端到端 = pinned H2D + 最佳 kernel + D2H，比值用未四捨五入的�
   - 原因：7 G 邊/s 只算了邊陣列的傳輸，是 GPU 端到端吞吐量的**上限**。度數低的圖還要傳與點數成正比的 `nindex`、傳回 label（rajat31 平均度數 3.3，約多 1.6 ms），kernel 也佔 9–16%。23 張圖實測的 GPU 端到端吞吐量是 3.2–6.8 G 邊/s。
   - 修正後的準則：**CPU 吞吐量 < 約 3.4 G 邊/s 時 GPU 一定贏、> 約 7 時 CPU 一定贏**（23 張圖全部符合），中間要看平均度數與 kernel 佔比（rajat31、rgg、cage15、audikw_1、2d、in-2004、LiveJournal 落在這一段）。
   - GPU 上的抽樣方向：CPU 的偏斜度規則在 8 張會抽樣的圖上選對 6 張，選錯的只差 6–9%；度數 < 4 的圖在 GPU 上抽樣仍快 1.16–1.65×，CPU 的「度數 < 4 不抽樣」不適用於 GPU。但 kernel 只佔端到端 1–22%，方向不影響 GPU 與 CPU 誰勝。
+- **Zero-copy：kernel 直接透過 PCIe 讀主機上的邊（`figures/gpu_zc.png`，`docs/GPU_NOTES.md` §6）**：`nlist` 放在 mapped pinned memory，不先複製（`ecl_cc_bench -Z`）；每次計時前清掉 96 MB 的 L2。23 張圖 × 11 個版本 × 5 次，1265 筆全部 verified=1。
+  - 不抽樣時 23 張全都比 pinned 慢：等效頻寬 2.2–17.7 GB/s（pinned 複製約 28 GB/s），低度數的圖只有 2–3 GB/s。
+  - **加上抽樣，高度數、偏斜的圖大勝**：抽樣後 giant component 的點不讀自己的串列，那些邊根本不過 PCIe。端到端 kron 27.4 → 6.6 ms（4.2×）、hollywood 3.4×、com-Orkut 2.5×、coPapersCiteseer 2.3×。kron、hollywood、com-Orkut **從 CPU 勝翻成 GPU 勝**（1.51×、1.26×、1.15×）。
+  - 只用完整 CSR、pinned 與 zero-copy 取較快者：GPU 17 勝 6 敗（23 張）；再加上事先存好的 half CSR：22 勝 1 敗（只剩 coPapersCiteseer 0.91×）。
+  - 不適用的情況：度數高但不偏斜的 audikw_1（抽樣沒效果，慢 49%）、所有低度數的圖（慢 1.4–2.6×）、連 `nindex` 都 zero-copy（隨機讀取，kron 51.9 ms）、zero-copy＋half（half 的抽樣略不過 giant 點）。
+  - 這和 CPU 端的抽樣是同一個道理：抽樣在 CPU 上省的是記憶體讀取，在 GPU 上省的是 PCIe 傳輸。**傳輸方式要看圖的結構選**：低度數、大直徑的圖整塊複製；高度數、偏斜的圖用 zero-copy＋抽樣。
 - rmat22、r4-2e23：GPU 端使用 ECL 網站的版本（md5 見 `results/graphs_manifest.csv`），與 CPU 其他實驗自行產生的版本不同（ECL rmat22：65,660,814 邊、428,640 個元件；ECL r4-2e23：67,108,846 邊、連通）。
 
 ## 7. 結論
@@ -297,5 +303,5 @@ GPU 端到端 = pinned H2D + 最佳 kernel + D2H，比值用未四捨五入的�
    在 11 張設計時沒用過的圖上（E9）是 1.35×（Afforest 1.33×），其中 4 張比原版慢：設計集上的數字有部分來自針對這 18 張圖做的選擇。
 4. **硬體計數器告訴我們「為什麼」**：大頁面讓 page walk 幾乎消失卻只快 0–11%（TLB 不是瓶頸）；Afforest 在網頁圖快是因為指令少 40–50%；BFS 重排讓 cache miss 變少；hub 排前面讓原版變慢是 guided 排程的問題，換成 dynamic 反而變快。
 5. **限制**：web 圖（uk-2002、in-2004）、LiveJournal 與 as-skitter 上 Afforest 仍較快；偏斜度門檻已在 11 張新圖上驗證（方向選錯最多慢 2.1%），但「平均度數 ≥ 4 才抽樣」在 FEM 矩陣上失準（audikw_1 慢 45%），dynamic,1024 在電路／幾何／FEM 圖上比 guided 慢（rajat31 3 倍）；頂點編號可讓結果差近 3 倍；只測一種 CPU。
-6. **GPU**：kernel 快 16–62 倍，但傳輸佔 86–97%；只有 CPU 處理得慢的圖（道路、引用、三角網格、隨機圖）端到端值得搬到 GPU（2.0–4.1×），kron 等 CPU 本來就快的 power-law 圖 CPU 較快（0.37×）。只傳一半的邊、且圖事先存成這種格式時，GPU 贏 11 張（只剩 kron 輸）；每次執行才轉換則全輸。在 11 張新圖上事先寫下的預測，完整 CSR 對 9 張、half-CSR 對 11 張；7 G 邊/s 其實是上限，修正為「< 3.4 GPU 一定贏、> 7 CPU 一定贏」。
-7. **未來工作**：用少量點試抽樣、估計最大元件大小後再決定是否抽樣；依頂點編號的局部性選擇排程（兩者都要用另一組新圖驗證）；減少 ours 在網頁圖上的指令數（例如讓 init 與抽樣合併成一次掃描）；GPU 上進一步壓縮資料（例如 delta 編碼）或讓傳輸與計算重疊；在其他大小核 CPU（例如 Intel P／E core）上驗證排程結論。
+6. **GPU**：kernel 快 16–62 倍，但傳輸佔 86–97%；只有 CPU 處理得慢的圖（道路、引用、三角網格、隨機圖）端到端值得搬到 GPU（2.0–4.1×），kron 等 CPU 本來就快的 power-law 圖 CPU 較快（0.37×）。只傳一半的邊、且圖事先存成這種格式時，GPU 贏 11 張（只剩 kron 輸）；每次執行才轉換則全輸。在 11 張新圖上事先寫下的預測，完整 CSR 對 9 張、half-CSR 對 11 張；7 G 邊/s 其實是上限，修正為「< 3.4 GPU 一定贏、> 7 CPU 一定贏」。Zero-copy＋抽樣讓 giant component 的邊不必過 PCIe，kron、hollywood、com-Orkut 從 CPU 勝翻成 GPU 勝；pinned 與 zero-copy 依圖的結構選擇時，GPU 在 23 張圖中勝 17 張（加上事先存好的 half CSR 是 22 張）。
+7. **未來工作**：用少量點試抽樣、估計最大元件大小後再決定是否抽樣；依頂點編號的局部性選擇排程（兩者都要用另一組新圖驗證）；減少 ours 在網頁圖上的指令數（例如讓 init 與抽樣合併成一次掃描）；GPU 上進一步壓縮資料（例如 delta 編碼）或讓傳輸與計算重疊，並依圖的度數與偏斜度自動選擇 pinned 或 zero-copy；在其他大小核 CPU（例如 Intel P／E core）上驗證排程結論。

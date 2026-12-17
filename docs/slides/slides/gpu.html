@@ -26,5 +26,5 @@
 <div class="card stage" style="--i:2;flex:none;padding:22px 26px;gap:6px"><p class="k">11 張新圖：事先預測</p><p class="small">完整 CSR 猜對 <b>9/11</b>、half-CSR 事先存好 <b>11/11</b>。錯的 rajat31、rgg 度數低、要多傳點陣列：7 G 是上限。修正：CPU &lt; 3.4 G 邊/s GPU 一定贏，&gt; 7 CPU 一定贏。</p></div>
 </div>
 </div>
-<aside>GPU 部分是組員在 RTX 5090 上做的，用同一組圖和同一套計時規則。只看 kernel，GPU 比 CPU 最快的版本快 16 到 62 倍。但搬資料佔了 86 到 97% 的時間。pinned 傳輸大約每秒 70 億條邊，這就是分界線：CPU 處理得比這慢的圖，像道路、引用、三角網格，搬到 GPU 端到端快 2.4 到 4.1 倍；CPU 已經很快的 kron，GPU 只有 0.37 倍。我們也在 11 張新圖上先寫下預測再跑：完整 CSR 猜對 9 張，錯的兩張度數低、要多傳點陣列，所以 70 億其實是上限；修正後是 CPU 低於 34 億條邊 GPU 一定贏、高於 70 億 CPU 一定贏。</aside>
+<aside>GPU 部分是組員在 RTX 5090 上做的。只看 kernel，GPU 比 CPU 最快的版本快 16 到 62 倍，但搬資料佔了 86 到 97% 的時間。pinned 傳輸大約每秒 70 億條邊，CPU 處理得比這慢的圖，搬到 GPU 端到端快 2.4 到 4.1 倍；CPU 已經很快的 kron，GPU 只有 0.37 倍。我們在 11 張新圖上先寫預測再跑，猜對 9 張；錯的兩張度數低、要多傳點陣列，所以修正為：CPU 低於每秒 34 億條邊 GPU 一定贏、高於 70 億 CPU 一定贏。</aside>
 </section>

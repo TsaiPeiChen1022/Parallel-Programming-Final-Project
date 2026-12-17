@@ -7,6 +7,7 @@ usage: python3 gpu/plot_gpu.py [results_dir] [figures_dir]
   figures/gpu_thresholds.png      degree-threshold / block-size sweep, time relative to the default
   figures/gpu_half.png            full vs. half CSR (lower triangle only): E2E breakdown and speedup over the CPU
   figures/gpu_newg.png            break-even check: measured E2E speedup vs. CPU throughput, 12 original + 11 new graphs
+  figures/gpu_zc.png              zero-copy vs. pinned: E2E speedup over the CPU for all 23 graphs
 """
 import os
 import sys
@@ -241,4 +242,40 @@ axs[0].set_ylabel("CPU best time / GPU end-to-end time (>1: GPU faster)")
 fig.savefig(os.path.join(FIG, "gpu_newg.png"))
 plt.close(fig)
 
-print("wrote", ", ".join(f"{FIG}/{f}" for f in ["gpu_kernel.png", "gpu_time_breakdown.png", "gpu_thresholds.png", "gpu_half.png", "gpu_newg.png"]))
+# ---- 6. zero-copy vs. pinned (G2) -------------------------------------------------------------
+# same definitions as the zero-copy section of gpu/summarize_gpu.py; all rows from gpu_zc.csv
+zd = load("zc")
+zd = zd.assign(h2d=note(zd, "h2d") * 1000, d2h=note(zd, "d2h") * 1000, t=zd.time_s * 1000)
+zm = zd.groupby(["variant", "graph"])[["t", "h2d", "d2h"]].median()
+ALLG = GRAPHS + NEWG
+def zv(v, col):
+    return zm.loc[v][col].reindex(ALLG)
+def e2e(vs, base):
+    return zv(base, "h2d") + pd.concat([zv(v, "t") for v in vs], axis=1).min(axis=1) + zv(base, "d2h")
+cpu_all = pd.Series({g: min(dict(CPU_MS, **CPU_NEWG_MS)[g]) for g in ALLG})
+zsp = pd.DataFrame({
+    "pinned, full CSR": cpu_all / e2e(["full-pinned", "full-sample2-dir-pinned", "full-sample2-both-pinned"], "full-pinned"),
+    "zero-copy, full CSR (+ sampling)": cpu_all / e2e(["zc", "zc-sample2-dir", "zc-sample2-both"], "zc"),
+    "pinned, half CSR stored": cpu_all / e2e(["half", "half-sample2-dir"], "half")})
+order = (zsp.iloc[:, 1] / zsp.iloc[:, 0]).sort_values(ascending=False).index
+fig, ax = plt.subplots(figsize=(10, 7.6))
+y = np.arange(len(order))
+# dot plot (log x: bars would have no meaningful baseline); grey segment = change from pinned to zero-copy
+ax.hlines(y, zsp.loc[order].iloc[:, 0], zsp.loc[order].iloc[:, 1], color="#c8c8c8", linewidth=2.5, zorder=1)
+for col, c, mk in zip(zsp.columns, [SLOTS[0], SLOTS[1], SLOTS[2]], ["o", "D", "s"]):
+    ax.scatter(zsp.loc[order, col], y, s=70, marker=mk, color=c, edgecolors="white", linewidths=1.2, label=col, zorder=3)
+ax.set_yticks(y, [short(g) + (" *" if g in NEWG else "") for g in order])
+ax.invert_yaxis()
+ax.set_xscale("log")
+ax.axvline(1, color=TEXT2, linewidth=1)
+ax.set_xlim(0.25, 8)
+ax.set_xticks([0.3, 0.5, 1, 2, 5], ["0.3", "0.5", "1", "2", "5"])
+ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+ax.set_xlabel("CPU best time / GPU end-to-end time (log; >1: GPU faster)   * = new graph (E9)")
+ax.grid(axis="y", alpha=0.35)
+ax.set_title("Zero-copy + sampling skips the giant component's edges (top: zero-copy helps most)", loc="left", pad=28)
+ax.legend(ncol=3, loc="lower left", bbox_to_anchor=(0, 1.0), fontsize=9)
+fig.savefig(os.path.join(FIG, "gpu_zc.png"))
+plt.close(fig)
+
+print("wrote", ", ".join(f"{FIG}/{f}" for f in ["gpu_kernel.png", "gpu_time_breakdown.png", "gpu_thresholds.png", "gpu_half.png", "gpu_newg.png", "gpu_zc.png"]))

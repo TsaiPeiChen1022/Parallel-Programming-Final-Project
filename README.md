@@ -70,6 +70,7 @@ CPU：Ryzen AI 7 350，8 threads = 4 大核 + 4 小核。GPU：RTX 5090。
 | GPU vs CPU（Ryzen AI 7 350，8 threads，CPU 端最快的版本） | 只看 kernel：GPU 快 5–62 倍；端到端：GPU 勝 7 張（road-USA 4.11×、europe 3.15×、cit-Patents 2.84×…）、CPU 勝 5 張（kron 0.37×）。分界線：CPU 每秒處理不到約 7 G 條邊的圖才值得搬到 GPU |
 | GPU：只傳一半的邊（lower CSR） | H2D 降到 51–66%，kernel 不改、結果相同。若圖事先就以 half-CSR 存放，端到端 GPU 變成 **11 勝 1 敗**（uk-2002 0.90× → 1.51×、road-USA 4.11× → 5.50×，只剩 kron 0.66× 輸），分界線提高到約 13–14 G 條邊/秒；若每次執行才從完整 CSR 轉換，轉換時間（8.5–401 ms）遠大於省下的傳輸，GPU 全輸（0.09–0.35×）。half-CSR 下抽樣無法略過 giant 點，幾乎沒有效果 |
 | GPU：樣本外驗證，11 張新圖（事先寫下預測） | 預測命中：完整 CSR **9/11**、half-CSR 事先存好 **11/11**。沒中的 rajat31（0.87×）與 rgg_n_2_23_s0（1.00×，平手）：7 G 條邊/秒其實是上限，低度數的圖要多傳點陣列（nindex、label），kernel 也不可忽略；實測 GPU 端到端吞吐量 3.2–6.8 G 條邊/秒。修正後：CPU < 約 3.4 → GPU 一定贏、> 約 7 → CPU 一定贏（23 張圖全符合），中間看度數與 kernel 佔比。抽樣方向：CPU 規則在 8 張中選對 6 張，選錯的只差 6–9%（`figures/gpu_newg.png`） |
+| GPU：Zero-copy（kernel 直接透過 PCIe 讀主機上的邊） | 不抽樣時 23 張圖全都比 pinned 慢（等效頻寬 2–18 GB/s，pinned 複製 28 GB/s）。**加上抽樣後，高度數、偏斜的圖大勝**：giant component 的邊根本不用過 PCIe，kron 端到端快 4.2×、hollywood 3.4×、com-Orkut 2.5×；kron／hollywood／com-Orkut 從 CPU 勝翻成 GPU 勝。只用完整 CSR、pinned 與 zero-copy 取較快者，GPU 17 勝 6 敗（23 張）；加上事先存好的 half CSR 是 22 勝 1 敗。道路、網格等低度數的圖仍應整塊複製（`figures/gpu_zc.png`） |
 
 CPU 的數字取自 CPU 端最終版本（auto v2＋`--init-first`，`results/cpu_init1.csv`；r4-2e23／rmat22 的 ECL 版本沿用 auto v2 的數字），寫在 `gpu/summarize_gpu.py` 的 `CPU_MS`；CPU 的原始數據在 `cpu-experiments` 分支。
 
@@ -100,6 +101,7 @@ CPU 的數字取自 CPU 端最終版本（auto v2＋`--init-first`，`results/cp
 | `gpu/run_all.sh` | 同一個 Slurm job 內跑 baseline／sample／transfer／thresh（同一張 GPU，數字可直接比） |
 | `gpu/run_thresh.sh`, `gpu/run_opt.sh` | 門檻／block 掃描；門檻 + 抽樣組合 |
 | `gpu/run_half.sh` | 只傳一半邊（lower CSR，`ecl_cc_bench -H`）與完整 CSR 在同一個 job 內對照 |
+| `gpu/run_zc.sh`, `gpu/run_zc_small.sh` | zero-copy（`ecl_cc_bench -Z`／`-Zi`）與 pinned 對照；12 張原圖、11 張新圖各一個 job；小圖正確性 |
 | `gpu/prep_newg.sh`, `gpu/run_newg.sh` | 樣本外驗證：下載轉檔 11 張新圖（存在 `/work/$USER/graphs`，家目錄配額不夠）；同一個 job 跑完整／half 各版本 |
 | `gpu/lo_build_bench.cpp` | host 端 lower CSR 建表的單執行緒微基準（兩種寫法） |
 | `gpu/make_manifest.sh` | 產生圖檔清單 `results/gpu_graphs_manifest.csv`（來源 URL、大小、md5） |
@@ -110,11 +112,11 @@ CPU 的數字取自 CPU 端最終版本（auto v2＋`--init-first`，`results/cp
 | `results/gpu_graphs_manifest.csv` | 圖檔清單 |
 | `third_party/ecl-cc/` | 原始 ECL-CC 程式（OpenMP `ECL-CC_11.cpp`、CUDA `ECL-CC_11.cu`、`ECLgraph.h`）、ECL 轉檔工具與授權 `license.html`（未修改） |
 | `results/logs/` | 每個實驗的 log（CPU：`<實驗>_<節點>_<時間>.log`；GPU：`gpu_*.log`、圖檔下載／轉檔紀錄 `graph_prep.log`、`graph_prep_newg.log`）、異常紀錄、demo 輸出、E7 的手動診斷紀錄 |
-| `figures/` | CPU：`e1_*` 演算法比較、`e2_*` scaling、`e3_*` 排程、`e4_*` 消融、`e5_*` 頂點編號、`e6_*` 參數、`e7_*` 大頁面與計數器、`e8_*` init-first、`e9_*` 沒用過的圖；GPU：`gpu_kernel.png`、`gpu_thresholds.png`、`gpu_time_breakdown.png`、`gpu_half.png`（只傳一半的邊）、`gpu_newg.png`（樣本外驗證：分界線 vs 實測） |
+| `figures/` | CPU：`e1_*` 演算法比較、`e2_*` scaling、`e3_*` 排程、`e4_*` 消融、`e5_*` 頂點編號、`e6_*` 參數、`e7_*` 大頁面與計數器、`e8_*` init-first、`e9_*` 沒用過的圖；GPU：`gpu_kernel.png`、`gpu_thresholds.png`、`gpu_time_breakdown.png`、`gpu_half.png`（只傳一半的邊）、`gpu_newg.png`（樣本外驗證：分界線 vs 實測）、`gpu_zc.png`（zero-copy vs pinned） |
 | `docs/REPORT.md` | 完整報告（CPU 九組實驗 + GPU 對照、結論） |
 | `docs/GPU_NOTES.md` | GPU 端詳細報告：環境、方法、結果、重現步驟 |
 | `docs/COLLAB_GPU.md` | CPU／GPU 兩端共用的計時規則與 CSV 格式 |
-| `docs/slides/` | 完整投影片原始檔（21 頁，1920×1080 HTML，每頁 `<aside>` 是講稿）；`slides/lobster_template.pptx` 是組員上傳的 PowerPoint 範本；`cc_lobster.pptx` 是套用該範本的 PowerPoint 版（21 頁，講稿在備忘稿），由 `build_pptx.py` 從 HTML 投影片產生；`TALK.md` 是 15 分鐘錄影的時間分配與縮短版講稿 |
+| `docs/slides/` | 完整投影片原始檔（22 頁，1920×1080 HTML，每頁 `<aside>` 是講稿）；`slides/lobster_template.pptx` 是組員上傳的 PowerPoint 範本；`cc_lobster.pptx` 是套用該範本的 PowerPoint 版（22 頁，講稿在備忘稿），由 `build_pptx.py` 從 HTML 投影片產生；`TALK.md` 是 15 分鐘錄影的時間分配與縮短版講稿 |
 
 測試圖（.egr）太大不放 git（uk-2002 有 2.1 GB），以 `results/graphs_manifest.csv`（CPU）與 `results/gpu_graphs_manifest.csv`（GPU）的 URL、大小與 md5 重建。rmat22、r4-2e23 兩端用的都是 ECL 網站的版本做對照（CPU 端的名稱是 `rmat22-ecl`、`r4-2e23-ecl`）。
 
@@ -147,6 +149,7 @@ GPU（`results/gpu_*.csv`，圖表 `figures/gpu_*.png`）：
 | opt | 門檻／block 調整 + 抽樣的組合 | `gpu_opt.csv` |
 | half | 只傳 lower-triangle CSR（一半的邊）；host 建表時間另計；含 half + 有向抽樣 | `gpu_half.csv` |
 | newg | 11 張沒用過的圖（CPU 端 E9 同一批），完整 CSR（原版／有向／雙向抽樣）與 half（不抽樣／有向抽樣）；預測先寫進 GPU_NOTES §5 再量 | `gpu_newg.csv` |
+| zc | zero-copy：`nlist`（`-Zi` 連 `nindex`）放在 mapped host memory，kernel 透過 PCIe 讀；和抽樣、half 組合；每次計時前清 L2 | `gpu_zc.csv` |
 
 所有時間：1 次 warm-up + 5 次量測取 median；kernel 時間只算 init → compute → flatten（`cudaEvent`），H2D／D2H 另外記在 `transfer_s` 與 `note`。
 
@@ -207,6 +210,7 @@ srun -p nvidia --gres=gpu:nvidia:1 gpu/run_all.sh     # baseline / sample / tran
 srun -p nvidia --gres=gpu:nvidia:1 gpu/run_opt.sh     # 門檻 + 抽樣
 srun -p nvidia --gres=gpu:nvidia:1 -c 2 gpu/run_half.sh   # 只傳一半的邊（此叢集每個 GPU job 最多 2 CPU）
 gpu/prep_newg.sh && srun -p nvidia --gres=gpu:nvidia:1 -c 2 gpu/run_newg.sh   # 樣本外驗證（11 張新圖）
+srun -p nvidia --gres=gpu:nvidia:1 -c 2 gpu/run_zc.sh orig && srun -p nvidia --gres=gpu:nvidia:1 -c 2 gpu/run_zc.sh newg   # zero-copy
 python3 gpu/summarize_gpu.py results > results/gpu_summary.md
 python3 gpu/plot_gpu.py results figures               # 需要 matplotlib、pandas、numpy
 ```

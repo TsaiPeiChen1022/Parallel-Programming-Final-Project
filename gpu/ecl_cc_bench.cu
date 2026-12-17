@@ -433,7 +433,9 @@ static void usage(const char* p)
     "USAGE: %s graph.egr [-n name] [-o out.csv] [-v variant] [-r runs] [-w warmups]\n"
     "          [-d device_label] [-c ref_cache.bin] [-p (pinned host graph)]\n"
     "          [-k K (Afforest-style sampling of K edges/vertex, 0=off)] [-m dir|both]\n"
-    "          [-H (transfer only the lower-triangle CSR; implies -p)] [-T build_threads (default 8; this cluster allows only 2 CPUs per GPU job)]\n", p);
+    "          [-H (transfer only the lower-triangle CSR; implies -p)] [-T build_threads (default 8; this cluster allows only 2 CPUs per GPU job)]\n"
+    "          [-Z (zero-copy: nlist in mapped host memory, read by the kernel over PCIe; implies -p)]\n"
+    "          [-Zi (zero-copy for nlist and nindex)]\n", p);
   exit(1);
 }
 
@@ -447,6 +449,7 @@ int main(int argc, char* argv[])
   bool pinned = false;
   int K = 0, both = 0;
   bool half = false;
+  int zc = 0;  // 1: nlist zero-copy, 2: nlist + nindex zero-copy
   int bthreads = 8;
   for (int i = 2; i < argc; i++) {
     if (!strcmp(argv[i], "-n") && i + 1 < argc) name = argv[++i];
@@ -458,6 +461,8 @@ int main(int argc, char* argv[])
     else if (!strcmp(argv[i], "-c") && i + 1 < argc) cache = argv[++i];
     else if (!strcmp(argv[i], "-p")) pinned = true;
     else if (!strcmp(argv[i], "-H")) { half = true; pinned = true; }
+    else if (!strcmp(argv[i], "-Z")) { zc = std::max(zc, 1); pinned = true; }
+    else if (!strcmp(argv[i], "-Zi")) { zc = 2; pinned = true; }
     else if (!strcmp(argv[i], "-T") && i + 1 < argc) bthreads = atoi(argv[++i]);
     else if (!strcmp(argv[i], "-k") && i + 1 < argc) K = atoi(argv[++i]);
     else if (!strcmp(argv[i], "-m") && i + 1 < argc) { ++i; both = !strcmp(argv[i], "both"); }
@@ -479,12 +484,17 @@ int main(int argc, char* argv[])
   if (half && !lists_sorted(g)) { fprintf(stderr, "-H needs sorted adjacency lists\n"); exit(1); }
   int* h_nidx = g.nindex;
   int* h_nlist = g.nlist;
+  // pinned host buffers; with -Z / -Zi the zero-copy arrays are mapped into the device address space
+  auto host_alloc = [](int** p, size_t bytes, bool mapped) {
+    if (mapped) CK(cudaHostAlloc((void**)p, bytes, cudaHostAllocMapped));
+    else CK(cudaMallocHost((void**)p, bytes));
+  };
   long long lo_edges = g.edges;
   double lo_build_1t = 0.0;
   if (half) {
     // pinned destination buffers (allocation not timed); the build itself is timed every run
-    CK(cudaMallocHost(&h_nidx, (size_t)(g.nodes + 1) * sizeof(int)));
-    CK(cudaMallocHost(&h_nlist, (size_t)g.edges * sizeof(int)));
+    host_alloc(&h_nidx, (size_t)(g.nodes + 1) * sizeof(int), zc >= 2);
+    host_alloc(&h_nlist, (size_t)g.edges * sizeof(int), zc >= 1);
     omp_set_num_threads(1);
     auto t0 = std::chrono::steady_clock::now();
     lo_edges = build_lower(g, h_nidx, h_nlist);
@@ -492,8 +502,8 @@ int main(int argc, char* argv[])
     omp_set_num_threads(bthreads);
     printf("half CSR: %lld of %d edges (%.1f%%), single-thread build %.4f s\n", lo_edges, g.edges, 100.0 * lo_edges / g.edges, lo_build_1t);
   } else if (pinned) {
-    CK(cudaMallocHost(&h_nidx, (size_t)(g.nodes + 1) * sizeof(int)));
-    CK(cudaMallocHost(&h_nlist, (size_t)g.edges * sizeof(int)));
+    host_alloc(&h_nidx, (size_t)(g.nodes + 1) * sizeof(int), zc >= 2);
+    host_alloc(&h_nlist, (size_t)g.edges * sizeof(int), zc >= 1);
     memcpy(h_nidx, g.nindex, (size_t)(g.nodes + 1) * sizeof(int));
     memcpy(h_nlist, g.nlist, (size_t)g.edges * sizeof(int));
   }
@@ -516,8 +526,9 @@ int main(int argc, char* argv[])
 
   printf("graph %s: %d nodes, %d edges, avg deg %.2f, max deg %d\n", name.c_str(), g.nodes, g.edges, 1.0 * g.edges / g.nodes, maxdeg);
   if (K > 0) printf("sampling: k=%d mode=%s\n", K, both ? "both" : "dir");
-  printf("gpu %s: %d SMs, %d threads/SM, blocks=%d x %d, T_LOW=%d T_HIGH=%d, host graph %s\n",
-         prop.name, SMs, mTSM, blocks, ThreadsPerBlock, T_LOW, T_HIGH, pinned ? "pinned" : "pageable");
+  printf("gpu %s: %d SMs, %d threads/SM, blocks=%d x %d, T_LOW=%d T_HIGH=%d, host graph %s%s\n",
+         prop.name, SMs, mTSM, blocks, ThreadsPerBlock, T_LOW, T_HIGH, pinned ? "pinned" : "pageable",
+         zc == 2 ? ", zero-copy nlist+nindex" : zc == 1 ? ", zero-copy nlist" : "");
 
   int *nidx_d, *nlist_d, *nstat_d, *wl_d;
   size_t freeB, totB;
@@ -539,8 +550,15 @@ int main(int argc, char* argv[])
     }
     return 0;
   }
-  CK(cudaMalloc(&nidx_d, (size_t)(g.nodes + 1) * sizeof(int)));
-  CK(cudaMalloc(&nlist_d, (size_t)g.edges * sizeof(int)));
+  if (zc >= 2) CK(cudaHostGetDevicePointer((void**)&nidx_d, h_nidx, 0));
+  else CK(cudaMalloc(&nidx_d, (size_t)(g.nodes + 1) * sizeof(int)));
+  if (zc >= 1) CK(cudaHostGetDevicePointer((void**)&nlist_d, h_nlist, 0));
+  else CK(cudaMalloc(&nlist_d, (size_t)g.edges * sizeof(int)));
+  // zero-copy: flush the GPU L2 before every timed run (the 96 MB L2 could otherwise keep a small
+  // graph's edges between runs, and the timed runs would no longer read them over PCIe)
+  char* l2flush_d = NULL;
+  const size_t l2flush_bytes = 4 * (size_t)prop.l2CacheSize;
+  if (zc) CK(cudaMalloc(&l2flush_d, l2flush_bytes));
   CK(cudaMalloc(&nstat_d, (size_t)g.nodes * sizeof(int)));
   CK(cudaMalloc(&wl_d, (size_t)g.nodes * sizeof(int)));
   unsigned char* gflag_d = NULL;
@@ -581,10 +599,12 @@ int main(int argc, char* argv[])
       lo_build = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
     }
     // H2D graph transfer (re-done every run so transfer_s is per run)
+    // zero-copy arrays are not copied: the kernels read them from host memory (inside the kernel time)
     timer.start();
-    CK(cudaMemcpy(nidx_d, h_nidx, (size_t)(g.nodes + 1) * sizeof(int), cudaMemcpyHostToDevice));
-    CK(cudaMemcpy(nlist_d, h_nlist, (size_t)lo_edges * sizeof(int), cudaMemcpyHostToDevice));
+    if (zc < 2) CK(cudaMemcpy(nidx_d, h_nidx, (size_t)(g.nodes + 1) * sizeof(int), cudaMemcpyHostToDevice));
+    if (zc < 1) CK(cudaMemcpy(nlist_d, h_nlist, (size_t)lo_edges * sizeof(int), cudaMemcpyHostToDevice));
     const double h2d = timer.stop();
+    if (zc) CK(cudaMemset(l2flush_d, r & 0xff, l2flush_bytes));
     // poison labels so a run cannot reuse the previous result
     CK(cudaMemset(nstat_d, 0xff, (size_t)g.nodes * sizeof(int)));
     CK(cudaDeviceSynchronize());
@@ -636,8 +656,9 @@ int main(int argc, char* argv[])
     printf("run %d: %.6f s  %.1f Medges/s  (h2d %.4f s, d2h %.4f s, lo_build %.4f s)  ncc=%d %s\n",
            r + 1, t, g.edges / t / 1e6, h2d, d2h, lo_build, ncc, ok ? "ok" : "MISMATCH");
     if (fo) {
-      char halfnote[160] = "";
+      char halfnote[200] = "";
       if (half) snprintf(halfnote, sizeof(halfnote), ";half;lo_edges=%lld;lo_build=%.6f;lo_build_threads=%d;lo_build_1t=%.6f", lo_edges, lo_build, bthreads, lo_build_1t);
+      if (zc) snprintf(halfnote + strlen(halfnote), sizeof(halfnote) - strlen(halfnote), ";zerocopy=%s", zc == 2 ? "nlist+nindex" : "nlist");
       fprintf(fo, "gpu,%s,ecl-cc,%s,%s,%d,%d,%d,%d,%.6f,%.6f,%d,%d,h2d=%.6f;d2h=%.6f;tlow=%d;thigh=%d;maxdeg=%d;k=%d%s%s%s%s\n",
               devlabel.c_str(), variant.c_str(), name.c_str(), g.nodes, g.edges, ThreadsPerBlock, r + 1,
               t, h2d + d2h, ncc, ok, h2d, d2h, T_LOW, T_HIGH, maxdeg, K, (K > 0) ? (both ? ";both" : ";dir") : "", pinned ? ";pinned" : "", halfnote, ok ? "" : ";bad_labels");
@@ -653,7 +674,10 @@ int main(int argc, char* argv[])
 
   if (gflag_d) cudaFree(gflag_d);
   if (samples_d) cudaFree(samples_d);
-  cudaFree(wl_d); cudaFree(nstat_d); cudaFree(nlist_d); cudaFree(nidx_d);
+  cudaFree(wl_d); cudaFree(nstat_d);
+  if (zc < 1) cudaFree(nlist_d);
+  if (zc < 2) cudaFree(nidx_d);
+  if (l2flush_d) cudaFree(l2flush_d);
   cudaFreeHost(h_nstat);
   if (pinned) { cudaFreeHost(h_nidx); cudaFreeHost(h_nlist); }
   freeECLgraph(g);

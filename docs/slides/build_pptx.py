@@ -1,4 +1,4 @@
-"""Build docs/slides/cc_lobster.pptx (20 slides) from the HTML deck (docs/slides) on the lobster_template.pptx master.
+"""Build docs/slides/cc_lobster.pptx (22 slides) from the HTML deck (docs/slides) on the lobster_template.pptx master.
 
 usage (from the repo root on main; needs python-pptx, Pillow):
   python docs/slides/build_pptx.py docs/slides/slides/lobster_template.pptx docs/slides/slides figures docs/slides/cc_lobster.pptx
@@ -27,7 +27,7 @@ EA = "Microsoft JhengHei"
 FIGS = {"e1": "e1_speedup_heatmap.png", "skew": "e3_thread_busy_kron21.png", "biglittle": "e3_thread_busy_road-USA.png",
         "sched": "e3_schedules_mixed8.png", "scaling": "e2_scaling.png", "ablation": "e4_ablation.png",
         "reorder": "e5_reorder.png", "counters": "e7_hugepages.png", "initfirst": "e8_init_first.png", "unseen": "e9_unseen_graphs.png",
-        "gpuhalf": "gpu_half.png"}
+        "gpuhalf": "gpu_half.png", "gpuzc": "gpu_zc.png"}
 WARNINGS = []
 
 # ---- template with a CJK east-asian theme font -------------------------------------------------
@@ -492,7 +492,18 @@ for i, d in enumerate(cards(src)):
 # 19 gpuhalf
 fig_cards("gpuhalf", 3.45, 1.55, pt=12.5)
 
-# 20 conclusion
+# 21 gpuzc (zero-copy): figure left, cards right (same frame as scaling)
+src = read("gpuzc")
+s = new_slide("gpuzc", src)
+picture(s, FIGS["gpuzc"], X, Y0, 7.1, 5.2)
+cs = cards(src)
+hs = [2.0, 1.4, 1.4]
+y = Y0
+for d, h in zip(cs, hs):
+    card(s, 7.85, y, 4.98, h, d, pt=12.5)
+    y += h + 0.15
+
+# 22 conclusion
 src = read("conclusion")
 s = new_slide("conclusion", src)
 items = list(re.finditer(r'<p class="tag"[^>]*>(.*?)</p><div><p class="q"[^>]*>(.*?)</p><p class="small">(.*?)</p>', src, re.S))
