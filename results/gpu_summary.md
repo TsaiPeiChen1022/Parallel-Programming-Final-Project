@@ -51,3 +51,37 @@ E2E = pinned H2D + best kernel + D2H. (a) half CSR already stored; (b) half CSR 
 | uk-2002 | 76.31 | 39.49 | 0.52 | 2.202 | 6.322 | 6.209 | 401.0 (T=2) | 488.3 | 81.15 | 48.34 | 449.3 | 0.90x | 1.51x | 0.16x |
 | cit-Patents | 5.20 | 2.89 | 0.56 | 0.374 | 1.058 | 0.920 | 46.9 (T=2) | 61.1 | 6.11 | 4.36 | 51.3 | 2.90x | 4.07x | 0.35x |
 | as-skitter | 3.38 | 1.83 | 0.54 | 0.084 | 0.249 | 0.198 | 23.9 (T=2) | 32.6 | 3.73 | 2.28 | 26.2 | 0.83x | 1.36x | 0.12x |
+
+## Out-of-sample graphs (E9/G1; one job; median ms; same columns as the half-CSR table)
+
+| graph | H2D full | H2D half | half/full | best kernel full | kernel half | kernel half-sample2-dir | host build (T threads) | build 1 thread | E2E full | E2E half (a) | E2E half+build (b) | vs CPU best: full | (a) | (b) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| roadNet-CA | 1.08 | 0.69 | 0.65 | 0.128 | 0.177 | 0.139 | 18.2 (T=2) | 29.5 | 1.62 | 1.16 | 19.3 | 2.90x | 4.05x | 0.24x |
+| web-Google | 1.46 | 0.77 | 0.53 | 0.195 | 0.221 | 0.254 | 11.6 (T=2) | 18.3 | 1.87 | 1.15 | 12.8 | 2.14x | 3.46x | 0.31x |
+| coAuthorsDBLP | 0.33 | 0.20 | 0.61 | 0.115 | 0.139 | 0.109 | 3.7 (T=2) | 5.4 | 0.52 | 0.38 | 4.0 | 1.34x | 1.83x | 0.17x |
+| wiki-Talk | 1.71 | 1.05 | 0.61 | 0.162 | 0.191 | 0.198 | 15.4 (T=2) | 21.9 | 2.37 | 1.65 | 17.1 | 1.26x | 1.80x | 0.17x |
+| rajat31 | 2.88 | 1.80 | 0.62 | 0.755 | 0.782 | 0.696 | 22.5 (T=2) | 27.7 | 4.59 | 3.22 | 25.8 | 0.87x | 1.25x | 0.16x |
+| rgg_n_2_23_s0 | 22.10 | 10.20 | 0.46 | 2.431 | 2.458 | 2.956 | 123.4 (T=2) | 180.9 | 26.20 | 13.91 | 137.3 | 1.00x | 1.88x | 0.19x |
+| cage15 | 14.30 | 7.39 | 0.52 | 1.156 | 0.997 | 1.312 | 58.7 (T=2) | 67.5 | 16.39 | 9.15 | 67.9 | 1.17x | 2.09x | 0.28x |
+| audikw_1 | 11.28 | 5.70 | 0.51 | 0.726 | 0.659 | 0.717 | 51.3 (T=2) | 54.9 | 12.21 | 6.51 | 57.8 | 1.03x | 1.94x | 0.22x |
+| com-Orkut | 33.68 | 16.98 | 0.50 | 0.245 | 2.720 | 2.088 | 170.7 (T=2) | 234.7 | 34.57 | 19.54 | 190.3 | 0.46x | 0.81x | 0.08x |
+| coPapersCiteseer | 4.61 | 2.35 | 0.51 | 0.137 | 0.278 | 0.243 | 24.4 (T=2) | 29.6 | 4.84 | 2.67 | 27.1 | 0.40x | 0.72x | 0.07x |
+| hollywood-2009 | 16.71 | 8.15 | 0.49 | 0.239 | 0.742 | 0.658 | 65.3 (T=2) | 82.7 | 17.19 | 8.98 | 74.3 | 0.36x | 0.68x | 0.08x |
+
+### Pre-registered predictions vs measured winner (end-to-end)
+
+| graph | edges | CPU best ms | CPU Gedges/s | kernel share of full E2E | best full-CSR kernel | predicted full | measured full | predicted half (a) | measured half (a) |
+|---|---|---|---|---|---|---|---|---|---|
+| roadNet-CA | 5,533,214 | 4.72 | 1.17 | 8% | sample2-dir | GPU | GPU (2.90x) | GPU | GPU (4.05x) |
+| web-Google | 8,644,102 | 3.99 | 2.17 | 10% | sample2-both | GPU | GPU (2.14x) | GPU | GPU (3.46x) |
+| coAuthorsDBLP | 1,955,352 | 0.70 | 2.79 | 22% | sample2-both | GPU | GPU (1.34x) | GPU | GPU (1.83x) |
+| wiki-Talk | 9,319,130 | 2.97 | 3.14 | 7% | sample2-dir | GPU | GPU (1.26x) | GPU | GPU (1.80x) |
+| rajat31 | 15,627,502 | 4.01 | 3.90 | 16% | sample2-dir | GPU | CPU (0.87x) MISS | GPU | GPU (1.25x) |
+| rgg_n_2_23_s0 | 127,002,786 | 26.20 | 4.85 | 9% | sample2-dir | GPU | CPU (1.00x) MISS | GPU | GPU (1.88x) |
+| cage15 | 94,044,692 | 19.11 | 4.92 | 7% | sample2-dir | GPU | GPU (1.17x) | GPU | GPU (2.09x) |
+| audikw_1 | 76,708,152 | 12.63 | 6.07 | 6% | ecl-cc | GPU | GPU (1.03x) | GPU | GPU (1.94x) |
+| com-Orkut | 234,370,166 | 15.79 | 14.84 | 1% | sample2-dir | CPU | CPU (0.46x) | CPU | CPU (0.81x) |
+| coPapersCiteseer | 32,073,440 | 1.92 | 16.70 | 3% | sample2-dir | CPU | CPU (0.40x) | CPU | CPU (0.72x) |
+| hollywood-2009 | 112,751,422 | 6.14 | 18.36 | 1% | sample2-both | CPU | CPU (0.36x) | CPU | CPU (0.68x) |
+
+Predictions right: full CSR 9/11, half CSR stored 11/11.

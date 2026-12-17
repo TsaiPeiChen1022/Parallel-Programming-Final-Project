@@ -145,6 +145,52 @@ CSV：`results/gpu_smallgraphs.csv`（6 張小圖的正確性檢查，baseline�
 
 量測計畫（同 §3／§4 的規則、同一張 GPU、同一個 Slurm job）：完整 CSR pinned（原版 kernel、sample2-dir、sample2-both）、half-CSR（`-H`，不抽樣與 sample2-dir）。記錄 kernel、H2D、D2H、端到端。另外看每張圖在 GPU 上哪個抽樣方向較快（wiki-Talk、rajat31、roadNet-CA 的平均度數 < 4，CPU 的 auto 規則不會抽樣）。
 
+**結果**（`results/gpu_newg.csv`，一個 Slurm job，11 張圖 × 5 個版本 × 5 次量測，275 筆全部 verified=1；圖檔 md5 和 CPU 端 `graphs_manifest.csv` 逐 byte 相同）。E2E 定義同 §3／§4：
+
+| graph | CPU Gedges/s | H2D 完整 | 最佳 kernel 完整 | kernel 佔比 | E2E 完整 | E2E half (a) | 預測／實測：完整 CSR | 預測／實測：half (a) | (b) 含建表 |
+|---|---|---|---|---|---|---|---|---|---|
+| roadNet-CA | 1.17 | 1.08 | 0.128 | 8% | 1.62 | 1.16 | GPU／**GPU 2.90×** | GPU／**GPU 4.05×** | 0.24× |
+| web-Google | 2.17 | 1.46 | 0.195 | 10% | 1.87 | 1.15 | GPU／**GPU 2.14×** | GPU／**GPU 3.46×** | 0.31× |
+| coAuthorsDBLP | 2.79 | 0.33 | 0.115 | 22% | 0.52 | 0.38 | GPU／**GPU 1.34×** | GPU／**GPU 1.83×** | 0.17× |
+| wiki-Talk | 3.14 | 1.71 | 0.162 | 7% | 2.37 | 1.65 | GPU／**GPU 1.26×** | GPU／**GPU 1.80×** | 0.17× |
+| rajat31 | 3.90 | 2.88 | 0.755 | 16% | 4.59 | 3.22 | GPU／CPU 0.87× ✗ | GPU／**GPU 1.25×** | 0.16× |
+| rgg_n_2_23_s0 | 4.85 | 22.10 | 2.431 | 9% | 26.20 | 13.91 | GPU／平手 1.00× ✗ | GPU／**GPU 1.88×** | 0.19× |
+| cage15 | 4.92 | 14.30 | 1.156 | 7% | 16.39 | 9.15 | GPU／**GPU 1.17×** | GPU／**GPU 2.09×** | 0.28× |
+| audikw_1 | 6.07 | 11.28 | 0.726 | 6% | 12.21 | 6.51 | GPU／**GPU 1.03×** | GPU／**GPU 1.94×** | 0.22× |
+| com-Orkut | 14.84 | 33.68 | 0.245 | 1% | 34.57 | 19.54 | CPU／CPU 0.46× | CPU／CPU 0.81× | 0.08× |
+| coPapersCiteseer | 16.70 | 4.61 | 0.137 | 3% | 4.84 | 2.67 | CPU／CPU 0.40× | CPU／CPU 0.72× | 0.07× |
+| hollywood-2009 | 18.36 | 16.71 | 0.239 | 1% | 17.19 | 8.98 | CPU／CPU 0.36× | CPU／CPU 0.68× | 0.08× |
+
+（時間單位 ms；比值 = CPU 最佳 / GPU E2E，> 1 表示 GPU 勝。）
+
+**(a) 預測命中率：完整 CSR 9/11，half-CSR 事先存好 11/11。** 兩個沒中的都是預測 GPU 勝、實際沒有：
+- **rajat31（CPU 3.90 Gedges/s，0.87×）**：平均度數只有 3.3，「每條邊 4 bytes」的假設不成立：`nindex` 的 H2D（4n bytes）和 label 的 D2H（4n bytes）都跟點數成正比，加起來約 1.6 ms，相當於每條邊多 2.4 bytes。kernel 也不能忽略（0.76 ms，佔 16%：低度數、大直徑的圖要多輪）。
+- **rgg_n_2_23_s0（CPU 4.85，1.00×，兩者都是 26.20 ms）**：剛好平手，job 之間的 ±10% 變異就足以翻轉。這張圖的 pinned H2D 只量到 24.5 GB/s（其他圖 26–28），kernel 2.4 ms（9%），D2H 1.7 ms（6%）。
+- **為什麼會偏**：7 Gedges/s 其實是 GPU 端到端吞吐量的**上限**（只算 nlist、不算 kernel），只有高度數、kernel 可忽略的圖才接近。實測的 GPU 端到端吞吐量（邊數 / E2E）在 23 張圖上是 3.2–6.8 Gedges/s，度數越低越慢（road 3.4、rajat31 3.4、2d 3.75，kron／com-Orkut 6.8）。修正後的準則：**CPU 吞吐量 < 約 3.4 Gedges/s 時 GPU 一定贏、> 約 7 時 CPU 一定贏**（23 張圖全部符合），中間是灰色地帶，要看平均度數（點陣列的傳輸量）和 kernel 佔比；兩個 miss、2d、in-2004 都落在這一段。只把點陣列加進傳輸模型（每條邊 4 + 8n/m bytes，不含 kernel）仍然預測不中 rajat31／rgg，kernel 時間不可省略。
+- **half (a) 全中**：分界線上移到 13–14（上限；23 張圖實測 half-CSR 的 GPU 吞吐量 4.2–12.6），這組新圖的 CPU 吞吐量不是 ≤ 6.1 就是 ≥ 14.8，沒有落在灰色地帶，所以全部命中。com-Orkut 是最接近的（0.81×）。
+- **(b) 每次現場建表**仍然全輸（0.07–0.31×），和 §4 一致。
+
+**(b) GPU 上的抽樣方向**（完整 CSR kernel，`dir/both` < 1 表示有向較快；CPU auto v2 規則：平均度數 ≥ 4 才抽樣，max/avg ≥ 16 用雙向）：
+
+| graph | 平均度數 | max/avg | CPU 規則 | GPU 較快 | dir/both | 抽樣加速（原版 / 最佳） |
+|---|---|---|---|---|---|---|
+| roadNet-CA | 2.8 | 4 | 不抽樣 | dir | 0.86 | 1.40× |
+| wiki-Talk | 3.9 | 25714 | 不抽樣 | dir | 0.88 | 1.65× |
+| rajat31 | 3.3 | 376 | 不抽樣 | dir | 0.83 | 1.16× |
+| web-Google | 9.4 | 672 | both | both | 1.01 | 1.45× |
+| coAuthorsDBLP | 6.5 | 51 | both | both | 1.03 | 1.33× |
+| hollywood-2009 | 98.9 | 116 | both | both | 1.19 | 3.74× |
+| com-Orkut | 76.3 | 437 | both | dir | 0.94 | 12.3× |
+| coPapersCiteseer | 73.9 | 16.1 | both | dir | 0.91 | 2.60× |
+| rgg_n_2_23_s0 | 15.1 | 2.6 | dir | dir | 0.98 | 1.94× |
+| cage15 | 18.2 | 2.5 | dir | dir | 0.97 | 2.15× |
+| audikw_1 | 81.3 | 4.2 | dir | 原版（不抽樣） | 0.98 | 0.88×（抽樣反而慢） |
+
+- 在會抽樣的 8 張圖上，CPU 規則選對 6 張；選錯的 com-Orkut、coPapersCiteseer 都只差 6–9%。雙向只有在 hollywood-2009 明顯較好（19%，和 §1 的 uk-2002、cit-Patents 一樣是 web／引用類圖）；其他圖兩個方向差 < 3%，或有向稍好。和 §1 的結論一致：GPU 上方向的影響遠小於「要不要抽樣」。
+- **低度數的圖在 GPU 上抽樣仍然有用**（roadNet 1.40×、wiki-Talk 1.65×、rajat31 1.16×），CPU 規則在平均度數 < 4 時不抽樣，GPU 上不必沿用這個門檻；反過來 audikw_1（有限元素網格、度數平均）抽樣反而慢 12%。不過 kernel 只佔端到端 1–22%，抽樣方向對 GPU 勝負沒有影響。
+
+`figures/gpu_newg.png`（由 `gpu/plot_gpu.py` 第 5 段產生；gpu4 沒有 matplotlib，由 CPU 端執行並提交）：兩張散佈圖，x 軸是 CPU 吞吐量、y 軸是 CPU 最佳 / GPU E2E，畫出原本 12 張圖（空心）與 11 張新圖（實心，miss 標紅），以及 7 和 13.5 Gedges/s 的分界線。
+
 ## Reproduce
 
 ```bash
@@ -153,8 +199,10 @@ g++ -O3 -fopenmp -o bin/mtx2egr mtx2egr.cpp && cd ..
 srun -p nvidia --gres=gpu:nvidia:1 gpu/run_all.sh     # baseline / sample / transfer / thresh (same job)
 srun -p nvidia --gres=gpu:nvidia:1 gpu/run_opt.sh     # thresholds + sampling combined
 srun -p nvidia --gres=gpu:nvidia:1 -c 2 gpu/run_half.sh   # half CSR (lower triangle) vs full, same job
+gpu/prep_newg.sh                                       # 11 out-of-sample graphs -> /work/$USER/graphs, symlinked into graphs/
+srun -p nvidia --gres=gpu:nvidia:1 -c 2 gpu/run_newg.sh   # out-of-sample check (§5), all variants in one job
 python3 gpu/summarize_gpu.py results > results/gpu_summary.md
-python3 gpu/plot_gpu.py results figures              # figures/gpu_kernel.png, gpu_thresholds.png, gpu_time_breakdown.png
+python3 gpu/plot_gpu.py results figures              # figures/gpu_kernel.png, gpu_thresholds.png, gpu_time_breakdown.png, gpu_half.png, gpu_newg.png
 ```
 Graphs go in `graphs/<name>.egr` (not in git: uk-2002 is 2.1 GB, over GitHub's 100 MB per-file limit). `results/gpu_graphs_manifest.csv` lists each graph's source URL, size and md5 (`gpu/make_manifest.sh`); download/conversion logs are in `results/logs/graph_prep.log`. The original ECL-CC sources are kept untouched in `third_party/ecl-cc/` (with `license.html`). SuiteSparse conversion example:
 `curl -fsSL https://suitesparse-collection-website.herokuapp.com/MM/DIMACS10/road_usa.tar.gz | tar xzO road_usa/road_usa.mtx | gpu/bin/mtx2egr - graphs/USA-road-d.USA.egr`
