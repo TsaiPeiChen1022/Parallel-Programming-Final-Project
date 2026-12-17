@@ -191,6 +191,48 @@ CSV：`results/gpu_smallgraphs.csv`（6 張小圖的正確性檢查，baseline�
 
 `figures/gpu_newg.png`（由 `gpu/plot_gpu.py` 第 5 段產生；gpu4 沒有 matplotlib，由 CPU 端執行並提交）：兩張散佈圖，x 軸是 CPU 吞吐量、y 軸是 CPU 最佳 / GPU E2E，畫出原本 12 張圖（空心）與 11 張新圖（實心，miss 標紅），以及 7 和 13.5 Gedges/s 的分界線。
 
+### 6. Zero-copy：kernel 直接透過 PCIe 讀主機記憶體裡的邊（G2，`gpu_zc.csv`）
+
+**實作**（`ecl_cc_bench -Z`／`-Zi`）：`nlist` 用 `cudaHostAlloc(..., cudaHostAllocMapped)` 配置，`cudaHostGetDevicePointer` 取得裝置指標，kernel 直接讀主機記憶體，不另外做 `nlist` 的 H2D；`nindex`、`nstat` 留在 GPU 記憶體（`-Zi` 連 `nindex` 也 zero-copy）。kernel 完全沒改。可以和抽樣（`-k 2 -m dir|both`）、half CSR（`-H`）組合。RTX 5090 的 L2 有 96 MB，會把小圖的邊留到下一次量測，所以 zero-copy 每次計時前先寫一個 4×L2 大小的 buffer 把 L2 清掉。E2E = H2D（zero-copy 只剩 `nindex`）+ 最佳 kernel（含 PCIe 讀取）+ D2H。
+
+**量測**：12 張原圖、11 張新圖各一個 Slurm job（每個 GPU job 約 5 分鐘上限；第一次 23 張放同一個 job 被時間上限砍掉，紀錄留在 `results/logs/gpu_zc_timelimit_aborted*`，不列入結果）。每個 job 都包含 pinned 完整／half 的對照組。23 張 × 11 個版本 × 5 次，1265 筆全部 verified=1；6 張小圖 × 6 種 zero-copy 組合（`gpu_smallgraphs.csv`）也全部通過。
+
+| graph | 平均度數 | E2E pinned 完整 | E2E zero-copy 完整（最佳版本） | zc / pinned | vs CPU：pinned → 兩者較快 |
+|---|---|---|---|---|---|
+| kron_g500-logn21 | 86.8 | 27.37 | 6.55（有向抽樣） | **0.24** | 0.36× → **1.51×** |
+| hollywood-2009 | 98.9 | 16.57 | 4.87（有向抽樣） | **0.29** | 0.37× → **1.26×** |
+| com-Orkut | 76.3 | 34.30 | 13.77（有向抽樣） | **0.40** | 0.46× → **1.15×** |
+| coPapersCiteseer | 73.9 | 4.83 | 2.11（有向抽樣） | **0.44** | 0.40× → 0.91× |
+| soc-LiveJournal1 | 17.7 | 14.02 | 12.13（有向抽樣） | **0.87** | 1.22× → 1.40× |
+| wiki-Talk | 3.9 | 2.33 | 2.43 | 1.04 | 1.27× |
+| as-skitter | 13.1 | 3.83 | 4.02 | 1.05 | 0.81× |
+| rmat22 | 15.7 | 11.08 | 12.32 | 1.11 | 2.11× |
+| uk-2002 | 28.3 | 82.23 | 93.43 | 1.14 | 0.89× |
+| in-2004 | 19.7 | 4.61 | 5.44 | 1.18 | 0.85× |
+| coAuthorsDBLP | 6.5 | 0.51 | 0.69 | 1.36 | 1.38× |
+| rgg_n_2_23_s0 | 15.1 | 23.14 | 33.34 | 1.44 | 1.13× |
+| audikw_1 | 81.3 | 11.89 | 17.70（不抽樣） | 1.49 | 1.06× |
+| 2d-2e20 | 4.0 | 1.19 | 1.81 | 1.52 | 0.88× |
+| rajat31 | 3.3 | 4.60 | 7.02 | 1.53 | 0.87× |
+| europe_osm | 2.1 | 33.76 | 54.80 | 1.62 | 3.11× |
+| web-Google | 9.4 | 1.76 | 2.90 | 1.65 | 2.27× |
+| roadNet-CA | 2.8 | 1.60 | 2.71 | 1.70 | 2.96× |
+| r4-2e23 | 8.0 | 12.99 | 22.82 | 1.76 | 1.95× |
+| delaunay_n24 | 6.0 | 20.90 | 44.22 | 2.12 | 2.29× |
+| cit-Patents | 8.8 | 6.44 | 13.68（雙向抽樣） | 2.12 | 2.75× |
+| USA-road-d.USA | 2.4 | 17.73 | 45.26 | 2.55 | 3.95× |
+| cage15 | 18.2 | 16.13 | 41.30 | 2.56 | 1.18× |
+
+（ms；除註明外，zero-copy 最佳版本都是有向抽樣。完整數字含 `-Zi`、zero-copy half 見 `results/gpu_summary.md`。）
+
+觀察：
+- **不抽樣的 zero-copy 在 23 張圖上全都比 pinned 慢**：kernel 得透過 PCIe 讀完整個 `nlist`，存取不像整塊 `cudaMemcpy` 那樣連續。以「整個 nlist 的大小 / kernel 時間」計算的等效頻寬只有 2.2–17.7 GB/s（pinned 複製約 28 GB/s）：高度數的圖鄰接串列長、讀取連續，可達 15–18 GB/s；道路圖、delaunay 這類低度數的圖只有 2–3 GB/s。
+- **zero-copy＋抽樣在高度數、偏斜的圖上大勝**：抽樣後 giant component 的點整個略過自己的串列，**那些邊根本不用過 PCIe**；pinned 版本卻得先把整張圖搬過去。kron 端到端快 4.2×（27.4 → 6.6 ms），hollywood 3.4×、com-Orkut 2.5×、coPapersCiteseer 2.3×、LiveJournal 1.16×。這幾張正是 §3／§5 中 CPU 贏的圖：**kron、hollywood、com-Orkut 從 CPU 勝翻成 GPU 勝**，只剩 coPapersCiteseer（0.91×）。只用完整 CSR（不需要特殊格式），pinned 與 zero-copy 取較快者，GPU 從 14 勝變 **17 勝 6 敗**（23 張；這個 job 裡 rgg 量到 1.13×，§5 是平手，屬於 job 間變異）。
+- **度數高但不偏斜的圖不適用**：audikw_1（有限元素網格，max/avg 只有 4）抽樣沒有效果，zero-copy 慢 49%。zero-copy 需要「抽樣能略過大部分的邊」，也就是 giant component 佔絕大多數、而且平均度數高。
+- **`-Zi`（nindex 也 zero-copy）在每張圖都更慢**（例如 kron 51.9 ms、road 152 ms）：每個點都要隨機讀 `nindex`，省下的 H2D 不到 1 ms。
+- **zero-copy＋half 也全輸給 pinned half**（1.7–4.8×）：half CSR 的抽樣無法略過 giant 點的串列（§4），所有的邊還是要過 PCIe。
+- **結論**：pinned 與 zero-copy 互補。低度數、大直徑的圖（道路、網格、delaunay）用 pinned 整塊複製；高度數、偏斜的圖（社群、web、kron）用 zero-copy＋抽樣，只讀真正需要的邊。若再加上事先存好的 half CSR，23 張圖中 GPU 勝 22 張（只剩 coPapersCiteseer 0.91×）。
+
 ## Reproduce
 
 ```bash
@@ -201,6 +243,8 @@ srun -p nvidia --gres=gpu:nvidia:1 gpu/run_opt.sh     # thresholds + sampling co
 srun -p nvidia --gres=gpu:nvidia:1 -c 2 gpu/run_half.sh   # half CSR (lower triangle) vs full, same job
 gpu/prep_newg.sh                                       # 11 out-of-sample graphs -> /work/$USER/graphs, symlinked into graphs/
 srun -p nvidia --gres=gpu:nvidia:1 -c 2 gpu/run_newg.sh   # out-of-sample check (§5), all variants in one job
+srun -p nvidia --gres=gpu:nvidia:1 -c 2 gpu/run_zc_small.sh            # zero-copy correctness on the small graphs
+srun -p nvidia --gres=gpu:nvidia:1 -c 2 gpu/run_zc.sh orig && srun -p nvidia --gres=gpu:nvidia:1 -c 2 gpu/run_zc.sh newg   # zero-copy (§6)
 python3 gpu/summarize_gpu.py results > results/gpu_summary.md
 python3 gpu/plot_gpu.py results figures              # figures/gpu_kernel.png, gpu_thresholds.png, gpu_time_breakdown.png, gpu_half.png, gpu_newg.png
 ```
