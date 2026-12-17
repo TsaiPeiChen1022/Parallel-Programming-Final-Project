@@ -1,6 +1,6 @@
 NVCC ?= /usr/local/cuda/bin/nvcc
 ARCH ?= -arch=sm_120
-FLAGS = -O3 $(ARCH) -std=c++17 -Xcompiler -O3
+FLAGS = -O3 $(ARCH) -std=c++17 -Xcompiler -O3 -Xcompiler -fopenmp -lgomp
 
 # threshold / block-size variants: make bin/ecl_cc_t16_352_b256 etc.
 bin/ecl_cc_bench: ecl_cc_bench.cu ECLgraph.h

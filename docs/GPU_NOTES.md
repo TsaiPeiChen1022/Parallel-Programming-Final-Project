@@ -29,34 +29,34 @@ Note: the original `__launch_bounds__(256, 2048/256)` asks for 2048 threads/SM; 
 
 ## 結果（全部 12 張圖、所有版本、所有 5 次量測皆 verified=1；完整表格見 `results/gpu_summary.md`）
 
-圖表（`gpu/plot_gpu.py`）：§1 → `figures/gpu_kernel.png`、§2 → `figures/gpu_thresholds.png`、§3 → `figures/gpu_time_breakdown.png`（pinned H2D + 最佳 kernel + D2H 的比例，與 `gpu_summary.md` 的端到端定義相同；這個定義下傳輸佔 83–98%，下表的 86–97% 是 pageable 傳輸相對原版 kernel）。
+圖表（`gpu/plot_gpu.py`）：§1 → `figures/gpu_kernel.png`、§2 → `figures/gpu_thresholds.png`、§3 → `figures/gpu_time_breakdown.png`（pinned H2D + 最佳 kernel + D2H 的比例，與 `gpu_summary.md` 的端到端定義相同；這個定義下傳輸佔 83–98%，下表的 86–97% 是 pageable 傳輸相對原版 kernel）、§4 → `figures/gpu_half.png`（完整 vs 一半的 E2E 拆解，與相對 CPU 的加速比 (a)／(b)）。
 
-CSV：`results/gpu_smallgraphs.csv`（6 張小圖的正確性檢查，baseline／sample2-dir／sample2-both 共 18 組全部通過）、`results/gpu_baseline.csv`、`gpu_sample.csv`（sample2-dir / sample2-both）、`gpu_transfer.csv`（pinned host memory）、`gpu_thresh.csv`（13 組門檻／block size）、`gpu_opt.csv`（門檻＋sampling 組合）。
+CSV：`results/gpu_smallgraphs.csv`（6 張小圖的正確性檢查，baseline／sample2-dir／sample2-both 共 18 組全部通過）、`results/gpu_baseline.csv`、`gpu_sample.csv`（sample2-dir / sample2-both）、`gpu_transfer.csv`（pinned host memory）、`gpu_thresh.csv`（13 組門檻／block size）、`gpu_opt.csv`（門檻＋sampling 組合）、`gpu_half.csv`（只傳一半邊的 lower CSR，§4）。
 同一個表內的數字都來自同一個 Slurm job（同一張 GPU）；不同 job 之間觀察到約 ±10% 的系統性差異，所以 speedup 只在同一 job 內比較。
 
 ### 1. Baseline 與 sampling（median ms，kernel only）
 
 | graph | ncc | GPU ECL-CC | sample2-dir | sample2-both | 最佳 speedup | CPU 最佳 (8T, ms) | GPU 最佳 vs CPU 最佳 |
 |---|---|---|---|---|---|---|---|
-| 2d-2e20.sym | 1 | 0.289 | **0.206** | 0.251 | 1.40× | 1.16 | 5.6× |
-| USA-road-d.USA | 1 | **2.135** | 2.234 | 2.182 | 1.00× | 75.7 | 35.5× |
-| europe_osm | 1 | 4.880 | **3.702** | 3.997 | 1.32× | 110.2 | 29.8× |
-| delaunay_n24 | 1 | 2.467 | **1.191** | **1.191** | 2.07× | 49.6 | 41.6× |
-| r4-2e23.sym | 1 | 1.265 | **0.595** | 0.605 | 2.13× | 25.3 | 42.5× |
-| rmat22.sym | 428640 | 1.427 | **0.379** | 0.418 | 3.77× | 23.4 | 61.7× |
-| kron_g500-logn21 | 553159 | 2.210 | **0.586** | 0.619 | 3.77× | 11.3 | 19.3× |
-| soc-LiveJournal1 | 1876 | 1.631 | **0.293** | 0.362 | 5.57× | 17.0 | 58.0× |
-| in-2004 | 134 | 0.402 | 0.271 | **0.244** | 1.65× | 3.9 | 16.0× |
-| uk-2002 | 38359 | 8.528 | 3.039 | **2.219** | 3.84× | 72.5 | 32.7× |
-| cit-Patents | 3627 | 1.190 | 0.941 | **0.385** | 3.09× | 20.2 | 52.5× |
-| as-skitter | 756 | 0.386 | **0.086** | 0.088 | 4.49× | 3.0 | 34.9× |
+| 2d-2e20.sym | 1 | 0.289 | **0.206** | 0.251 | 1.40× | 1.05 | 5.1× |
+| USA-road-d.USA | 1 | **2.135** | 2.234 | 2.182 | 1.00× | 69.99 | 32.8× |
+| europe_osm | 1 | 4.880 | **3.702** | 3.997 | 1.32× | 105.06 | 28.4× |
+| delaunay_n24 | 1 | 2.467 | **1.191** | **1.191** | 2.07× | 47.93 | 40.2× |
+| r4-2e23.sym | 1 | 1.265 | **0.595** | 0.605 | 2.13× | 25.30 | 42.5× |
+| rmat22.sym | 428640 | 1.427 | **0.379** | 0.418 | 3.77× | 23.40 | 61.7× |
+| kron_g500-logn21 | 553159 | 2.210 | **0.586** | 0.619 | 3.77× | 9.91 | 16.9× |
+| soc-LiveJournal1 | 1876 | 1.631 | **0.293** | 0.362 | 5.57× | 17.04 | 58.2× |
+| in-2004 | 134 | 0.402 | 0.271 | **0.244** | 1.65× | 3.94 | 16.1× |
+| uk-2002 | 38359 | 8.528 | 3.039 | **2.219** | 3.84× | 73.10 | 32.9× |
+| cit-Patents | 3627 | 1.190 | 0.941 | **0.385** | 3.09× | 17.74 | 46.1× |
+| as-skitter | 756 | 0.386 | **0.086** | 0.088 | 4.49× | 3.10 | 36.0× |
 
-（r4-2e23 / rmat22 用的是 ECL 網站的版本（67,108,846 / 65,660,814 邊，ncc 1 / 428,640）。CPU 端另外用自己的 graphtool 產生過同名的圖（不同圖），比較表中的 CPU 數字是 CPU 端在 ECL 版本上重跑的結果（`cpu_algos.csv` 的 `rmat22-ecl`、`r4-2e23-ecl`，md5 與 GPU 端相同）。12 張圖的 ncc 兩端全部一致。CPU 數字是 CPU 端最終版（auto v2：sampling 時若 max/avg degree ≥ 16 就雙向抽樣；cpu-experiments `12c377a`）的 8 執行緒 median，取 original／ours v2／Afforest 三者最快者。）
+（r4-2e23 / rmat22 用的是 ECL 網站的版本（67,108,846 / 65,660,814 邊，ncc 1 / 428,640）。CPU 端另外用自己的 graphtool 產生過同名的圖（不同圖），比較表中的 CPU 數字是 CPU 端在 ECL 版本上重跑的結果（`cpu_algos.csv` 的 `rmat22-ecl`、`r4-2e23-ecl`，md5 與 GPU 端相同）。12 張圖的 ncc 兩端全部一致。CPU 數字是 CPU 端最終版（auto v2 方向規則＋`--init-first`，`results/cpu_init1.csv`，main `a679742`）的 8 執行緒 median，取 original／ours／Afforest 三者最快者；r4-2e23／rmat22 的 ECL 版本沒有在最終版重跑，這兩列沿用 auto v2 版在 ECL 圖上的數字。）
 
 觀察：
 - GPU baseline kernel 吞吐量 27 Gedges/s（road）到 82 Gedges/s（kron）。
 - Sampling 在 GPU 上效果比 CPU 更明顯：power-law／社群／web 圖 3.1–5.6×，均勻度數的 delaunay／r4 約 2×。道路圖（平均度數 2.4）幾乎每條邊都在前 k=2 個位置，沒有可略過的工作，所以約 1.0×，和 CPU 的 auto 規則（avg deg < 4 不 sampling）一致。
-- 雙向 sampling（both）在 uk-2002（3.04→2.22 ms）和 cit-Patents（0.94→0.39 ms，2.4×）明顯較好，和 CPU 端的發現一致（cit-Patents、web 圖）；在 LiveJournal、rmat22、kron、2d 格網則 dir 稍好。若在 GPU 上套用 CPU 端 auto v2 的方向規則（max/avg degree ≥ 16 才雙向），web 圖與 cit-Patents 會選對；LiveJournal／rmat22／kron 會選到 both，比 GPU 上最佳的 dir 慢 24% / 10% / 6%。GPU 和 CPU 上最佳的抽樣方向門檻不完全相同（推測是 GPU 上雙向抽樣多出的 hook／atomic 競爭較貴，未另外驗證）。
+- 雙向 sampling（both）在 uk-2002（3.04→2.22 ms）和 cit-Patents（0.94→0.39 ms，2.4×）明顯較好，和 CPU 端的發現一致（cit-Patents、web 圖）；在 LiveJournal、rmat22、kron、2d 格網則 dir 稍好。若在 GPU 上套用 CPU 端 auto v2 的方向規則（最終版沿用）（max/avg degree ≥ 16 才雙向），web 圖與 cit-Patents 會選對；LiveJournal／rmat22／kron 會選到 both，比 GPU 上最佳的 dir 慢 24% / 10% / 6%。GPU 和 CPU 上最佳的抽樣方向門檻不完全相同（推測是 GPU 上雙向抽樣多出的 hook／atomic 競爭較貴，未另外驗證）。
 
 ### 2. 三層工作分配門檻敏感度（`gpu_thresh.csv`，未 sampling）
 
@@ -74,23 +74,56 @@ CSV：`results/gpu_smallgraphs.csv`（6 張小圖的正確性檢查，baseline�
 
 | graph | H2D pageable (ms) | H2D pinned (ms) | 傳輸佔 GPU 總時間 (pageable) | GPU 端到端 (pinned H2D + 最佳 kernel + D2H) | vs CPU 最佳 |
 |---|---|---|---|---|---|
-| USA-road-d.USA | 33.9 | 11.5 | 95% | 17.0 ms | **4.44×** GPU 勝 |
-| europe_osm | 65.9 | 22.4 | 94% | 33.3 ms | **3.31×** |
-| delaunay_n24 | 48.5 | 16.6 | 95% | 20.1 ms | **2.46×** |
+| USA-road-d.USA | 33.9 | 11.5 | 95% | 17.0 ms | **4.11×** GPU 勝 |
+| europe_osm | 65.9 | 22.4 | 94% | 33.3 ms | **3.15×** |
+| delaunay_n24 | 48.5 | 16.6 | 95% | 20.1 ms | **2.38×** |
 | r4-2e23.sym | 31.1 | 10.6 | 96% | 12.5 ms | **2.02×** |
-| cit-Patents | 14.7 | 5.2 | 93% | 6.3 ms | **3.23×** |
+| cit-Patents | 14.7 | 5.2 | 93% | 6.3 ms | **2.84×** |
 | rmat22.sym | 28.6 | 9.9 | 95% | 10.9 ms | **2.15×** |
-| soc-LiveJournal1 | 37.1 | 12.8 | 96% | 13.8 ms | **1.23×** |
-| 2d-2e20.sym | 1.6 | 0.75 | 86% | 1.2 ms | 0.98× CPU 勝 |
-| uk-2002 | 231.1 | 76.3 | 96% | 81.2 ms | 0.89× |
-| in-2004 | 11.0 | 4.0 | 97% | 4.5 ms | 0.86× |
-| as-skitter | 9.2 | 3.4 | 96% | 3.8 ms | 0.79× |
-| kron_g500-logn21 | 76.4 | 25.9 | 97% | 26.8 ms | 0.42× |
+| soc-LiveJournal1 | 37.1 | 12.8 | 96% | 13.8 ms | **1.24×** |
+| 2d-2e20.sym | 1.6 | 0.75 | 86% | 1.2 ms | 0.89× CPU 勝 |
+| uk-2002 | 231.1 | 76.3 | 96% | 81.2 ms | 0.90× |
+| in-2004 | 11.0 | 4.0 | 97% | 4.5 ms | 0.87× |
+| as-skitter | 9.2 | 3.4 | 96% | 3.8 ms | 0.82× |
+| kron_g500-logn21 | 76.4 | 25.9 | 97% | 26.8 ms | 0.37× |
 
 - 實測 H2D：pageable 約 9.4 GB/s、pinned 約 28.4 GB/s（uk-2002 的 2.17 GB）；pinned 讓傳輸快 3 倍。
 - 傳輸佔 GPU 總時間 86–97%，演算法本身只佔個位數百分比。端到端 GPU 勝 7 張、CPU 勝 5 張。road-USA 和 kron 的傳輸比例差不多（95% vs 97%），但結論相反：
-  - **判斷準則**：CSR 每條邊約 4 bytes，pinned PCIe 等於「約 7 Gedges/s 的傳輸吞吐量」。CPU 版本吞吐量低於這個值（road 0.76、europe 0.98、cit-Patents 1.64、r4 2.65、rmat22 2.81 Gedges/s：大直徑或局部性差、CPU 跑得慢）時，搬到 GPU 划算；CPU 已經很快（kron 16.1、as-skitter 7.4、uk-2002 7.2 Gedges/s：sampling 讓 CPU 幾乎不用碰大部分邊）時，光是 PCIe 就比 CPU 算完還久。
-  - 圖如果已經在 GPU 上（例如是 GPU pipeline 的一部分），kernel-only 比較 GPU 快 6–62×（對 CPU 最佳）。
+  - **判斷準則**：CSR 每條邊約 4 bytes，pinned PCIe 等於「約 7 Gedges/s 的傳輸吞吐量」。CPU 版本吞吐量低於這個值（road 0.82、europe 1.03、cit-Patents 1.86、r4 2.65、rmat22 2.81 Gedges/s：大直徑或局部性差、CPU 跑得慢）時，搬到 GPU 划算；CPU 已經很快（kron 18.4、as-skitter 7.2、uk-2002 7.2 Gedges/s：sampling 讓 CPU 幾乎不用碰大部分邊）時，光是 PCIe 就比 CPU 算完還久。
+  - 圖如果已經在 GPU 上（例如是 GPU pipeline 的一部分），kernel-only 比較 GPU 快 5–62×（對 CPU 最佳）。
+
+### 4. 只傳一半的邊（lower-triangle CSR，`gpu_half.csv`）
+
+**想法**（CPU 端提議）：原版 ECL-CC 只用到比自己小的鄰居（init 取第一個較小鄰居，compute1/2/3 只處理 v > u 的邊）。12 張圖的鄰接串列都是遞增排序、沒有自迴圈（已逐張檢查），所以「< v 的鄰居」正好是每個串列的前綴，lower CSR 剛好是 50.0% 的邊。只傳 `nindex_lo` + `nlist_lo`，kernel 完全不改，就得到相同的 label（12 張大圖與 6 張小圖全部 verified=1）。
+
+**實作**（`ecl_cc_bench -H`）：host 端每次量測前從完整 CSR 重建 lower CSR（每點 binary search 找前綴長度 → prefix sum → 複製前綴），寫進事先配置好的 pinned buffer，這段時間另外記為 `lo_build`。thread／warp／block 三層改用 lower degree 分配（也就是實際工作量）。`half-sample2-dir` 用 CPU 端提的規則：giant 點 v 只處理非 giant 的 u；其他點處理 `pos ≥ k || gflag[u]`；抽樣取 lower list 的 `[1,k)`（和完整 CSR 是同一批邊）。雙向抽樣在 lower CSR 上無法做（沒有往上的邊）。
+
+同一個 Slurm job 內量測（median ms；E2E = pinned H2D + 最佳 kernel + D2H；CPU 最佳同 §3）：
+
+| graph | H2D 完整 | H2D 一半 | 比例 | 最佳 kernel 完整 | kernel 一半 | 一半＋抽樣 | E2E 完整 | E2E 一半 (a) | vs CPU：完整 → (a) | E2E 含建表 (b) | (b) vs CPU |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2d-2e20 | 0.75 | 0.47 | 0.63 | 0.200 | 0.322 | 0.209 | 1.12 | 0.84 | 0.94× → **1.25×** | 9.4 | 0.11× |
+| USA-road-d.USA | 11.51 | 7.48 | 0.65 | 2.121 | 1.846 | 2.411 | 17.03 | 12.73 | 4.11× → **5.50×** | 212.5 | 0.33× |
+| europe_osm | 22.42 | 14.82 | 0.66 | 3.752 | 4.210 | 3.995 | 33.38 | 26.02 | 3.15× → **4.04×** | 319.4 | 0.33× |
+| delaunay_n24 | 16.55 | 9.49 | 0.57 | 1.187 | 2.585 | 1.705 | 20.12 | 13.58 | 2.38× → **3.53×** | 205.3 | 0.23× |
+| r4-2e23 | 10.64 | 5.94 | 0.56 | 0.600 | 0.905 | 0.833 | 12.44 | 7.97 | 2.03× → **3.17×** | 95.4 | 0.27× |
+| rmat22 | 9.85 | 5.25 | 0.53 | 0.378 | 1.057 | 1.058 | 10.83 | 6.91 | 2.16× → **3.38×** | 71.2 | 0.33× |
+| kron_g500-logn21 | 25.93 | 13.15 | 0.51 | 0.565 | 1.735 | 1.626 | 26.81 | 15.09 | 0.37× → 0.66× | 106.8 | 0.09× |
+| soc-LiveJournal1 | 12.76 | 6.75 | 0.53 | 0.290 | 1.246 | 1.047 | 13.75 | 8.49 | 1.24× → **2.01×** | 100.0 | 0.17× |
+| in-2004 | 4.04 | 2.14 | 0.53 | 0.265 | 0.241 | 0.254 | 4.51 | 2.59 | 0.87× → **1.52×** | 20.5 | 0.19× |
+| uk-2002 | 76.31 | 39.49 | 0.52 | 2.202 | 6.322 | 6.209 | 81.15 | 48.34 | 0.90× → **1.51×** | 449.3 | 0.16× |
+| cit-Patents | 5.20 | 2.89 | 0.56 | 0.374 | 1.058 | 0.920 | 6.11 | 4.36 | 2.90× → **4.07×** | 51.3 | 0.35× |
+| as-skitter | 3.38 | 1.83 | 0.54 | 0.084 | 0.249 | 0.198 | 3.73 | 2.28 | 0.83× → **1.36×** | 26.2 | 0.12× |
+
+（E2E 完整這一欄是本次 job 內重量的值，和 §3 的差異 < 1%；最小的 2d-2e20 約 5%，所以這張表的 2d 比值和 §3 略有不同。）
+
+觀察：
+- **H2D 降到原本的 51–66%**：`nlist` 減半，但 `nindex` 不變，所以平均度數低的圖（road 2.4、europe 2.1）省得較少。量測值和 CPU 端事前的估計吻合（road ≈ 7.4 ms → 實測 7.48；kron ≈ 13 → 13.15；uk-2002 端到端 ≈ 1.4× → 1.50×）。
+- **(a) 圖已經以 half-CSR 形式存放**：端到端 GPU 從 7 勝 5 敗變成 **11 勝 1 敗**，只剩 kron 輸（0.37× → 0.66×）。每條無向邊只傳 4 bytes（原本 8），損益兩平點大約從 7 提高到 13–14 Gedges/s（以完整邊數計），kron 的 CPU 吞吐量 18.4 Gedges/s 仍在線上。uk-2002、in-2004、as-skitter、2d 從 CPU 勝翻成 GPU 勝。
+- **(b) 每次從完整 CSR 現場建表**：建表時間（2 threads 8.5–401 ms）是省下的 H2D（0.3–37 ms）的 10 倍以上，GPU 在 12 張圖上全輸（0.09–0.35×）。建表是 memory-bound 的 host 掃描：單執行緒的最佳化版（單趟線性掃描，`gpu/lo_build_bench.cpp`，`results/logs/lo_build_bench.log`）也只快 1.5×（road 319 → 203 ms），就算 8 執行緒理想加速（road ≈ 25–40 ms）也還是遠大於省下的 4 ms。結論：half-CSR 必須是**事先離線轉好、直接存放的格式**，不能每次執行時才轉。
+  - 註：這個叢集每個 GPU job 最多只給 2 個 CPU（`-c 8` 會被拒絕），所以 host 建表用 `-T 2`。第一次誤用 8 threads 擠在 2 個 CPU 上的紀錄保留在 `results/logs/gpu_half_run_T8on2cpus.out`，不列入 CSV。
+- **kernel**：不抽樣時，half 版在多數圖上反而比完整版快（kron 2.26 → 1.74、LiveJournal 1.64 → 1.25、uk-2002 8.52 → 6.32、in-2004 0.42 → 0.24 ms），delaunay／2d 略慢。推測是三層分配改看 lower degree 後，hub 點分到 warp／block 的工作變少（未另外驗證）。
+- **half + 抽樣幾乎失去抽樣的好處**：kron 0.57 → 1.63、uk-2002 2.20 → 6.21、LiveJournal 0.29 → 1.05 ms，只比不抽樣的 half 版好一點（甚至 road 更慢）。原因如 CPU 端所預期：完整 CSR 的抽樣能整個略過 giant 點的串列；lower CSR 裡 giant 點連到非 giant 點的邊只存在 giant 點自己的串列上，所以每個 giant 點都還要讀完自己的 lower list 和每個鄰居的 `gflag`。不過因為 kernel 只佔 E2E 的幾個百分點，對 E2E 影響很小，(a) 欄取兩種 half kernel 的較快者。
 
 ## Reproduce
 
@@ -99,6 +132,7 @@ cd gpu && make && for c in 4_352_b256 8_352_b256 16_352_b256 32_352_b256 64_352_
 g++ -O3 -fopenmp -o bin/mtx2egr mtx2egr.cpp && cd ..
 srun -p nvidia --gres=gpu:nvidia:1 gpu/run_all.sh     # baseline / sample / transfer / thresh (same job)
 srun -p nvidia --gres=gpu:nvidia:1 gpu/run_opt.sh     # thresholds + sampling combined
+srun -p nvidia --gres=gpu:nvidia:1 -c 2 gpu/run_half.sh   # half CSR (lower triangle) vs full, same job
 python3 gpu/summarize_gpu.py results > results/gpu_summary.md
 python3 gpu/plot_gpu.py results figures              # figures/gpu_kernel.png, gpu_thresholds.png, gpu_time_breakdown.png
 ```

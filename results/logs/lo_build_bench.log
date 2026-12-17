@@ -1,0 +1,4 @@
+# 2026-12-16T20:13:04+00:00 host=gpu4 (outside Slurm, 1 core via taskset -c 0)
+graphs/USA-road-d.USA.egr A=321.5 ms B=203.3 ms
+graphs/kron_g500-logn21.egr A=112.5 ms B=76.2 ms
+graphs/uk-2002.egr A=465.0 ms B=331.1 ms

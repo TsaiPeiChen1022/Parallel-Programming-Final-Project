@@ -13,14 +13,17 @@ from collections import defaultdict
 GRAPHS = ["2d-2e20.sym", "USA-road-d.USA", "europe_osm", "delaunay_n24", "r4-2e23.sym", "rmat22.sym",
           "kron_g500-logn21", "soc-LiveJournal1", "in-2004", "uk-2002", "cit-Patents", "as-skitter"]
 
-# CPU 8-thread medians (ms) from the CPU side's final version (auto v2, cpu-experiments 12c377a):
-# original ECL-CC OpenMP / CPU-optimised (ecl-opt --auto v2) / Afforest
-# (r4-2e23 / rmat22: CPU rerun on the ECL-site .egr files, same md5 as the GPU side; cpu_algos.csv names *-ecl)
+# CPU 8-thread medians (ms): original ECL-CC OpenMP / CPU-optimised / Afforest.
+# CPU final version (--init-first): medians of origin/main results/cpu_init1.csv
+#   (ecl-base/default, ecl-opt/dynamic+auto2+i1, afforest/r2; CPU main a679742).
+# r4-2e23 / rmat22: cpu_init1.csv only has the CPU side's own generated graphs of those names,
+#   so these two keep the ECL-graph reruns from the auto v2 version (cpu_algos.csv *-ecl).
 CPU_MS = {
-    "USA-road-d.USA": (81.6, 82.9, 75.7), "europe_osm": (127.1, 110.2, 145.9), "delaunay_n24": (62.9, 52.1, 49.6),
-    "r4-2e23.sym": (60.9, 33.3, 25.3), "rmat22.sym": (31.9, 23.4, 26.5), "kron_g500-logn21": (33.9, 11.3, 14.9),
-    "soc-LiveJournal1": (37.9, 17.1, 17.0), "in-2004": (6.1, 4.7, 3.9), "uk-2002": (98.2, 78.1, 72.5),
-    "cit-Patents": (25.2, 20.2, 29.0), "as-skitter": (8.6, 4.2, 3.0), "2d-2e20.sym": (2.6, 1.16, 1.2),
+    "2d-2e20.sym": (2.67, 1.05, 1.27), "USA-road-d.USA": (81.32, 69.99, 76.49), "europe_osm": (120.92, 105.06, 143.48),
+    "delaunay_n24": (59.58, 47.93, 48.96), "kron_g500-logn21": (33.53, 9.91, 15.05),
+    "soc-LiveJournal1": (42.03, 17.36, 17.04), "in-2004": (6.10, 4.46, 3.94), "uk-2002": (101.76, 77.24, 73.10),
+    "cit-Patents": (24.22, 17.74, 27.82), "as-skitter": (7.58, 4.08, 3.10),
+    "r4-2e23.sym": (60.9, 33.3, 25.3), "rmat22.sym": (31.9, 23.4, 26.5),  # auto v2, ECL graphs
 }
 
 
@@ -32,7 +35,7 @@ def note_field(note, key):
 
 
 def load(path):
-    d = defaultdict(lambda: {"t": [], "x": [], "h2d": [], "d2h": [], "ok": True, "edges": 0, "ncc": None, "note": ""})
+    d = defaultdict(lambda: {"t": [], "x": [], "h2d": [], "d2h": [], "lb": [], "lb1": [], "lbt": 0, "ok": True, "edges": 0, "ncc": None, "note": ""})
     with open(path) as f:
         for r in csv.DictReader(f):
             k = (r["variant"], r["graph"])
@@ -43,6 +46,11 @@ def load(path):
                 continue
             e["t"].append(float(r["time_s"]))
             e["x"].append(float(r["transfer_s"]))
+            lbv = note_field(r["note"], "lo_build")
+            if lbv is not None:
+                e["lb"].append(lbv)
+                e["lb1"].append(note_field(r["note"], "lo_build_1t"))
+                e["lbt"] = int(note_field(r["note"], "lo_build_threads"))
             h = note_field(r["note"], "h2d")
             if h is not None:
                 e["h2d"].append(h)
@@ -113,6 +121,28 @@ def main():
                 e = th.get((v, g))
                 cells.append(f"{med(e['t']) * 1e3:.3f}" + ("" if e["ok"] else "!") if e and e["t"] else "")
             out.append(f"| {v} | " + " | ".join(cells) + " |")
+    half = data.get("gpu_half")
+    if half:
+        out.append("\n## Half CSR (lower triangle only; same job for full and half rows; median ms)\n")
+        out.append("E2E = pinned H2D + best kernel + D2H. (a) half CSR already stored; (b) half CSR built on the host from the full CSR before H2D (build_threads from the note; this cluster allows 2 CPUs per GPU job).\n")
+        out.append("| graph | H2D full | H2D half | half/full | best kernel full | kernel half | kernel half-sample2-dir | host build (T threads) | build 1 thread | E2E full | E2E half (a) | E2E half+build (b) | vs CPU best: full | (a) | (b) |")
+        out.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+        for g in GRAPHS:
+            f = half.get(("full-pinned", g)); h = half.get(("half", g)); hs = half.get(("half-sample2-dir", g))
+            sd = half.get(("full-sample2-dir-pinned", g)); sb = half.get(("full-sample2-both-pinned", g))
+            if not (f and h and hs and sd and sb and f["t"] and h["t"]):
+                continue
+            hf, hh = med(f["h2d"]) * 1e3, med(h["h2d"]) * 1e3
+            kf = min(med(e["t"]) for e in (f, sd, sb)) * 1e3
+            kh0, khs = med(h["t"]) * 1e3, med(hs["t"]) * 1e3
+            kh = min(kh0, khs)
+            lb, lb1, lbt = med(h["lb"]) * 1e3, med(h["lb1"]) * 1e3, h["lbt"]
+            ef = hf + kf + med(f["d2h"]) * 1e3
+            ea = hh + kh + med(h["d2h"]) * 1e3
+            eb = ea + lb
+            c = min(CPU_MS.get(g, (float("nan"),)))
+            ok = all(e["ok"] for e in (f, h, hs, sd, sb))
+            out.append(f"| {g}{'' if ok else ' (VERIFY FAIL)'} | {hf:.2f} | {hh:.2f} | {hh / hf:.2f} | {kf:.3f} | {kh0:.3f} | {khs:.3f} | {lb:.1f} (T={lbt}) | {lb1:.1f} | {ef:.2f} | {ea:.2f} | {eb:.1f} | {c / ef:.2f}x | {c / ea:.2f}x | {c / eb:.2f}x |")
     print("\n".join(out))
 
 
