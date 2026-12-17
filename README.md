@@ -54,10 +54,10 @@ Connected Components
 | 抽樣方向 | 雙向在 uk-2002、cit-Patents 較好（cit-Patents 2.4×）；LiveJournal、rmat22、kron、2d 有向較好。CPU 端的方向規則（max/avg degree ≥ 16 → 雙向）套到 GPU 上會讓 LiveJournal／rmat22／kron 慢 24%／10%／6%：最佳門檻因硬體而異 |
 | 工作分配門檻 | T_LOW 32–64 讓 power-law 圖快 12–22%；T_LOW 4 讓 delaunay／r4 慢 3.9–4.2×；拿掉 block 層讓 kron 慢 2.4×（`figures/gpu_thresholds.png`）；但和抽樣不疊加（±5%） |
 | 傳輸成本 | pageable 傳輸佔 GPU 總時間 86–97%；pinned H2D 約 28 GB/s，比 pageable 快 3 倍；pinned H2D + 最佳 kernel + D2H 中傳輸仍佔 83–98%（`figures/gpu_time_breakdown.png`） |
-| GPU vs CPU（Ryzen AI 7 350，8 threads，CPU 端最快的版本） | 只看 kernel：GPU 快 6–62 倍；端到端：GPU 勝 7 張（road-USA 4.44×、europe 3.31×、cit-Patents 3.23×…）、CPU 勝 5 張（kron 0.42×）。分界線：CPU 每秒處理不到約 7 G 條邊的圖才值得搬到 GPU |
-| 只傳一半的邊（lower CSR） | H2D 降到 51–66%，kernel 不改、結果相同。若圖事先就以 half-CSR 存放，端到端 GPU 變成 **11 勝 1 敗**（uk-2002 0.89× → 1.50×、road-USA 4.44× → 5.95×，只剩 kron 0.75× 輸），分界線提高到約 13–14 G 條邊/秒；若每次執行才從完整 CSR 轉換，轉換時間（8.5–401 ms）遠大於省下的傳輸，GPU 全輸（0.11–0.39×）。half-CSR 下抽樣無法略過 giant 點，幾乎沒有效果 |
+| GPU vs CPU（Ryzen AI 7 350，8 threads，CPU 端最快的版本） | 只看 kernel：GPU 快 5–62 倍；端到端：GPU 勝 7 張（road-USA 4.11×、europe 3.15×、cit-Patents 2.84×…）、CPU 勝 5 張（kron 0.37×）。分界線：CPU 每秒處理不到約 7 G 條邊的圖才值得搬到 GPU |
+| 只傳一半的邊（lower CSR） | H2D 降到 51–66%，kernel 不改、結果相同。若圖事先就以 half-CSR 存放，端到端 GPU 變成 **11 勝 1 敗**（uk-2002 0.90× → 1.51×、road-USA 4.11× → 5.50×，只剩 kron 0.66× 輸），分界線提高到約 13–14 G 條邊/秒；若每次執行才從完整 CSR 轉換，轉換時間（8.5–401 ms）遠大於省下的傳輸，GPU 全輸（0.09–0.35×）。half-CSR 下抽樣無法略過 giant 點，幾乎沒有效果 |
 
-CPU 的數字取自 `cpu-experiments` 的最終版本（auto v2），寫在 `gpu/summarize_gpu.py` 的 `CPU_MS`；CPU 的原始數據在 `cpu-experiments` 分支。
+CPU 的數字取自 CPU 端最終版本（auto v2＋`--init-first`，`results/cpu_init1.csv`；r4-2e23／rmat22 的 ECL 版本沿用 auto v2 的數字），寫在 `gpu/summarize_gpu.py` 的 `CPU_MS`；CPU 的原始數據在 `cpu-experiments` 分支。
 
 ## 目錄
 

@@ -13,14 +13,17 @@ from collections import defaultdict
 GRAPHS = ["2d-2e20.sym", "USA-road-d.USA", "europe_osm", "delaunay_n24", "r4-2e23.sym", "rmat22.sym",
           "kron_g500-logn21", "soc-LiveJournal1", "in-2004", "uk-2002", "cit-Patents", "as-skitter"]
 
-# CPU 8-thread medians (ms) from the CPU side's final version (auto v2, cpu-experiments 12c377a):
-# original ECL-CC OpenMP / CPU-optimised (ecl-opt --auto v2) / Afforest
-# (r4-2e23 / rmat22: CPU rerun on the ECL-site .egr files, same md5 as the GPU side; cpu_algos.csv names *-ecl)
+# CPU 8-thread medians (ms): original ECL-CC OpenMP / CPU-optimised / Afforest.
+# CPU final version (--init-first): medians of origin/main results/cpu_init1.csv
+#   (ecl-base/default, ecl-opt/dynamic+auto2+i1, afforest/r2; CPU main a679742).
+# r4-2e23 / rmat22: cpu_init1.csv only has the CPU side's own generated graphs of those names,
+#   so these two keep the ECL-graph reruns from the auto v2 version (cpu_algos.csv *-ecl).
 CPU_MS = {
-    "USA-road-d.USA": (81.6, 82.9, 75.7), "europe_osm": (127.1, 110.2, 145.9), "delaunay_n24": (62.9, 52.1, 49.6),
-    "r4-2e23.sym": (60.9, 33.3, 25.3), "rmat22.sym": (31.9, 23.4, 26.5), "kron_g500-logn21": (33.9, 11.3, 14.9),
-    "soc-LiveJournal1": (37.9, 17.1, 17.0), "in-2004": (6.1, 4.7, 3.9), "uk-2002": (98.2, 78.1, 72.5),
-    "cit-Patents": (25.2, 20.2, 29.0), "as-skitter": (8.6, 4.2, 3.0), "2d-2e20.sym": (2.6, 1.16, 1.2),
+    "2d-2e20.sym": (2.67, 1.05, 1.27), "USA-road-d.USA": (81.32, 69.99, 76.49), "europe_osm": (120.92, 105.06, 143.48),
+    "delaunay_n24": (59.58, 47.93, 48.96), "kron_g500-logn21": (33.53, 9.91, 15.05),
+    "soc-LiveJournal1": (42.03, 17.36, 17.04), "in-2004": (6.10, 4.46, 3.94), "uk-2002": (101.76, 77.24, 73.10),
+    "cit-Patents": (24.22, 17.74, 27.82), "as-skitter": (7.58, 4.08, 3.10),
+    "r4-2e23.sym": (60.9, 33.3, 25.3), "rmat22.sym": (31.9, 23.4, 26.5),  # auto v2, ECL graphs
 }
 
 
