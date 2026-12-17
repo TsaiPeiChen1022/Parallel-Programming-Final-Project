@@ -258,18 +258,21 @@ zsp = pd.DataFrame({
     "zero-copy, full CSR (+ sampling)": cpu_all / e2e(["zc", "zc-sample2-dir", "zc-sample2-both"], "zc"),
     "pinned, half CSR stored": cpu_all / e2e(["half", "half-sample2-dir"], "half")})
 order = (zsp.iloc[:, 1] / zsp.iloc[:, 0]).sort_values(ascending=False).index
-fig, ax = plt.subplots(figsize=(10, 10))
+fig, ax = plt.subplots(figsize=(11, 9))
 y = np.arange(len(order))
-for i, (col, c) in enumerate(zip(zsp.columns, [SLOTS[0], SLOTS[1], SLOTS[2]])):
-    ax.barh(y + (1 - i) * 0.27, zsp.loc[order, col], 0.27, color=c, label=col, edgecolor="white", linewidth=1)
+# dot plot (log x: bars would have no meaningful baseline); grey segment = change from pinned to zero-copy
+ax.hlines(y, zsp.loc[order].iloc[:, 0], zsp.loc[order].iloc[:, 1], color="#c8c8c8", linewidth=2.5, zorder=1)
+for col, c, mk in zip(zsp.columns, [SLOTS[0], SLOTS[1], SLOTS[2]], ["o", "D", "s"]):
+    ax.scatter(zsp.loc[order, col], y, s=70, marker=mk, color=c, edgecolors="white", linewidths=1.2, label=col, zorder=3)
 ax.set_yticks(y, [short(g) + (" *" if g in NEWG else "") for g in order])
 ax.invert_yaxis()
 ax.set_xscale("log")
 ax.axvline(1, color=TEXT2, linewidth=1)
-ax.set_xlim(0.2, 10)
-ax.set_xticks([0.2, 0.5, 1, 2, 5, 10], ["0.2", "0.5", "1", "2", "5", "10"])
+ax.set_xlim(0.25, 8)
+ax.set_xticks([0.3, 0.5, 1, 2, 5], ["0.3", "0.5", "1", "2", "5"])
+ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
 ax.set_xlabel("CPU best time / GPU end-to-end time (log; >1: GPU faster)   * = new graph (E9)")
-ax.grid(axis="y", visible=False)
+ax.grid(axis="y", alpha=0.35)
 ax.set_title("Zero-copy + sampling skips the giant component's edges (top: zero-copy helps most)", loc="left", pad=28)
 ax.legend(ncol=3, loc="lower left", bbox_to_anchor=(0, 1.0), fontsize=9)
 fig.savefig(os.path.join(FIG, "gpu_zc.png"))
