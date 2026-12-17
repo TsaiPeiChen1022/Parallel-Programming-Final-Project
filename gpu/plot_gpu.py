@@ -6,11 +6,13 @@ usage: python3 gpu/plot_gpu.py [results_dir] [figures_dir]
   figures/gpu_time_breakdown.png  share of GPU end-to-end time: pinned H2D, best kernel, D2H
   figures/gpu_thresholds.png      degree-threshold / block-size sweep, time relative to the default
   figures/gpu_half.png            full vs. half CSR (lower triangle only): E2E breakdown and speedup over the CPU
+  figures/gpu_newg.png            break-even check: measured E2E speedup vs. CPU throughput, 12 original + 11 new graphs
 """
 import os
 import sys
 
 import matplotlib
+import matplotlib.ticker
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -192,4 +194,51 @@ fig.savefig(os.path.join(FIG, "gpu_half.png"))
 plt.close(fig)
 print(pd.concat([full.sum(axis=1).rename("E2E full"), ea.rename("E2E half"), eb.rename("E2E half+build"), sp], axis=1).round(2).to_string())
 
-print("wrote", ", ".join(f"{FIG}/{f}" for f in ["gpu_kernel.png", "gpu_time_breakdown.png", "gpu_thresholds.png", "gpu_half.png"]))
+# ---- 5. out-of-sample break-even check (E9/G1) --------------------------------------------------
+# numbers come straight from summarize_gpu.half_table (same definitions as gpu_summary.md)
+from summarize_gpu import load as sload, half_table, NEWG, CPU_NEWG_MS, PRED  # noqa: E402
+pts = {}
+for csvname, graphs, cpums in [("half", GRAPHS, CPU_MS), ("newg", NEWG, CPU_NEWG_MS)]:
+    rows = half_table([], sload(os.path.join(RES, f"gpu_{csvname}.csv")), graphs, cpums)
+    assert all(r["ok"] for r in rows.values()), f"unverified rows in gpu_{csvname}.csv"
+    pts[csvname] = rows
+fig, axs = plt.subplots(1, 2, figsize=(15, 6.2), sharey=True)
+for ax, key, line, title, pi in [(axs[0], "ef", 7.0, "Full CSR: predicted break-even ~7 G edges/s", 0),
+                                 (axs[1], "ea", 13.5, "Half CSR stored: predicted break-even ~13-14 G edges/s", 1)]:
+    ax.axhline(1, color=TEXT2, linewidth=1)
+    ax.axvline(line, color=SLOTS[7], linewidth=1.2, linestyle="--")
+    ax.text(line * 1.04, 0.27, f"{line:g} G edges/s", color=SLOTS[7], fontsize=9)
+    lab_pts = []
+    for csvname, mk, lab in [("half", "o", "12 original graphs (rule derived here)"), ("newg", "s", "11 new graphs (predicted beforehand)")]:
+        for g, r in pts[csvname].items():
+            x, y = r["edges"] / r["cpu"] / 1e6, r["cpu"] / r[key]
+            miss = csvname == "newg" and (y > 1) != (PRED[g][pi] == "GPU")
+            c = SLOTS[7] if miss else (SLOTS[0] if csvname == "half" else SLOTS[2])
+            ax.scatter(x, y, s=60, marker=mk, color=c if csvname == "newg" else "white", edgecolors=c, linewidths=1.6,
+                       zorder=3, label=lab if g == next(iter(pts[csvname])) else None)
+            if csvname == "newg" or g in ("USA-road-d.USA", "kron_g500-logn21"):  # label the new graphs; originals are in gpu_half.png
+                lab_pts.append((x, y, short(g) + (" (miss)" if miss else ""), miss, csvname == "newg"))
+    # alternate label sides along y so neighbouring labels do not overlap
+    # hand-placed labels where the alternation still collides (half-CSR panel, middle cluster)
+    manual = {(1, "rgg_n_2_23_s0"): (-8, 7, "right"), (1, "wiki-Talk"): (-8, -13, "right"),
+              (1, "coAuthorsDBLP"): (8, -13, "left"), (1, "cage15"): (8, 6, "left")}
+    for i, (x, y, t, miss, new) in enumerate(sorted(lab_pts, key=lambda p: p[1])):
+        right = i % 2 == 0
+        dx, dy, ha = manual.get((pi, t), (7 if right else -7, -3, "left" if right else "right"))
+        ax.annotate(t, (x, y), xytext=(dx, dy), textcoords="offset points", ha=ha,
+                    fontsize=8.5, color=SLOTS[7] if miss else (TEXT if new else TEXT2))
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xlim(0.5, 30)
+    ax.set_ylim(0.25, 8)
+    ax.set_xticks([0.5, 1, 2, 5, 10, 20], ["0.5", "1", "2", "5", "10", "20"])
+    ax.set_yticks([0.3, 0.5, 1, 2, 5], ["0.3", "0.5", "1", "2", "5"])
+    ax.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+    ax.set_xlabel("CPU best throughput [G edges/s] (8 threads, final version)")
+    ax.set_title(title, loc="left", pad=28)
+    ax.legend(ncol=2, loc="lower left", bbox_to_anchor=(0, 1.0), fontsize=9.5)
+axs[0].set_ylabel("CPU best time / GPU end-to-end time (>1: GPU faster)")
+fig.savefig(os.path.join(FIG, "gpu_newg.png"))
+plt.close(fig)
+
+print("wrote", ", ".join(f"{FIG}/{f}" for f in ["gpu_kernel.png", "gpu_time_breakdown.png", "gpu_thresholds.png", "gpu_half.png", "gpu_newg.png"]))

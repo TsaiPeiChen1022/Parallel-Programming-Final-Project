@@ -1,0 +1,74 @@
+# Out-of-sample graphs (E9/G1), 2026-12-17, gpu4
+header: 2394385 x 2394385, 5021410 entries
+read 10042820 directed edges, sorting
+header: 916428 x 916428, 5105039 entries
+wrote graphs/wiki-Talk.egr: 2394385 nodes, 9319130 edges
+done wiki-Talk 2394385 9319130
+header: 1139905 x 1139905, 57515616 entries
+read 10210078 directed edges, sorting
+wrote graphs/web-Google.egr: 916428 nodes, 8644102 edges
+header: 434102 x 434102, 16036720 entries
+done web-Google 916428 8644102
+read 32073440 directed edges, sorting
+header: 299067 x 299067, 977676 entries
+read 1955352 directed edges, sorting
+wrote graphs/coPapersCiteseer.egr: 434102 nodes, 32073440 edges
+done coPapersCiteseer 434102 32073440
+wrote graphs/coAuthorsDBLP.egr: 299067 nodes, 1955352 edges
+done coAuthorsDBLP 299067 1955352
+read 112751422 directed edges, sorting
+wrote graphs/hollywood-2009.egr: 1139905 nodes, 112751422 edges
+done hollywood-2009 1139905 112751422
+curl: (23) Failure writing output to destination, passed 16384 returned 563
+curl: (23) Failure writing output to destination,c uprals:s e(d2 31)6 3F8a4i lruerteu rwnreidt i1n7g2 0o
+utput to destination, passed 16384 returned 171
+FAIL com-Orkut
+FAIL rgg_n_2_23_s0
+FAIL audikw_1
+curl: (23) Failure writing output to destination, passed 16384 returned 288
+FAIL cage15
+curl: (23) client returned ERROR on write of 1369 bytes
+curl: (23) client returned ERROR on write of 1369 bytes
+FAIL rajat31
+FAIL roadNet-CA
+## retry: home quota exceeded; graphs now stored under /work/$USER/graphs and symlinked
+skip web-Google
+skip hollywood-2009
+skip wiki-Talk
+skip coPapersCiteseer
+skip coAuthorsDBLP
+header: 8388608 x 8388608, 63501393 entries
+header: 5154859 x 5154859, 99199551 entries
+read 127002786 directed edges, sorting
+header: 943695 x 943695, 39297771 entries
+wrote /work/pp26s125/graphs/rgg_n_2_23_s0.egr: 8388608 nodes, 127002786 edges
+done rgg_n_2_23_s0 8388608 127002786
+header: 1971281 x 1971281, 2766607 entries
+read 5533214 directed edges, sorting
+wrote /work/pp26s125/graphs/roadNet-CA.egr: 1971281 nodes, 5533214 edges
+done roadNet-CA 1971281 5533214
+header: 4690002 x 4690002, 20316253 entries
+read 76708152 directed edges, sorting
+header: 3072441 x 3072441, 117185083 entries
+wrote /work/pp26s125/graphs/audikw_1.egr: 943695 nodes, 76708152 edges
+read 188089384 directed edges, sorting
+done audikw_1 943695 76708152
+read 31255004 directed edges, sorting
+wrote /work/pp26s125/graphs/rajat31.egr: 4690002 nodes, 15627502 edges
+done rajat31 4690002 15627502
+wrote /work/pp26s125/graphs/cage15.egr: 5154859 nodes, 94044692 edges
+done cage15 5154859 94044692
+read 234370166 directed edges, sorting
+wrote /work/pp26s125/graphs/com-Orkut.egr: 3072441 nodes, 234370166 edges
+done com-Orkut 3072441 234370166
+md5 OK roadNet-CA
+md5 OK web-Google
+md5 OK coAuthorsDBLP
+md5 OK wiki-Talk
+md5 OK rajat31
+md5 OK rgg_n_2_23_s0
+md5 OK cage15
+md5 OK audikw_1
+md5 OK com-Orkut
+md5 OK coPapersCiteseer
+md5 OK hollywood-2009

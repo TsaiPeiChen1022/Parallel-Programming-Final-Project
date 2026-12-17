@@ -69,6 +69,7 @@ CPU：Ryzen AI 7 350，8 threads = 4 大核 + 4 小核。GPU：RTX 5090。
 | GPU：傳輸成本 | pageable 傳輸佔 GPU 總時間 86–97%；pinned H2D 約 28 GB/s，比 pageable 快 3 倍；pinned H2D + 最佳 kernel + D2H 中傳輸仍佔 83–98%（`figures/gpu_time_breakdown.png`） |
 | GPU vs CPU（Ryzen AI 7 350，8 threads，CPU 端最快的版本） | 只看 kernel：GPU 快 5–62 倍；端到端：GPU 勝 7 張（road-USA 4.11×、europe 3.15×、cit-Patents 2.84×…）、CPU 勝 5 張（kron 0.37×）。分界線：CPU 每秒處理不到約 7 G 條邊的圖才值得搬到 GPU |
 | GPU：只傳一半的邊（lower CSR） | H2D 降到 51–66%，kernel 不改、結果相同。若圖事先就以 half-CSR 存放，端到端 GPU 變成 **11 勝 1 敗**（uk-2002 0.90× → 1.51×、road-USA 4.11× → 5.50×，只剩 kron 0.66× 輸），分界線提高到約 13–14 G 條邊/秒；若每次執行才從完整 CSR 轉換，轉換時間（8.5–401 ms）遠大於省下的傳輸，GPU 全輸（0.09–0.35×）。half-CSR 下抽樣無法略過 giant 點，幾乎沒有效果 |
+| GPU：樣本外驗證，11 張新圖（事先寫下預測） | 預測命中：完整 CSR **9/11**、half-CSR 事先存好 **11/11**。沒中的 rajat31（0.87×）與 rgg_n_2_23_s0（1.00×，平手）：7 G 條邊/秒其實是上限，低度數的圖要多傳點陣列（nindex、label），kernel 也不可忽略；實測 GPU 端到端吞吐量 3.2–6.8 G 條邊/秒。修正後：CPU < 約 3.4 → GPU 一定贏、> 約 7 → CPU 一定贏（23 張圖全符合），中間看度數與 kernel 佔比。抽樣方向：CPU 規則在 8 張中選對 6 張，選錯的只差 6–9%（`figures/gpu_newg.png`） |
 
 CPU 的數字取自 CPU 端最終版本（auto v2＋`--init-first`，`results/cpu_init1.csv`；r4-2e23／rmat22 的 ECL 版本沿用 auto v2 的數字），寫在 `gpu/summarize_gpu.py` 的 `CPU_MS`；CPU 的原始數據在 `cpu-experiments` 分支。
 
@@ -99,6 +100,7 @@ CPU 的數字取自 CPU 端最終版本（auto v2＋`--init-first`，`results/cp
 | `gpu/run_all.sh` | 同一個 Slurm job 內跑 baseline／sample／transfer／thresh（同一張 GPU，數字可直接比） |
 | `gpu/run_thresh.sh`, `gpu/run_opt.sh` | 門檻／block 掃描；門檻 + 抽樣組合 |
 | `gpu/run_half.sh` | 只傳一半邊（lower CSR，`ecl_cc_bench -H`）與完整 CSR 在同一個 job 內對照 |
+| `gpu/prep_newg.sh`, `gpu/run_newg.sh` | 樣本外驗證：下載轉檔 11 張新圖（存在 `/work/$USER/graphs`，家目錄配額不夠）；同一個 job 跑完整／half 各版本 |
 | `gpu/lo_build_bench.cpp` | host 端 lower CSR 建表的單執行緒微基準（兩種寫法） |
 | `gpu/make_manifest.sh` | 產生圖檔清單 `results/gpu_graphs_manifest.csv`（來源 URL、大小、md5） |
 | `gpu/summarize_gpu.py` | `results/gpu_*.csv` → `results/gpu_summary.md`（中位數表、傳輸、與 CPU 對照） |
@@ -107,8 +109,8 @@ CPU 的數字取自 CPU 端最終版本（auto v2＋`--init-first`，`results/cp
 | `results/gpu_summary.md` | 彙整表 |
 | `results/gpu_graphs_manifest.csv` | 圖檔清單 |
 | `third_party/ecl-cc/` | 原始 ECL-CC 程式（OpenMP `ECL-CC_11.cpp`、CUDA `ECL-CC_11.cu`、`ECLgraph.h`）、ECL 轉檔工具與授權 `license.html`（未修改） |
-| `results/logs/` | 每個實驗的 log（CPU：`<實驗>_<節點>_<時間>.log`；GPU：`gpu_*.log`、圖檔下載／轉檔紀錄 `graph_prep.log`）、異常紀錄、demo 輸出、E7 的手動診斷紀錄 |
-| `figures/` | CPU：`e1_*` 演算法比較、`e2_*` scaling、`e3_*` 排程、`e4_*` 消融、`e5_*` 頂點編號、`e6_*` 參數、`e7_*` 大頁面與計數器、`e8_*` init-first、`e9_*` 沒用過的圖；GPU：`gpu_kernel.png`、`gpu_thresholds.png`、`gpu_time_breakdown.png`、`gpu_half.png`（只傳一半的邊） |
+| `results/logs/` | 每個實驗的 log（CPU：`<實驗>_<節點>_<時間>.log`；GPU：`gpu_*.log`、圖檔下載／轉檔紀錄 `graph_prep.log`、`graph_prep_newg.log`）、異常紀錄、demo 輸出、E7 的手動診斷紀錄 |
+| `figures/` | CPU：`e1_*` 演算法比較、`e2_*` scaling、`e3_*` 排程、`e4_*` 消融、`e5_*` 頂點編號、`e6_*` 參數、`e7_*` 大頁面與計數器、`e8_*` init-first、`e9_*` 沒用過的圖；GPU：`gpu_kernel.png`、`gpu_thresholds.png`、`gpu_time_breakdown.png`、`gpu_half.png`（只傳一半的邊）、`gpu_newg.png`（樣本外驗證：分界線 vs 實測） |
 | `docs/REPORT.md` | 完整報告（CPU 九組實驗 + GPU 對照、結論） |
 | `docs/GPU_NOTES.md` | GPU 端詳細報告：環境、方法、結果、重現步驟 |
 | `docs/COLLAB_GPU.md` | CPU／GPU 兩端共用的計時規則與 CSV 格式 |
@@ -144,6 +146,7 @@ GPU（`results/gpu_*.csv`，圖表 `figures/gpu_*.png`）：
 | thresholds | T_LOW 4–64、T_HIGH 64–∞、block 128–1024，共 13 組 | `gpu_thresh.csv` |
 | opt | 門檻／block 調整 + 抽樣的組合 | `gpu_opt.csv` |
 | half | 只傳 lower-triangle CSR（一半的邊）；host 建表時間另計；含 half + 有向抽樣 | `gpu_half.csv` |
+| newg | 11 張沒用過的圖（CPU 端 E9 同一批），完整 CSR（原版／有向／雙向抽樣）與 half（不抽樣／有向抽樣）；預測先寫進 GPU_NOTES §5 再量 | `gpu_newg.csv` |
 
 所有時間：1 次 warm-up + 5 次量測取 median；kernel 時間只算 init → compute → flatten（`cudaEvent`），H2D／D2H 另外記在 `transfer_s` 與 `note`。
 
@@ -203,6 +206,7 @@ cd ..
 srun -p nvidia --gres=gpu:nvidia:1 gpu/run_all.sh     # baseline / sample / transfer / thresh（同一個 job）
 srun -p nvidia --gres=gpu:nvidia:1 gpu/run_opt.sh     # 門檻 + 抽樣
 srun -p nvidia --gres=gpu:nvidia:1 -c 2 gpu/run_half.sh   # 只傳一半的邊（此叢集每個 GPU job 最多 2 CPU）
+gpu/prep_newg.sh && srun -p nvidia --gres=gpu:nvidia:1 -c 2 gpu/run_newg.sh   # 樣本外驗證（11 張新圖）
 python3 gpu/summarize_gpu.py results > results/gpu_summary.md
 python3 gpu/plot_gpu.py results figures               # 需要 matplotlib、pandas、numpy
 ```
