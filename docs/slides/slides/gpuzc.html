@@ -6,7 +6,7 @@
 <div class="col" style="flex:1;gap:20px">
 <div class="card stage" style="--i:0;flex:none;padding:22px 26px;gap:6px"><p class="k">kron 端到端</p><p class="num" style="font-size:56px">4.2×</p><p class="small">27.4 → 6.6 ms：抽樣後最大元件的邊不必過 PCIe。kron、hollywood、com-Orkut 從 CPU 勝變成 GPU 勝（1.15–1.51×）。</p></div>
 <div class="card stage" style="--i:1;flex:none;padding:22px 26px;gap:6px"><p class="k">依圖選傳輸方式</p><p class="small">完整 CSR、pinned 與 zero-copy 取較快者：GPU <b>17 勝 6 敗</b>；再加上事先存好的 half CSR：<b>22 勝 1 敗</b>。</p></div>
-<div class="card stage" style="--i:2;flex:none;padding:22px 26px;gap:6px"><p class="ko">不適用</p><p class="small">低度數的圖慢 1.4–2.6×（透過 PCIe 零散讀取只有 2–3 GB/s）；audikw_1 度數高但不偏斜，抽樣沒效果。</p></div>
+<div class="card stage" style="--i:2;flex:none;padding:22px 26px;gap:6px"><p class="ko">不適用</p><p class="small">低度數的圖多半慢 1.4–2.6×（道路、delaunay 這類零散讀取只有 2–3 GB/s）；audikw_1 度數高但不偏斜，抽樣沒效果。</p></div>
 </div>
 </div>
 <aside>另一個做法是不先搬，讓 kernel 透過 PCIe 直接讀主機記憶體，叫 zero-copy。單獨用的話 23 張全部變慢；但配合抽樣，最大元件的邊根本不用讀，kron 端到端快 4.2 倍，kron、hollywood、Orkut 這三張原本 CPU 贏的圖變成 GPU 贏。道路這類低度數的圖還是整塊複製比較快，所以傳輸方式也要看圖的結構來選。</aside>
