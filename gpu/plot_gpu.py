@@ -5,6 +5,7 @@ usage: python3 gpu/plot_gpu.py [results_dir] [figures_dir]
   figures/gpu_kernel.png          kernel time: ECL-CC vs. sampled variants (k=2, directed / both directions)
   figures/gpu_time_breakdown.png  share of GPU end-to-end time: pinned H2D, best kernel, D2H
   figures/gpu_thresholds.png      degree-threshold / block-size sweep, time relative to the default
+  figures/gpu_half.png            full vs. half CSR (lower triangle only): E2E breakdown and speedup over the CPU
 """
 import os
 import sys
@@ -134,4 +135,61 @@ cb = fig.colorbar(im, ax=ax, shrink=0.8)
 cb.set_label("time / default (<1 faster)")
 fig.savefig(os.path.join(FIG, "gpu_thresholds.png"))
 plt.close(fig)
-print("wrote", ", ".join(f"{FIG}/{f}" for f in ["gpu_kernel.png", "gpu_time_breakdown.png", "gpu_thresholds.png"]))
+# ---- 4. half CSR: transfer only the lower-triangle edges ---------------------------------------
+# same definitions as gpu/summarize_gpu.py: E2E = pinned H2D + best kernel + D2H, all from gpu_half.csv
+# (full and half rows come from the same job); CPU best = min of the CPU_MS triple there.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from summarize_gpu import CPU_MS  # noqa: E402
+hd = load("half")
+hd = hd.assign(h2d=note(hd, "h2d") * 1000, d2h=note(hd, "d2h") * 1000, lb=note(hd, "lo_build") * 1000,
+               t=hd.time_s * 1000)
+hm = hd.groupby(["variant", "graph"])[["t", "h2d", "d2h", "lb"]].median()
+def hv(v, col):
+    return hm.loc[v][col].reindex(GRAPHS)
+full = pd.DataFrame({"H2D (pinned)": hv("full-pinned", "h2d"),
+                     "kernel (best variant)": pd.concat([hv(v, "t") for v in ["full-pinned", "full-sample2-dir-pinned",
+                                                                          "full-sample2-both-pinned"]], axis=1).min(axis=1),
+                     "D2H": hv("full-pinned", "d2h")})
+half = pd.DataFrame({"H2D (pinned)": hv("half", "h2d"),
+                     "kernel (best variant)": pd.concat([hv("half", "t"), hv("half-sample2-dir", "t")], axis=1).min(axis=1),
+                     "D2H": hv("half", "d2h")})
+ef, ea = full.sum(axis=1), half.sum(axis=1)
+eb = ea + hv("half", "lb")
+cpu = pd.Series({g: min(CPU_MS[g]) for g in GRAPHS})
+sp = pd.DataFrame({"full CSR": cpu / ef, "half CSR, stored (a)": cpu / ea, "half CSR, built on the fly (b)": cpu / eb})
+order = sp["half CSR, stored (a)"].sort_values().index
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 6.4), sharey=True, gridspec_kw={"width_ratios": [1.15, 1]})
+y = np.arange(len(order))
+for off, df, tag in [(0.19, full, "full"), (-0.19, half, "half")]:
+    left = np.zeros(len(order))
+    for col, c in zip(df.columns, [SLOTS[0], SLOTS[1], SLOTS[6]]):
+        v = (df.loc[order, col] / ef.loc[order] * 100).values
+        ax1.barh(y + off, v, left=left, color=c, height=0.36, edgecolor="white", linewidth=1.5,
+                 label=col if tag == "full" else None)
+        left += v
+    for i, g in enumerate(order):
+        tot = df.loc[g].sum()
+        txt = f"{tag} {tot:.1f} ms" + ("" if tag == "full" else f" ({(tot / ef[g] - 1) * 100:+.0f}%)")
+        ax1.text(left[i] + 1, i + off, txt, va="center", fontsize=8.5, color=TEXT2)
+ax1.set_yticks(y, [short(g) for g in order])
+ax1.set_xlim(0, 135)
+ax1.set_xticks([0, 25, 50, 75, 100])
+ax1.set_xlabel("GPU end-to-end time, % of full CSR (upper bar: full, lower bar: half)")
+ax1.grid(axis="y", visible=False)
+ax1.set_title("Half CSR halves H2D", loc="left", pad=28)
+ax1.legend(ncol=3, loc="lower left", bbox_to_anchor=(0, 1.0), fontsize=10)
+for i, (col, c) in enumerate(zip(sp.columns, [SLOTS[0], SLOTS[2], SLOTS[7]])):
+    ax2.barh(y + (1 - i) * 0.27, sp.loc[order, col], 0.27, color=c, label=col, edgecolor="white", linewidth=1)
+ax2.set_xscale("log")
+ax2.axvline(1, color=TEXT2, linewidth=1)
+ax2.set_xlim(0.05, 10)
+ax2.set_xticks([0.1, 0.2, 0.5, 1, 2, 5, 10], ["0.1", "0.2", "0.5", "1", "2", "5", "10"])
+ax2.set_xlabel("CPU best time / GPU end-to-end time (log; >1: GPU faster)")
+ax2.grid(axis="y", visible=False)
+ax2.set_title("Speedup over the CPU (8 threads, final version)", loc="left", pad=28)
+ax2.legend(ncol=3, loc="lower left", bbox_to_anchor=(0, 1.0), fontsize=9.5)
+fig.savefig(os.path.join(FIG, "gpu_half.png"))
+plt.close(fig)
+print(pd.concat([full.sum(axis=1).rename("E2E full"), ea.rename("E2E half"), eb.rename("E2E half+build"), sp], axis=1).round(2).to_string())
+
+print("wrote", ", ".join(f"{FIG}/{f}" for f in ["gpu_kernel.png", "gpu_time_breakdown.png", "gpu_thresholds.png", "gpu_half.png"]))

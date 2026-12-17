@@ -80,10 +80,10 @@ CPU 的數字取自 CPU 端最終版本（auto v2＋`--init-first`，`results/cp
 | `results/gpu_summary.md` | 彙整表 |
 | `results/gpu_graphs_manifest.csv` | 圖檔清單 |
 | `results/logs/` | 每個實驗的 log、圖檔下載／轉檔紀錄 `graph_prep.log` |
-| `figures/` | `gpu_kernel.png`（原版 vs 抽樣）、`gpu_thresholds.png`（門檻掃描）、`gpu_time_breakdown.png`（傳輸 vs kernel） |
+| `figures/` | `gpu_kernel.png`（原版 vs 抽樣）、`gpu_thresholds.png`（門檻掃描）、`gpu_time_breakdown.png`（傳輸 vs kernel）、`gpu_half.png`（只傳一半的邊） |
 | `docs/GPU_NOTES.md` | GPU 端報告：環境、方法、結果與討論、重現步驟 |
 | `docs/COLLAB_GPU.md` | CPU／GPU 兩端共用的計時規則與 CSV 格式 |
-| `docs/slides/` | 投影片原始檔（GPU 對照那一頁，1920×1080 HTML，`<aside>` 是講稿） |
+| `docs/slides/` | 投影片原始檔（GPU 對照與只傳一半的邊兩頁，1920×1080 HTML，`<aside>` 是講稿） |
 
 測試圖（.egr）太大不放 git（uk-2002 有 2.1 GB，超過 GitHub 單檔 100 MB 上限），以 `results/gpu_graphs_manifest.csv` 的 URL 與 md5 重建。
 

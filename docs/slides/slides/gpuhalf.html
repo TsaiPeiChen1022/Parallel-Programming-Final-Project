@@ -1,0 +1,11 @@
+<section id="gpuhalf" class="alt" lang="zh-TW" style="padding:72px 128px">
+<p class="eyebrow">GPU · 只傳一半的邊（lower-triangle CSR：ECL-CC 只用到比自己小的鄰居）</p>
+<h2 class="t" style="margin-bottom:20px;font-size:50px">只傳一半的邊：GPU 從贏 7 張變成贏 11 張，前提是圖事先存好</h2>
+<img src="/_blob/57aaa2af6e4fd496b3acad81fa61c27c" alt="左：12 張圖的 GPU 端到端時間拆成 H2D、kernel、D2H，傳全部邊與只傳一半邊各一條，只傳一半時 H2D 約減半、端到端少 22–44%；右：相對 CPU 最快版本的加速比，傳全部邊 0.37–4.11 倍，事先存成一半格式 0.66–5.50 倍，每次執行才轉換 0.09–0.35 倍" style="width:1664px;height:560px;object-fit:contain;background:#FFFFFF;border-radius:12px">
+<div class="row" style="margin-top:24px;gap:24px">
+<div class="card stage" style="--i:0;padding:20px 24px;gap:6px"><p class="k">(a) 事先存成一半格式</p><p class="small">H2D 降到 51–66%，端到端少 22–44%；GPU 勝 11 張，只剩 kron 輸（0.37 → 0.66×）。分界線約 7 → 13–14 G 條邊/s。</p></div>
+<div class="card stage" style="--i:1;padding:20px 24px;gap:6px"><p class="ko">(b) 每次執行才轉換</p><p class="small">主機端轉換 8.5–401 ms，是省下傳輸時間的 10 倍以上：12 張全輸（0.09–0.35×）。</p></div>
+<div class="card stage" style="--i:2;padding:20px 24px;gap:6px"><p class="ko">抽樣幾乎失效</p><p class="small">最大元件的點仍要掃自己的鄰接表：kron kernel 0.57 → 1.63 ms；但 kernel 只佔端到端幾 %。</p></div>
+</div>
+<aside>既然傳輸是瓶頸，我們就想辦法少傳一點。ECL-CC 只會用到比自己小的鄰居，所以只要傳每個點鄰接表的前半段，也就是一半的邊，kernel 完全不用改，結果也完全一樣，12 張大圖和 6 張小圖全部驗證通過。左圖是時間拆解：只傳一半的邊，主機到 GPU 的傳輸降到原本的 51 到 66%，端到端少了 22 到 44%。右圖是相對 CPU 最快版本的加速比：如果圖本來就存成這種一半的格式，GPU 從贏 7 張變成贏 11 張，只剩 kron 還是 CPU 比較快，分界線大約從每秒 70 億條邊提高到 130 到 140 億條邊。但如果每次執行時才在主機上轉換，光轉換就要 8 到 400 毫秒，是省下傳輸時間的 10 倍以上，12 張圖全部輸。另外，只有一半的邊時抽樣幾乎失效，因為最大元件裡的點還是得掃自己的鄰接表；不過 kernel 只佔端到端幾個百分點，影響不大。結論是：一半格式要事先轉好、直接存放，才有好處。</aside>
+</section>
