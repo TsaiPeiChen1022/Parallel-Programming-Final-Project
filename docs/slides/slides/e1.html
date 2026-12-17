@@ -9,5 +9,5 @@
 <div class="card stage" style="--i:2;flex:none;padding:24px 28px;gap:6px"><p class="k">最快的是誰（18 張圖）</p><p class="small">我們的 ECL-CC <b>11 張</b>、Afforest 6 張、SV 1 張（2d 小格網）。<br>幾何平均：ours <b>1.63×</b>、Afforest 1.37×。</p></div>
 </div>
 </div>
-<aside>第一個研究問題：圖的結構怎麼決定哪個演算法比較快。這張熱度圖是 18 張圖、4 個平行演算法，相對原版 ECL-CC 的加速比，藍色是比較快、橘色是比較慢。最明顯的是左邊兩欄：label propagation 和 Shiloach-Vishkin 這種迭代式演算法，輪數跟圖的直徑成正比，在道路圖上 LP 要 27 秒，ECL-CC 只要 82 毫秒，差了三百多倍；europe 和一千六百萬點的 path 更是超過 60 秒的上限。只有在直徑很小的社群圖上，LP 才追得上。右邊兩欄是 union-find 家族，跟直徑無關，所以每張圖都在原版的 0.59 到 2.99 倍之間。18 張圖裡我們的版本有 11 張最快，幾何平均是原版的 1.63 倍，Afforest 是 1.37 倍。</aside>
+<aside>先看 RQ1。這張熱度圖是 18 張圖上各演算法相對原版 ECL-CC 的加速，藍色快、橘色慢。左邊的 label propagation 和 Shiloach-Vishkin 是迭代式，輪數跟直徑成正比：道路圖上 LP 要 27 秒，ECL-CC 只要 82 毫秒，差三百多倍；europe 和 path 更超過 60 秒的上限。右邊的 union-find 家族跟直徑無關，都在原版的 0.59 到 2.99 倍之間。這一批我們的版本 11 張最快，幾何平均 1.63 倍，Afforest 1.37 倍。</aside>
 </section>

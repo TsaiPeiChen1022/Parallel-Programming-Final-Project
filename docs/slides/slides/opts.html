@@ -7,5 +7,5 @@
 <div class="card stage" style="--i:2"><p class="k">③ edge-balanced + heavy split</p><h3>依「點 + 邊」切等量工作</h3><p class="small">度數超過門檻的點拆成多份，是 GPU 版 thread / warp / block 三層分工的 CPU 版本。</p></div>
 <div class="card stage" style="--i:3"><p class="k">④ directed sampling + auto</p><h3>把 Afforest 的取樣放進 ECL-CC</h3><p class="small">先處理每點前 2 條邊，找出最大元件後整個跳過。平均度數 ≥ 4 才開；度數分布偏斜（最大 ÷ 平均 ≥ 16）時兩個方向都抽。</p></div>
 </div>
-<aside>根據前面的分析，我們做了四項優化，每一項都可以用參數單獨開關，方便做 ablation。第一，skip init edge：init 已經把 v 連到第一個比它小的鄰居，如果這個鄰居在位置 0，compute 就不用再處理它；我們證明了不管鄰接表有沒有排序，這都是對的。第二，把 guided 排程換成 dynamic 1024，原因是工作量隨頂點 ID 遞增。第三，edge-balanced：依點數加邊數切等量工作，並把高度數點拆開，相當於 GPU 版三層分工的 CPU 版。第四，把 Afforest 的取樣想法放進 ECL-CC，並且只在平均度數大於等於 4 的時候開啟；如果度數分布很偏斜，也就是最大度數超過平均的 16 倍，就改成兩個方向都抽樣，這條規則的依據在後面的消融實驗。下一頁說明第四項為什麼是對的。</aside>
+<aside>接著是 RQ3，我們做了四項優化，每一項都能單獨開關。第一，skip init edge：init 已經處理過的那條邊，compute 不再處理。第二，guided 換成 dynamic 1024。第三，edge-balanced，依點數加邊數切工作、拆開高度數點。第四，把 Afforest 的抽樣放進 ECL-CC：平均度數大於等於 4 才抽樣；最大度數超過平均的 16 倍時，兩個方向都抽。</aside>
 </section>

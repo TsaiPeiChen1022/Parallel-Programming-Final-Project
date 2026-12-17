@@ -9,5 +9,5 @@
 <div class="card stage" style="--i:2;flex:none;padding:22px 26px;gap:6px"><p class="ko">例外：2d-2e20</p><p class="small">只有 2.6 ms，原版 8 threads 只到 1.5×；我們的 dynamic 版到 3.5×。</p></div>
 </div>
 </div>
-<aside>這張是 strong scaling。橫軸是 thread 數，1 到 4 個 thread 都在大核上，6 到 8 開始加入小核，灰色區域就是加了小核的部分；縱軸是相對原版 ECL-CC 單 thread 的加速。綠線是只用小核：單一小核比大核慢 1.2 到 1.6 倍，中位數 1.41，和時脈比 1.45 差不多。重點是從 4 顆大核加到 4 大 4 小，原版還能再快 1.5 到 1.8 倍；如果用單核速度估算，大約是 1.7 倍，所以小核是有用的，前提是工作要分得對。2D 小格網是例外，整個只要 2.6 毫秒，原版 8 個 thread 只快 1.5 倍，我們用 dynamic 排程可以到 3.5 倍。</aside>
+<aside>Strong scaling：1 到 4 個 thread 在大核上，之後加入小核。單一小核比大核慢約 1.41 倍。從 4 顆大核加到 4 大 4 小，原版還能再快 1.5 到 1.8 倍，和用單核速度估算的 1.7 倍相當，所以小核是有用的，前提是工作要分得對。</aside>
 </section>
