@@ -87,7 +87,7 @@ CPU 的數字取自 CPU 端最終版本（auto v2＋`--init-first`，`results/cp
 | `figures/` | `gpu_kernel.png`（原版 vs 抽樣）、`gpu_thresholds.png`（門檻掃描）、`gpu_time_breakdown.png`（傳輸 vs kernel）、`gpu_half.png`（只傳一半的邊）、`gpu_newg.png`（樣本外驗證：分界線 vs 實測）、`gpu_zc.png`（zero-copy vs pinned） |
 | `docs/GPU_NOTES.md` | GPU 端報告：環境、方法、結果與討論、重現步驟 |
 | `docs/COLLAB_GPU.md` | CPU／GPU 兩端共用的計時規則與 CSV 格式 |
-| `docs/slides/` | 投影片原始檔（GPU 對照與只傳一半的邊兩頁，1920×1080 HTML，`<aside>` 是講稿） |
+| `docs/slides/` | 投影片原始檔（GPU 對照、只傳一半的邊、zero-copy 三頁，1920×1080 HTML，`<aside>` 是講稿） |
 
 測試圖（.egr）太大不放 git（uk-2002 有 2.1 GB，超過 GitHub 單檔 100 MB 上限），以 `results/gpu_graphs_manifest.csv` 的 URL 與 md5 重建。
 

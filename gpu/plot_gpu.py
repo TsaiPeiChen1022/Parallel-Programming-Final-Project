@@ -258,7 +258,7 @@ zsp = pd.DataFrame({
     "zero-copy, full CSR (+ sampling)": cpu_all / e2e(["zc", "zc-sample2-dir", "zc-sample2-both"], "zc"),
     "pinned, half CSR stored": cpu_all / e2e(["half", "half-sample2-dir"], "half")})
 order = (zsp.iloc[:, 1] / zsp.iloc[:, 0]).sort_values(ascending=False).index
-fig, ax = plt.subplots(figsize=(11, 9))
+fig, ax = plt.subplots(figsize=(10, 7.6))
 y = np.arange(len(order))
 # dot plot (log x: bars would have no meaningful baseline); grey segment = change from pinned to zero-copy
 ax.hlines(y, zsp.loc[order].iloc[:, 0], zsp.loc[order].iloc[:, 1], color="#c8c8c8", linewidth=2.5, zorder=1)

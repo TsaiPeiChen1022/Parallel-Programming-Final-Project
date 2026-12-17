@@ -23,8 +23,8 @@
 <div class="col" style="width:440px;flex:none;gap:20px">
 <div class="card stage" style="--i:0;flex:none;padding:22px 26px;gap:6px"><p class="k">分界線</p><p class="small">pinned H2D ≈ <b>7 G 條邊/s</b>（int32 CSR）。CPU 處理速度低於這個值，搬到 GPU 才划算；2d 太小，固定開銷吃掉優勢。GPU 勝 7 張、CPU 勝 5 張。</p></div>
 <div class="card stage" style="--i:1;flex:none;padding:22px 26px;gap:6px"><p class="k">抽樣在 GPU 上一樣有效</p><p class="small">power-law / web 圖 3.1–5.6×，道路圖 1.0×；雙向抽樣在 uk-2002、cit-Patents 較好；但 LJ、rmat、kron 在 GPU 上有向較快：<b>方向門檻要依硬體校準</b>。</p></div>
-<div class="card stage" style="--i:2;flex:none;padding:22px 26px;gap:6px"><p class="ko">門檻調整不疊加</p><p class="small">T_LOW 調到 32–64 讓 power-law 圖快 12–22%，但有抽樣時差距在 ±5% 內：hub 都在最大元件裡，已經被跳過了。</p></div>
+<div class="card stage" style="--i:2;flex:none;padding:22px 26px;gap:6px"><p class="k">11 張新圖：事先預測</p><p class="small">完整 CSR 猜對 <b>9/11</b>、half-CSR 事先存好 <b>11/11</b>。錯的 rajat31、rgg 度數低、要多傳點陣列：7 G 是上限。修正：CPU &lt; 3.4 G 邊/s GPU 一定贏，&gt; 7 CPU 一定贏。</p></div>
 </div>
 </div>
-<aside>GPU 部分是組員在 RTX 5090 上做的，用同一組圖和同一套計時規則。只看 kernel，GPU 比 CPU 最快的版本快 16 到 62 倍，抽樣在 GPU 上也有效。但搬資料佔了 86 到 97% 的時間。pinned 傳輸大約每秒 70 億條邊，這就是分界線：CPU 處理得比這慢的圖，像道路、引用、三角網格，搬到 GPU 端到端快 2.4 到 4.1 倍；CPU 已經很快的 kron，GPU 只有 0.37 倍。另外，抽樣方向的最佳選擇在 GPU 上不一樣，規則要依硬體各自校準。</aside>
+<aside>GPU 部分是組員在 RTX 5090 上做的。只看 kernel，GPU 比 CPU 最快的版本快 16 到 62 倍，但搬資料佔了 86 到 97% 的時間。pinned 傳輸大約每秒 70 億條邊，CPU 處理得比這慢的圖，搬到 GPU 端到端快 2.4 到 4.1 倍；CPU 已經很快的 kron，GPU 只有 0.37 倍。我們在 11 張新圖上先寫預測再跑，猜對 9 張；錯的兩張度數低、要多傳點陣列，所以修正為：CPU 低於每秒 34 億條邊 GPU 一定贏、高於 70 億 CPU 一定贏。</aside>
 </section>
