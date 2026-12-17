@@ -111,7 +111,7 @@ CPU 的數字取自 CPU 端最終版本（auto v2＋`--init-first`，`results/cp
 | `docs/REPORT.md` | 完整報告（CPU 八組實驗 + GPU 對照、結論） |
 | `docs/GPU_NOTES.md` | GPU 端詳細報告：環境、方法、結果、重現步驟 |
 | `docs/COLLAB_GPU.md` | CPU／GPU 兩端共用的計時規則與 CSV 格式 |
-| `docs/slides/` | 完整投影片原始檔（20 頁，1920×1080 HTML，每頁 `<aside>` 是講稿）；`slides/lobster_template.pptx` 是組員上傳的 PowerPoint 範本 |
+| `docs/slides/` | 完整投影片原始檔（20 頁，1920×1080 HTML，每頁 `<aside>` 是講稿）；`slides/lobster_template.pptx` 是組員上傳的 PowerPoint 範本；`cc_lobster.pptx` 是套用該範本的 PowerPoint 版（20 頁，講稿在備忘稿），由 `build_pptx.py` 從 HTML 投影片產生 |
 
 測試圖（.egr）太大不放 git（uk-2002 有 2.1 GB），以 `results/graphs_manifest.csv`（CPU）與 `results/gpu_graphs_manifest.csv`（GPU）的 URL、大小與 md5 重建。rmat22、r4-2e23 兩端用的都是 ECL 網站的版本做對照（CPU 端的名稱是 `rmat22-ecl`、`r4-2e23-ecl`）。
 
