@@ -287,7 +287,7 @@ GPU 端到端 = pinned H2D + 最佳 kernel + D2H，比值用未四捨五入的�
   - 修正後的準則：**CPU 吞吐量 < 約 3.4 G 邊/s 時 GPU 一定贏、> 約 7 時 CPU 一定贏**（23 張圖全部符合），中間要看平均度數與 kernel 佔比（rajat31、rgg、cage15、audikw_1、2d、in-2004、LiveJournal 落在這一段）。
   - GPU 上的抽樣方向：CPU 的偏斜度規則在 8 張會抽樣的圖上選對 6 張，選錯的只差 6–9%；度數 < 4 的圖在 GPU 上抽樣仍快 1.16–1.65×，CPU 的「度數 < 4 不抽樣」不適用於 GPU。但 kernel 只佔端到端 1–22%，方向不影響 GPU 與 CPU 誰勝。
 - **Zero-copy：kernel 直接透過 PCIe 讀主機上的邊（`figures/gpu_zc.png`，`docs/GPU_NOTES.md` §6）**：`nlist` 放在 mapped pinned memory，不先複製（`ecl_cc_bench -Z`）；每次計時前清掉 96 MB 的 L2。23 張圖 × 11 個版本 × 5 次，1265 筆全部 verified=1。
-  - 不抽樣時 23 張全都比 pinned 慢：等效頻寬 2.2–17.7 GB/s（pinned 複製約 28 GB/s），道路、delaunay、r4 這類只有 2–3 GB/s。
+  - 不抽樣時 23 張全都比 pinned 慢：等效頻寬 2.2–17.7 GB/s（pinned 複製約 28 GB/s），road-USA、europe_osm、r4、delaunay 只有 2.2–2.8 GB/s（其次是 cit-Patents 4.1）。
   - **加上抽樣，高度數、偏斜的圖大勝**：抽樣後 giant component 的點不讀自己的串列，那些邊根本不過 PCIe。端到端 kron 27.4 → 6.6 ms（4.2×）、hollywood 3.4×、com-Orkut 2.5×、coPapersCiteseer 2.3×。kron、hollywood、com-Orkut **從 CPU 勝翻成 GPU 勝**（1.51×、1.26×、1.15×）。
   - 只用完整 CSR、pinned 與 zero-copy 取較快者：GPU 17 勝 6 敗（23 張）；再加上事先存好的 half CSR：22 勝 1 敗（只剩 coPapersCiteseer 0.91×）。
   - 不適用的情況：度數高但不偏斜的 audikw_1（抽樣沒效果，慢 49%）、低度數的圖（多半慢 1.4–2.6×，wiki-Talk 例外只慢 4%）、連 `nindex` 都 zero-copy（隨機讀取，kron 51.9 ms）、zero-copy＋half（half 的抽樣略不過 giant 點）。
