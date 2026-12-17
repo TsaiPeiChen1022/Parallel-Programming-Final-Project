@@ -125,6 +125,26 @@ CSV：`results/gpu_smallgraphs.csv`（6 張小圖的正確性檢查，baseline�
 - **kernel**：不抽樣時，half 版在多數圖上反而比完整版快（kron 2.26 → 1.74、LiveJournal 1.64 → 1.25、uk-2002 8.52 → 6.32、in-2004 0.42 → 0.24 ms），delaunay／2d 略慢。推測是三層分配改看 lower degree 後，hub 點分到 warp／block 的工作變少（未另外驗證）。
 - **half + 抽樣幾乎失去抽樣的好處**：kron 0.57 → 1.63、uk-2002 2.20 → 6.21、LiveJournal 0.29 → 1.05 ms，只比不抽樣的 half 版好一點（甚至 road 更慢）。原因如 CPU 端所預期：完整 CSR 的抽樣能整個略過 giant 點的串列；lower CSR 裡 giant 點連到非 giant 點的邊只存在 giant 點自己的串列上，所以每個 giant 點都還要讀完自己的 lower list 和每個鄰居的 `gflag`。不過因為 kernel 只佔 E2E 的幾個百分點，對 E2E 影響很小，(a) 欄取兩種 half kernel 的較快者。
 
+### 5. 樣本外驗證：11 張新圖（E9／G1）
+
+**事前預測（在跑任何 GPU 量測之前寫下並 commit）。** §3／§4 的判斷準則是從同一批 12 張圖歸納出來的，所以用 CPU 端 E9 的 11 張新圖（`results/cpu_newg.csv`、`results/graph_stats_e9.csv`，在 cpu-experiments／main）做樣本外檢驗。準則：完整 CSR 時，CPU 吞吐量 < 約 7 Gedges/s → GPU 端到端勝；half-CSR 事先存好時，分界線約 13–14 Gedges/s。CPU 最佳 = 原版 ECL-CC／CPU 最終版／Afforest 三者最快者（8 threads，18 次 median），預測由 CPU 端依此準則填寫：
+
+| graph | 邊數（有向） | CPU 最佳 (ms) | CPU Gedges/s | 預測：完整 CSR | 預測：half-CSR 事先存好 |
+|---|---|---|---|---|---|
+| roadNet-CA | 5,533,214 | 4.72 | 1.17 | GPU | GPU |
+| web-Google | 8,644,102 | 3.99 | 2.17 | GPU | GPU |
+| coAuthorsDBLP | 1,955,352 | 0.70 | 2.81 | GPU（圖很小，固定開銷可能讓結果翻轉，像 2d） | GPU |
+| wiki-Talk | 9,319,130 | 2.97 | 3.13 | GPU | GPU |
+| rajat31 | 15,627,502 | 4.01 | 3.90 | GPU | GPU |
+| rgg_n_2_23_s0 | 127,002,786 | 26.20 | 4.85 | GPU | GPU |
+| cage15 | 94,044,692 | 19.11 | 4.92 | GPU | GPU |
+| audikw_1 | 76,708,152 | 12.63 | 6.07 | GPU（接近分界線） | GPU |
+| com-Orkut | 234,370,166 | 15.79 | 14.84 | CPU | CPU |
+| coPapersCiteseer | 32,073,440 | 1.92 | 16.70 | CPU | CPU |
+| hollywood-2009 | 112,751,422 | 6.14 | 18.35 | CPU | CPU |
+
+量測計畫（同 §3／§4 的規則、同一張 GPU、同一個 Slurm job）：完整 CSR pinned（原版 kernel、sample2-dir、sample2-both）、half-CSR（`-H`，不抽樣與 sample2-dir）。記錄 kernel、H2D、D2H、端到端。另外看每張圖在 GPU 上哪個抽樣方向較快（wiki-Talk、rajat31、roadNet-CA 的平均度數 < 4，CPU 的 auto 規則不會抽樣）。
+
 ## Reproduce
 
 ```bash
