@@ -195,6 +195,29 @@ case "$EXP" in
         --cfg "-a ecl-opt --auto --sched dynamic" --cfg "-a ecl-opt --auto --sched dynamic --init-first"
     done ;;
 
+  # E9: validate the --auto rules on graphs never used to design them (scripts/get_graphs.sh new).
+  #   Every sampling choice auto can make is run explicitly, so we can check whether auto picked the fastest:
+  #   no sampling (avg degree < 4), directed sampling (skew < 16), sampling both directions (skew >= 16).
+  #   Graph statistics (incl. max degree -> skew) go to results/graph_stats_e9.csv.
+  newg)
+    RUNS=${RUNS_E9:-9}
+    for g in ${GRAPHS:-web-Google com-Orkut hollywood-2009 wiki-Talk coPapersCiteseer coAuthorsDBLP audikw_1 cage15 rgg_n_2_23_s0 roadNet-CA rajat31}; do
+      [[ -s "$G/$g.egr" ]] || { echo "missing $g" | tee -a "$LOG"; continue; }
+      SF="$RES/graph_stats_e9.csv"
+      OMP_NUM_THREADS=8 "$BIN" -a stats "$G/$g.egr" 2>>"$LOG" | tail -n +$([[ -s "$SF" ]] && echo 2 || echo 1) >> "$SF"
+      for round in 1 2; do   # two rounds, configurations in a different order, to expose drift
+        cfgs=(--cfg "-a ecl-base" --cfg "-a ecl-opt --sched dynamic" \
+              --cfg "-a ecl-opt --sched dynamic --eb --sample 2" \
+              --cfg "-a ecl-opt --sched dynamic --eb --sample 2 --sample-undirected" \
+              --cfg "-a ecl-opt --auto --sched dynamic" --cfg "-a ecl-opt --auto --sched dynamic --init-first" \
+              --cfg "-a afforest")
+        if [[ $round == 2 ]]; then
+          rev=(); for ((i=${#cfgs[@]}-2; i>=0; i-=2)); do rev+=("${cfgs[i]}" "${cfgs[i+1]}"); done; cfgs=("${rev[@]}")
+        fi
+        run mixed8 "$PL_MIXED" 8 "$g" --time-limit 60 "${cfgs[@]}"
+      done
+    done ;;
+
   stats)
     for g in ${GRAPHS:-$ALL}; do
       OMP_NUM_THREADS=8 "$BIN" -a stats "$G/$g.egr" 2>>"$LOG" | tail -n +$([[ -s "$RES/graph_stats.csv" ]] && echo 2 || echo 1) >> "$RES/graph_stats.csv"

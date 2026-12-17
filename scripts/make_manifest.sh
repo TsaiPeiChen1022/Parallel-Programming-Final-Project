@@ -12,6 +12,8 @@ src() {
   case $n in
     *-ecl) echo "https://userweb.cs.txstate.edu/~burtscher/research/ECLgraph/${n%-ecl}.sym.egr" ;;
     *) local line; line=$(grep -E "^(ss|gen) .* $n( |$)|^gen $n " "$ROOT/scripts/get_graphs.sh" | head -1 | sed 's/ *#.*//')
+       [[ -z $line ]] && line=$(grep -m1 '^NEW_SRC=' "$ROOT/scripts/get_graphs.sh" | grep -oE "[A-Za-z0-9_]+/$n( |\")" | tr -d '" ' | sed 's#/# #; s#^#ss #')
+       [[ $line == "ss "*" "* && $(wc -w <<<"$line") == 3 ]] && line="$line $n"
        if [[ $line == ss* ]]; then set -- $line; echo "https://suitesparse-collection-website.herokuapp.com/MM/$2/$3.tar.gz (symmetrized, dedup, no self loops)"
        else echo "graphtool ${line#gen $n }"; fi ;;
   esac

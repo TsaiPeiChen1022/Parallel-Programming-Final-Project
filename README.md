@@ -58,6 +58,7 @@ Connected Components
 | 頂點編號 | hub 排前面讓原版 kron 慢 2.5–2.8 倍，卻讓 ours 快 1.7–2.7 倍；原因是 guided 的第一個大 chunk（E7 驗證） |
 | 硬體計數器（E7） | 大頁面讓 page walk 降到 1/13–1/52（ours），時間只快 0–11%（TLB 不是瓶頸）；Afforest 在網頁圖快是因為指令少 40–50%；BFS 重排讓 road-USA 的 IPC 1.0 → 1.8 |
 | init 只看第一個鄰居（E8） | 由 E7 分析找到：幾何平均再快 1.06 倍，road-USA 從持平變成 1.16× |
+| 11 張沒用過的圖（E9） | 方向門檻成立（選錯最多慢 2.1%）；但「平均度數 ≥ 4 才抽樣」在 FEM 矩陣失準（audikw_1 慢 45%），dynamic,1024 在電路／幾何圖比 guided 慢（rajat31 3 倍）；最終版 1.35×（Afforest 1.33×），4 張比原版慢 |
 
 ## 目錄
 
@@ -70,17 +71,17 @@ Connected Components
 | `src/graphtool.cpp` | MatrixMarket / edge list → `.egr` 轉檔、合成圖產生器（grid / ER / R-MAT / path） |
 | `third_party/ecl-cc/` | 原始 ECL-CC OpenMP 程式 `ECL-CC_11.cpp`、`ECLgraph.h`、ECL 轉檔工具與授權 `license.html`（未修改） |
 | `Makefile` | 產生 `bin/ccbench`、`bin/graphtool`、`bin/ecl-cc-orig` |
-| `scripts/get_graphs.sh` | 下載並轉換測試圖（`WITH_ECL=1` 另外下載 ECL 網站版 rmat22／r4-2e23） |
+| `scripts/get_graphs.sh` | 下載並轉換測試圖（`WITH_ECL=1` 另外下載 ECL 網站版 rmat22／r4-2e23；`new` 下載 E9 的 11 張驗證圖） |
 | `scripts/make_manifest.sh` | 產生圖檔清單 `results/graphs_manifest.csv`（名稱、大小、md5、點數、邊數、來源） |
 | `scripts/run_exp.sh`, `scripts/submit.sh` | 實驗腳本（每個 Slurm job ≤ 10 分鐘、同一台節點） |
 | `scripts/plot.py` | 從 `results/cpu_*.csv` 產生 `figures/*.png` 與 `results/summary.md` |
 | `scripts/demo.sh` | 10 分鐘 TA demo（約 7 秒跑完，輸出範例見 `results/logs/demo_output.txt`） |
 | `results/cpu_*.csv` | 原始實驗數據（每次量測一列） |
 | `results/summary.md` | 所有實驗的彙整表 |
-| `results/graph_stats.csv`, `results/graphs_manifest.csv` | 圖的結構統計（度數、直徑、元件數…）、圖檔清單 |
+| `results/graph_stats.csv`, `results/graph_stats_e9.csv`, `results/graphs_manifest.csv` | 圖的結構統計（度數、直徑、元件數…；`_e9` 是 E9 的 11 張）、圖檔清單 |
 | `results/v1/` | auto v1 規則時期的原始數據（E1、E2、E4、E5 已用 v2 重跑，舊數據保留） |
 | `results/logs/` | 每個 Slurm job 的 log、異常紀錄、demo 輸出、E7 的手動診斷紀錄 |
-| `figures/` | 圖表（`e1_*` 演算法比較、`e2_*` scaling、`e3_*` 排程、`e4_*` 消融、`e5_*` 頂點編號、`e6_*` 參數、`e7_*` 大頁面與計數器、`e8_*` init-first） |
+| `figures/` | 圖表（`e1_*` 演算法比較、`e2_*` scaling、`e3_*` 排程、`e4_*` 消融、`e5_*` 頂點編號、`e6_*` 參數、`e7_*` 大頁面與計數器、`e8_*` init-first、`e9_*` 沒用過的圖） |
 | `docs/REPORT.md` | CPU 端報告（題目、方法、8 組實驗的結果與討論、結論） |
 | `docs/slides/` | 投影片原始檔（CPU 部分，1920×1080 HTML，每頁 `<aside>` 是講稿） |
 
@@ -99,6 +100,7 @@ Connected Components
 | E6 params | RQ3 | heavy 門檻、抽樣輪數 k | `cpu_params.csv` | `e6_heavy_threshold.png` |
 | E7 hp | RQ1–3 | 4 KB vs 2 MB 頁；`perf stat` 硬體計數器（每顆 CPU、只計計時的執行） | `cpu_hp.csv`, `cpu_perf.csv` | `e7_hugepages.png`, `e7_counters.png` |
 | E8 init1 | RQ3 | init-first，與原版／ours／Afforest／SV 同一批 | `cpu_init1.csv` | `e8_init_first.png` |
+| E9 newg | RQ3 | 11 張設計 auto 時沒用過的圖：不抽樣／有向／雙向各跑一次，看 auto 是否選到最快；另有排程控制實驗（`logs/e9_schedule_diagnosis.csv`） | `cpu_newg.csv`, `graph_stats_e9.csv` | `e9_unseen_graphs.png` |
 
 ## 優化版 ECL-CC（`-a ecl-opt`）的選項
 

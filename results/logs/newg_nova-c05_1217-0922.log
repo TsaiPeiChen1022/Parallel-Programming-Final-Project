@@ -1,0 +1,33 @@
+# Thu Dec 17 09:22:51 AM UTC 2026  nova-c05  exp=newg  commit=0be12dd
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+# web-Google: 916428 nodes, 8644102 edges, read 0.01s
+== 09:22:51 mixed8 T=8 web-Google --time-limit 60 --cfg -a ecl-base --cfg -a ecl-opt --sched dynamic --cfg -a ecl-opt --sched dynamic --eb --sample 2 --cfg -a ecl-opt --sched dynamic --eb --sample 2 --sample-undirected --cfg -a ecl-opt --auto --sched dynamic --cfg -a ecl-opt --auto --sched dynamic --init-first --cfg -a afforest
+# web-Google: 916428 nodes, 8644102 edges, read 0.01s
+# hugepages=0 AnonHugePages=0 kB
+== 09:22:52 mixed8 T=8 web-Google --time-limit 60 --cfg -a afforest --cfg -a ecl-opt --auto --sched dynamic --init-first --cfg -a ecl-opt --auto --sched dynamic --cfg -a ecl-opt --sched dynamic --eb --sample 2 --sample-undirected --cfg -a ecl-opt --sched dynamic --eb --sample 2 --cfg -a ecl-opt --sched dynamic --cfg -a ecl-base
+# web-Google: 916428 nodes, 8644102 edges, read 0.01s
+# hugepages=0 AnonHugePages=0 kB
+# done Thu Dec 17 09:22:52 AM UTC 2026
+# Thu Dec 17 09:22:52 AM UTC 2026  nova-c05  exp=newg  commit=0be12dd
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+# com-Orkut: 3072441 nodes, 234370166 edges, read 0.15s
+== 09:22:54 mixed8 T=8 com-Orkut --time-limit 60 --cfg -a ecl-base --cfg -a ecl-opt --sched dynamic --cfg -a ecl-opt --sched dynamic --eb --sample 2 --cfg -a ecl-opt --sched dynamic --eb --sample 2 --sample-undirected --cfg -a ecl-opt --auto --sched dynamic --cfg -a ecl-opt --auto --sched dynamic --init-first --cfg -a afforest
+# com-Orkut: 3072441 nodes, 234370166 edges, read 0.15s
+# hugepages=0 AnonHugePages=0 kB
+== 09:22:56 mixed8 T=8 com-Orkut --time-limit 60 --cfg -a afforest --cfg -a ecl-opt --auto --sched dynamic --init-first --cfg -a ecl-opt --auto --sched dynamic --cfg -a ecl-opt --sched dynamic --eb --sample 2 --sample-undirected --cfg -a ecl-opt --sched dynamic --eb --sample 2 --cfg -a ecl-opt --sched dynamic --cfg -a ecl-base
+# com-Orkut: 3072441 nodes, 234370166 edges, read 0.16s
+# hugepages=0 AnonHugePages=0 kB
+# done Thu Dec 17 09:22:58 AM UTC 2026
+# Thu Dec 17 09:22:59 AM UTC 2026  nova-c05  exp=newg  commit=0be12dd
+model name	: AMD Ryzen AI 7 350 w/ Radeon 860M
+cpu0:5090910 cpu1:3506494 cpu2:5090910 cpu3:3506494 cpu4:5090910 cpu5:3506494 cpu6:5090910 cpu7:3506494 
+# hollywood-2009: 1139905 nodes, 112751422 edges, read 0.07s
+== 09:22:59 mixed8 T=8 hollywood-2009 --time-limit 60 --cfg -a ecl-base --cfg -a ecl-opt --sched dynamic --cfg -a ecl-opt --sched dynamic --eb --sample 2 --cfg -a ecl-opt --sched dynamic --eb --sample 2 --sample-undirected --cfg -a ecl-opt --auto --sched dynamic --cfg -a ecl-opt --auto --sched dynamic --init-first --cfg -a afforest
+# hollywood-2009: 1139905 nodes, 112751422 edges, read 0.07s
+# hugepages=0 AnonHugePages=0 kB
+== 09:23:00 mixed8 T=8 hollywood-2009 --time-limit 60 --cfg -a afforest --cfg -a ecl-opt --auto --sched dynamic --init-first --cfg -a ecl-opt --auto --sched dynamic --cfg -a ecl-opt --sched dynamic --eb --sample 2 --sample-undirected --cfg -a ecl-opt --sched dynamic --eb --sample 2 --cfg -a ecl-opt --sched dynamic --cfg -a ecl-base
+# hollywood-2009: 1139905 nodes, 112751422 edges, read 0.07s
+# hugepages=0 AnonHugePages=0 kB
+# done Thu Dec 17 09:23:01 AM UTC 2026

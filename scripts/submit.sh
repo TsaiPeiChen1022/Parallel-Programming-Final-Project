@@ -12,6 +12,7 @@ if [[ $# -gt 0 ]]; then LIST="$*"
 else
   case $EXP in
     algos|ablation|stats|init1) LIST="$MAIN $EXTRA" ;;
+    newg) LIST="web-Google com-Orkut hollywood-2009 wiki-Talk coPapersCiteseer coAuthorsDBLP audikw_1 cage15 rgg_n_2_23_s0 roadNet-CA rajat31" ;;
     reorder) LIST="USA-road-d.USA europe_osm delaunay_n24 2d-2e20 soc-LiveJournal1 kron_g500-logn21 in-2004 rmat22" ;;
     *) LIST="$MAIN" ;;
   esac

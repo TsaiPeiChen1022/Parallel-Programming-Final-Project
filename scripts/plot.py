@@ -493,5 +493,71 @@ if df is not None:
     md.append("Geomean speedup over original: " + ", ".join(f"{l} {gm(sp[k]):.3f}" for k, l, _ in series)
               + f"; +i1 vs ours {gm(t['ecl-opt:dynamic+auto2'] / t['ecl-opt:dynamic+auto2+i1']):.3f}\n")
 
+# ---------------------------------------------------------------- E9 auto rules on unseen graphs
+df = load("newg")
+st9_path = os.path.join(RES, "graph_stats_e9.csv")
+if df is not None and os.path.exists(st9_path):
+    st9 = pd.read_csv(st9_path).drop_duplicates("graph").set_index("graph")
+    st9["skew"] = st9.max_deg / st9.avg_deg
+    m = med(df, ["graph", "label"])
+    t = m.pivot_table(index="graph", columns="label", values="time_s")
+    NOS, DIR, BOTH = "ecl-opt:dynamic", "ecl-opt:dynamic+eb+s2", "ecl-opt:dynamic+eb+s2u"
+    AUTO, FINAL = "ecl-opt:dynamic+auto2", "ecl-opt:dynamic+auto2+i1"
+    names = {NOS: "no sampling", DIR: "directed", BOTH: "both directions"}
+    def choice(g):  # what --auto picks (same rule as src/ecl_opt.cpp)
+        r = st9.loc[g]
+        return NOS if r.avg_deg < 4 else (BOTH if r.max_deg >= 16 * r.avg_deg else DIR)
+    gs = sorted(t.index, key=lambda g: (st9.loc[g].avg_deg >= 4, st9.loc[g, "skew"]))
+    rows = []
+    for g in gs:
+        opts = t.loc[g, [NOS, DIR, BOTH]]
+        best = opts.idxmin(); pick = choice(g)
+        rows.append({"graph": g, "avg deg": round(st9.loc[g].avg_deg, 2), "max deg": int(st9.loc[g].max_deg),
+                     "skew": round(st9.loc[g, "skew"], 1),
+                     **{f"{names[k]} [ms]": round(opts[k] * 1e3, 2) for k in (NOS, DIR, BOTH)},
+                     "auto picks": names[pick], "fastest": names[best],
+                     "auto / fastest": round(t.loc[g, AUTO] / opts.min(), 3),
+                     "picked / fastest": round(opts[pick] / opts.min(), 3),
+                     "directed / both": round(opts[DIR] / opts[BOTH], 3),
+                     "final speedup vs original": round(t.loc[g, "ecl-base:default"] / t.loc[g, FINAL], 2),
+                     "Afforest speedup vs original": round(t.loc[g, "ecl-base:default"] / t.loc[g, "afforest:r2"], 2)})
+    tab = pd.DataFrame(rows).set_index("graph")
+    gm = lambda x: float(np.exp(np.log(x).mean()))
+    md.append("## E9 auto rules on 11 unseen graphs (8 threads, median of 2x9 runs)\n\n" + tab.to_markdown() + "\n")
+    md.append(f"auto picked the fastest option on {(tab['auto picks'] == tab['fastest']).sum()}/{len(tab)} graphs; "
+              f"geomean picked/fastest {gm(tab['picked / fastest']):.3f}, worst {tab['picked / fastest'].max():.3f}. "
+              f"Final version geomean speedup over original {gm(tab['final speedup vs original']):.3f}, "
+              f"Afforest {gm(tab['Afforest speedup vs original']):.3f}.\n")
+    # figure: left = skew vs directed/both (design set + unseen), right = speedups on the unseen graphs
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(16, 5.2), gridspec_kw={"width_ratios": [1, 1.25]})
+    ab = load("ablation")
+    if ab is not None and os.path.exists(st_path):
+        st0 = pd.read_csv(st_path).drop_duplicates("graph").set_index("graph")
+        ta = med(ab, ["graph", "label"]).pivot_table(index="graph", columns="label", values="time_s")
+        tr = [g for g in ta.index if g in st0.index and st0.loc[g].avg_deg >= 4]
+        x0 = [st0.loc[g].max_deg / st0.loc[g].avg_deg for g in tr]
+        y0 = [ta.loc[g, DIR] / ta.loc[g, BOTH] for g in tr]
+        a1.scatter(x0, y0, s=60, facecolors="none", edgecolors=TEXT2, linewidths=1.5, label="design set (E4, used to pick 16)")
+    dense = [g for g in gs if st9.loc[g].avg_deg >= 4]
+    x1 = [st9.loc[g, "skew"] for g in dense]; y1 = [tab.loc[g, "directed / both"] for g in dense]
+    a1.scatter(x1, y1, s=70, color=SLOTS[1], edgecolors="white", linewidths=1.5, zorder=3, label="unseen graphs (E9)")
+    for g, x, y in zip(dense, x1, y1):
+        a1.annotate(short(g), (x, y), xytext=(5, 4), textcoords="offset points", fontsize=9, color=TEXT)
+    a1.axvline(16, color=SLOTS[6], linewidth=1.5, linestyle="--")
+    a1.axhline(1, color=TEXT2, linewidth=1)
+    a1.set_xscale("log")
+    a1.set_xlabel("degree skew = max degree / avg degree (log)")
+    a1.set_ylabel("time directed / time both directions\n(>1: sampling both directions is faster)")
+    a1.set_title("Sampling direction vs degree skew (avg degree >= 4)", loc="left")
+    a1.legend(loc="lower right", fontsize=9)
+    a1.annotate("threshold 16", (16, 1), xytext=(6, -14), textcoords="offset points", color=SLOTS[6], fontsize=9)
+    sp = pd.DataFrame({k: t["ecl-base:default"] / t[k] for k in (FINAL, "afforest:r2")}).loc[gs]
+    bars(a2, sp, [FINAL, "afforest:r2"], [SLOTS[2], SLOTS[6]], "speedup over original ECL-CC",
+         labels={FINAL: "ours, final version", "afforest:r2": "Afforest"})
+    a2.axhline(1, color=TEXT2, linewidth=1)
+    a2.set_title("Unseen graphs: speedup over original ECL-CC (8 threads, median of 18 runs)", loc="left", pad=24)
+    a2.legend(ncol=2, loc="lower left", bbox_to_anchor=(0, 1.0), fontsize=10)
+    save(fig, "e9_unseen_graphs.png")
+
 open(os.path.join(RES, "summary.md"), "w").write("\n".join(md))
 print("wrote", os.path.join(RES, "summary.md"))

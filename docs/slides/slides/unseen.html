@@ -1,0 +1,13 @@
+<section id="unseen" lang="zh-TW" style="padding:72px 128px">
+<p class="eyebrow">E9 · auto 規則在 11 張設計時沒用過的圖上（不抽樣／有向／雙向各跑一次，看 auto 是否選到最快）</p>
+<h2 class="t" style="margin-bottom:20px;font-size:50px">新圖驗證：方向門檻成立，「要不要抽樣」和排程沒有推廣</h2>
+<img src="/_blob/8bb5434c164859b845770b6db533829f" alt="左圖：橫軸是度數偏斜度（對數），縱軸是有向抽樣時間除以雙向抽樣時間，空心點是設計用的 18 張圖、橘色實心點是 11 張新圖，虛線是門檻 16；新圖在門檻右邊的 coAuthorsDBLP、web-Google、hollywood 雙向較快，左邊的 rgg 有向較快，其他差距在 2% 內。右圖：11 張新圖上最終版與 Afforest 相對原版 ECL-CC 的加速比，rajat31、audikw_1、cage15、roadNet-CA 低於 1。" style="width:1664px;height:470px;object-fit:contain;background:#FFFFFF;border-radius:12px">
+<table class="data" style="margin-top:20px;font-size:22px">
+<tr><th>auto 的規則</th><th>在新圖上</th><th class="r">選錯時最多慢</th><th>例子</th></tr>
+<tr class="hl"><td><b>偏斜度 ≥ 16 → 雙向抽樣</b></td><td><b>成立</b>：差距 &gt; 4% 的 4 張全部選對</td><td class="r"><b>2.1%</b></td><td>web-Google 雙向快 15%、rgg 有向快 5%</td></tr>
+<tr><td>平均度數 ≥ 4 → 抽樣</td><td>FEM 矩陣失準：抽樣形成不了巨大元件</td><td class="r">45%</td><td>audikw_1 最大元件只涵蓋 0.47% 的點</td></tr>
+<tr><td>排程 dynamic,1024</td><td>電路／幾何／FEM 圖上 guided 較快</td><td class="r">3.0×</td><td>rajat31：dynamic 11.9 ms，guided 3.9 ms，原版 4.1 ms</td></tr>
+</table>
+<p class="cap">最終版在新圖上幾何平均 1.35×（Afforest 1.33×），4 張比原版慢；設計集上的 1.73× 有一部分來自針對那 18 張圖做的選擇。11 張圖在看結果之前選定；2 輪 × 9 次，全部 verified。</p>
+<aside>我們的 auto 規則和門檻都是從同一批 18 張圖選出來的，所以我們另外挑了 11 張設計時完全沒用過的圖來驗證，包括有限元素矩陣、電路、隨機幾何圖、合作網路、社群、網頁和道路圖，而且是在看任何結果之前就選定的。每張圖我們把 auto 可能做的三種選擇都跑一次：不抽樣、有向抽樣、雙向抽樣，再看 auto 選的是不是最快的。結果有好有壞。好消息是偏斜度門檻成立：左圖橫軸是偏斜度，縱軸大於 1 代表雙向比較快，差距明顯的 4 張新圖全部選對，選錯的最多只慢 2%。壞消息有兩個。第一，平均度數大於等於 4 就抽樣這條規則，在有限元素矩陣 audikw_1 上失準：它平均度數 81，但每個點的前兩個鄰居都連到附近的點，抽樣後最大元件只有 0.47%，什麼都跳不過，反而慢 45%。第二，dynamic chunk 1024 這個排程在電路、幾何、有限元素圖上比 guided 慢，rajat31 慢了 3 倍，換回 guided 就比原版快。所以最終版在新圖上平均是 1.35 倍，和 Afforest 差不多，有 4 張比原版慢。這告訴我們，設計集上的 1.73 倍有一部分是針對那 18 張圖做的選擇；可能的改法是先用少量點試抽樣、估計最大元件大小，以及依編號局部性選排程，但這些都需要再用另一組新圖驗證。</aside>
+</section>
