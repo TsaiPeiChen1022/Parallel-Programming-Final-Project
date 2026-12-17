@@ -26,5 +26,5 @@
 <div class="card stage" style="--i:2;flex:none;padding:22px 26px;gap:6px"><p class="ko">門檻調整不疊加</p><p class="small">T_LOW 調到 32–64 讓 power-law 圖快 12–22%，但有抽樣時差距在 ±5% 內：hub 都在最大元件裡，已經被跳過了。</p></div>
 </div>
 </div>
-<aside>GPU 部分是組員在 RTX 5090 上跑的，用同一組圖、同一套計時規則。只看 kernel，GPU 比 CPU 八個 thread 的最快版本快 16 到 62 倍；GPU 上也用同一套 k 等於 2 的抽樣，在 power-law 和網頁圖上再快 3 到 5.6 倍，道路圖沒有幫助，這和 CPU 上的觀察一致；不過抽樣方向的最佳選擇在 GPU 上不太一樣，LiveJournal、rmat、kron 在 GPU 上反而是只抽一個方向比較快，所以依圖結構選擇的規則，也要依硬體各自校準。但是把圖從主機搬到 GPU 佔了總時間的 86% 到 97%。pinned memory 的傳輸大約每秒 28 GB，換算成 int32 的 CSR 大約每秒 70 億條邊，這就是分界線：CPU 每秒處理不到 70 億條邊的圖，例如道路圖、引用圖、三角網格，搬到 GPU 端到端還是快 2.4 到 4.1 倍；CPU 已經很快的 power-law 圖，例如 kron，CPU 反而贏，GPU 只有 0.37 倍。這裡的 CPU 是加入 init-first 的最終版。2D 格網是例外，圖太小，固定開銷吃掉了優勢。另外，GPU 的 thread、warp、block 分級門檻調整，在有抽樣之後就沒有效果了，因為 hub 都在最大元件裡，已經被跳過。</aside>
+<aside>GPU 部分是組員在 RTX 5090 上做的，用同一組圖和同一套計時規則。只看 kernel，GPU 比 CPU 最快的版本快 16 到 62 倍，抽樣在 GPU 上也有效。但搬資料佔了 86 到 97% 的時間。pinned 傳輸大約每秒 70 億條邊，這就是分界線：CPU 處理得比這慢的圖，像道路、引用、三角網格，搬到 GPU 端到端快 2.4 到 4.1 倍；CPU 已經很快的 kron，GPU 只有 0.37 倍。另外，抽樣方向的最佳選擇在 GPU 上不一樣，規則要依硬體各自校準。</aside>
 </section>

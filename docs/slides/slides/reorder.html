@@ -7,5 +7,5 @@
 <div class="card stage" style="--i:1;padding:20px 26px;gap:6px"><p class="k">BFS 編號</p><p class="small">road-USA：原版 86 → 43 ms、Afforest 78 → 35 ms。</p></div>
 <div class="card stage" style="--i:2;padding:20px 26px;gap:6px"><p class="ko">hub 排在前面</p><p class="small">原版 kron 34 → 85–94 ms；ours 11 → 6–7 ms、rmat 18 → 7–8 ms。</p></div>
 </div>
-<aside>最後一個實驗：同一張圖只換頂點編號，看各演算法的反應。隨機打亂編號時，格網和道路圖會慢 2 到 5 倍，表示這些圖快的原因是原本編號的局部性；反過來用 BFS 順序重新編號，原版在美國道路圖上從 86 毫秒變成 43 毫秒。最有意思的是把高度數的 hub 排到前面，也就是度數排序和從最大度數點開始的 BFS：原版 ECL-CC 在 kron 上反而慢了將近 3 倍，我們卻快了 1.7 到 2.7 倍，Afforest 更快到 3.7 倍。原因是：hub 的鄰接表很長，排在最前面時 guided 排程把它們整批分給同一個 thread，造成不平衡，下一頁會用硬體計數器驗證；而抽樣的前兩條邊剛好都連到 hub，一下子就把大部分點連進最大元件。這說明優化的效果和圖的編號是互相影響的。</aside>
+<aside>只換頂點編號會怎樣？BFS 編號讓原版在道路圖從 86 毫秒變成 43 毫秒。把 hub 排到前面時，原版在 kron 慢了將近 3 倍，我們反而快 1.7 到 2.7 倍。原因是 guided 把 hub 整批分給同一個 thread，而抽樣的前兩條邊剛好連到 hub。</aside>
 </section>

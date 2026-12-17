@@ -7,5 +7,5 @@
 <div class="card stage" style="--i:2"><p class="ko">3 · 低度數 / 碎元件 → 抽樣反而虧</p><h3>Afforest：path 0.59×、er-sparse 0.71×</h3><p class="small">平均度 ≈ 2 時前 2 條邊就是全部邊，抽樣等於多做一遍。我們的 auto 規則在平均度 &lt; 4 時關掉抽樣。</p></div>
 </div>
 <div class="card stage" style="--i:3;flex:none;margin-top:32px;padding:24px 32px;flex-direction:row;gap:32px;align-items:center"><p class="ko" style="width:180px;flex:none">抽樣方向</p><p class="small">度數分布偏斜的圖要兩個方向都抽：cit-Patents 只抽 v &gt; u 的邊時 72% 的點進入最大元件（0.88×，輸原版），兩個方向都抽 98%（<b>1.25×</b>）。唯一還輸的是 road-USA 0.98×（不抽樣，與原版持平）。</p></div>
-<aside>從這張熱度圖可以整理出三個規律。第一，直徑大的圖不能用迭代式演算法，LP 在美國道路圖上比 ECL-CC 慢了三百多倍。第二，有一個巨大元件、度數又高的圖，抽樣很有效：抽樣之後七成以上的點都在最大元件裡，主迴圈可以整個跳過，kron 快了將近 3 倍。網頁圖和 as-skitter 上，Afforest 還是比我們快一些。第三，度數很低或元件很碎的圖，抽樣反而是負擔：平均度數 2 的時候，前兩條邊就是全部的邊，等於多做一遍，所以 Afforest 在 path 上只有原版的 0.59 倍；我們的 auto 規則在平均度數小於 4 時關掉抽樣。最下面是我們後來加的一條：度數分布偏斜的圖，抽樣要兩個方向都抽。cit-Patents 只抽一個方向時只有 72% 的點進入最大元件，還輸原版；兩個方向都抽可以到 98%，變成快 1.25 倍。現在唯一還輸的是美國道路圖，0.98 倍，基本上持平。</aside>
+<aside>從這裡整理出三個規律。第一，直徑大的圖不能用迭代式演算法。第二，有巨大元件、度數又高的圖，抽樣很有效，主迴圈可以跳過七成以上的點，kron 快將近 3 倍。第三，度數很低時抽樣反而是負擔，所以 auto 在平均度數小於 4 時關掉抽樣。另外，度數分布偏斜的圖要兩個方向都抽：cit-Patents 從輸原版變成快 1.25 倍。</aside>
 </section>

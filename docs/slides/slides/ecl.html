@@ -12,5 +12,5 @@
 <div class="col" style="flex:1;gap:8px"><p class="k" style="font-family:'JetBrains Mono','Courier New',monospace;font-size:24px;font-weight:700;color:#257DE0;margin:0">OpenMP 版（CPU baseline）</p><p class="body">三個迴圈都是 <span class="mono">parallel for schedule(guided)</span>，以頂點為單位分工。</p></div>
 <div class="col" style="flex:1;gap:8px"><p class="k" style="font-family:'JetBrains Mono','Courier New',monospace;font-size:24px;font-weight:700;color:#257DE0;margin:0">CUDA 版（GPU baseline）</p><p class="body">依度數分三層：≤16 一個 thread、≤352 一個 warp、更大一個 block。</p></div>
 </div>
-<aside>我們的 baseline 是 ECL-CC，2018 年 HPDC 的論文，有 OpenMP 和 CUDA 兩個版本。它維護一個 union-find 森林：第一步 init，每個點直接指到第一個比它小的鄰居，這一步不用 atomic 就連起很多邊；第二步 compute，對每條 v 大於 u 的邊，找兩端的 root，找的過程順便做 pointer jumping 縮短路徑，如果 root 不同就用 compare-and-swap 把大的 root 掛到小的下面；最後 flatten，讓每個點直接指向 root。OpenMP 版三個迴圈都用 guided 排程，GPU 版則依度數分成 thread、warp、block 三層處理。記住「只處理 v 大於 u 的邊」這件事，後面負載不平衡的分析會用到。</aside>
+<aside>Baseline 是 2018 年 HPDC 的 ECL-CC。它維護一個 union-find 森林，分三步：init 讓每個點指向第一個比它小的鄰居；compute 對每條 v 大於 u 的邊找兩端的 root，順便做 pointer jumping，root 不同就用 CAS 把大的掛到小的下面；最後 flatten 讓每個點直接指向 root。OpenMP 版三個迴圈都用 guided 排程。請記住「只處理 v 大於 u 的邊」，後面分析負載不平衡會用到。</aside>
 </section>
