@@ -421,3 +421,21 @@ Geomean speedup from huge pages: ecl-base 1.005, ecl-opt 1.026, afforest 1.045
 | path-16m         |        159.71 |              92.54 |                   82.25 |                      79.24 |       696.7  |                   8.27 |                  4.96 |        1.038 |
 
 Geomean speedup over original: ours (auto v2) 1.637, ours + init-first (final) 1.730, Afforest 1.351; +i1 vs ours 1.057
+
+## E9 auto rules on 11 unseen graphs (8 threads, median of 2x9 runs)
+
+| graph            |   avg deg |   max deg |    skew |   no sampling [ms] |   directed [ms] |   both directions [ms] | auto picks      | fastest         |   auto / fastest |   picked / fastest |   directed / both |   final speedup vs original |   Afforest speedup vs original |
+|:-----------------|----------:|----------:|--------:|-------------------:|----------------:|-----------------------:|:----------------|:----------------|-----------------:|-------------------:|------------------:|----------------------------:|-------------------------------:|
+| roadNet-CA       |      2.81 |        12 |     4.3 |               5.82 |            7.04 |                   6.9  | no sampling     | no sampling     |            1.007 |              1     |             1.02  |                        0.86 |                           0.95 |
+| rajat31          |      3.33 |      1251 |   375.7 |              11.96 |           14.45 |                  13.15 | no sampling     | no sampling     |            0.997 |              1     |             1.099 |                        0.34 |                           0.65 |
+| wiki-Talk        |      3.89 |    100029 | 25714.4 |               2.87 |            3.66 |                   3.4  | no sampling     | no sampling     |            0.999 |              1     |             1.076 |                        2.09 |                           2.09 |
+| cage15           |     18.24 |        46 |     2.5 |              22.26 |           23.58 |                  23.11 | directed        | no sampling     |            1.074 |              1.06  |             1.021 |                        0.8  |                           0.64 |
+| rgg_n_2_23_s0    |     15.14 |        40 |     2.6 |              54.89 |           34.61 |                  36.32 | directed        | directed        |            1.019 |              1     |             0.953 |                        1.19 |                           1.6  |
+| audikw_1         |     81.28 |       344 |     4.2 |              11.68 |           16.98 |                  16.82 | directed        | no sampling     |            1.469 |              1.454 |             1.009 |                        0.75 |                           0.4  |
+| coPapersCiteseer |     73.88 |      1188 |    16.1 |               4.45 |            2.01 |                   2.02 | both directions | directed        |            1.002 |              1.006 |             0.994 |                        3.63 |                           3.77 |
+| coAuthorsDBLP    |      6.54 |       336 |    51.4 |               0.81 |            0.8  |                   0.71 | both directions | both directions |            1.001 |              1     |             1.127 |                        1.61 |                           1.14 |
+| hollywood-2009   |     98.91 |     11467 |   115.9 |              15.84 |            6.34 |                   6.09 | both directions | both directions |            1.024 |              1     |             1.04  |                        3.55 |                           3.17 |
+| com-Orkut        |     76.28 |     33313 |   436.7 |              37.88 |           17.66 |                  17.97 | both directions | directed        |            1.028 |              1.018 |             0.983 |                        2.36 |                           2.53 |
+| web-Google       |      9.43 |      6332 |   671.5 |               4.46 |            4.88 |                   4.25 | both directions | both directions |            1.004 |              1     |             1.149 |                        1.23 |                           1.25 |
+
+auto picked the fastest option on 7/11 graphs; geomean picked/fastest 1.042, worst 1.454. Final version geomean speedup over original 1.346, Afforest 1.329.

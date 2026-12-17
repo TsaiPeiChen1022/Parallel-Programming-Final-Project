@@ -26,7 +26,7 @@ INK, BODY, WARN, GRAY = "1F1F1F", "404040", "C2521A", "8A8F99"
 EA = "Microsoft JhengHei"
 FIGS = {"e1": "e1_speedup_heatmap.png", "skew": "e3_thread_busy_kron21.png", "biglittle": "e3_thread_busy_road-USA.png",
         "sched": "e3_schedules_mixed8.png", "scaling": "e2_scaling.png", "ablation": "e4_ablation.png",
-        "reorder": "e5_reorder.png", "counters": "e7_hugepages.png", "initfirst": "e8_init_first.png",
+        "reorder": "e5_reorder.png", "counters": "e7_hugepages.png", "initfirst": "e8_init_first.png", "unseen": "e9_unseen_graphs.png",
         "gpuhalf": "gpu_half.png"}
 WARNINGS = []
 
@@ -473,6 +473,13 @@ s = new_slide("initfirst", src)
 picture(s, FIGS["initfirst"], X, Y0, W, 2.95)
 table(s, table_rows(src), X, Y0 + 3.0, W, [2.6, 1.0, 1.25, 1.55, 0.9, 1.0, 1.05], pt=11, rowh=0.3)
 caption(s, src, X, Y0 + 4.3, W, 0.85, pt=12)
+
+# 18 unseen (E9)
+src = read("unseen")
+s = new_slide("unseen", src)
+picture(s, FIGS["unseen"], X, Y0, W, 2.7)
+table(s, table_rows(src), X, Y0 + 2.75, W, [2.5, 4.1, 1.45, 4.28], pt=10.5, rowh=0.4)
+caption(s, src, X, Y0 + 4.42, W, 0.75, pt=11.5)
 
 # 18 gpu
 src = read("gpu")

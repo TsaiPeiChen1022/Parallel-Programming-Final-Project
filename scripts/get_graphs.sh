@@ -8,7 +8,7 @@
 # and duplicate edges -- the same preprocessing as ECL's converters. The Galois
 # synthetic graphs (grid / random / RMAT) are regenerated locally with graphtool.
 #
-# usage: GRAPH_DIR=/tmp/pp26s125_cc/graphs scripts/get_graphs.sh [small|all]
+# usage: GRAPH_DIR=/tmp/pp26s125_cc/graphs scripts/get_graphs.sh [small|all|new [name ...]]
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 GT="$ROOT/bin/graphtool"
@@ -36,6 +36,20 @@ gen() {  # gen <output name> <graphtool args...>
   [[ -s "$OUT/$out.egr" ]] && { echo "have $out"; return; }
   "$GT" "$@" "$OUT/$out.egr.part" && mv "$OUT/$out.egr.part" "$OUT/$out.egr"
 }
+
+# --- E9 validation set: graphs never used while designing or tuning --auto (chosen before any
+#     measurement, to cover families the 18-graph set lacks: FEM / circuit / geometric meshes with
+#     high average degree, collaboration, social, web, talk, road). "new name ..." fetches a subset.
+NEW_SRC="SNAP/web-Google SNAP/com-Orkut LAW/hollywood-2009 SNAP/wiki-Talk DIMACS10/coPapersCiteseer DIMACS10/coAuthorsDBLP GHS_psdef/audikw_1 vanHeukelum/cage15 DIMACS10/rgg_n_2_23_s0 SNAP/roadNet-CA Rajat/rajat31"
+if [[ "$SET" == new ]]; then
+  shift
+  for src in $NEW_SRC; do
+    g=${src#*/}
+    [[ $# -gt 0 && " $* " != *" $g "* ]] && continue
+    ss "${src%/*}" "$g" "$g"
+  done
+  exit 0
+fi
 
 # --- small graphs (correctness / quick tests) ---
 ss DIMACS10 citationCiteseer citationCiteseer
